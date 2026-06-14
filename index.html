@@ -42,7 +42,8 @@ a{color:var(--code-deep)}
 .main{padding:0 clamp(18px,4vw,56px) 80px;max-width:980px}
 
 /* ===== Top filter bar ===== */
-.topbar{position:sticky;top:0;z-index:50;background:rgba(239,241,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 calc(-1*clamp(18px,4vw,56px));padding:12px clamp(18px,4vw,56px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(239,241,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 calc(-1*clamp(18px,4vw,56px));padding:12px clamp(18px,4vw,56px);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.control-group{display:flex;align-items:center;gap:8px;min-width:0}
 .topbar .lbl{font-size:13px;color:var(--muted);font-weight:500}
 .seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
 .seg button{border:0;background:transparent;font-family:var(--font-body);font-size:13px;font-weight:500;padding:6px 14px;border-radius:999px;cursor:pointer;color:var(--muted);white-space:nowrap}
@@ -50,6 +51,7 @@ a{color:var(--code-deep)}
 .seg button[data-f="code"][aria-pressed="true"]{background:var(--code)}
 .seg button[data-f="cowork"][aria-pressed="true"]{background:var(--cw)}
 .seg button[data-f="shared"][aria-pressed="true"]{background:var(--both)}
+.lang-seg button{min-width:42px;padding-inline:12px}
 
 /* filter behaviour */
 body[data-filter="code"] section[data-track="cowork"],
@@ -233,8 +235,10 @@ footer h3{font-size:15px;margin-top:0}
   body{font-size:15px;line-height:1.65}
   .main{padding:0 14px 60px}
   .topbar{margin:0 -14px;padding:10px 14px;gap:8px}
+  .control-group{width:100%;align-items:flex-start}
   .topbar .lbl{display:none}
   .seg{width:100%;justify-content:center}
+  .lang-seg{width:auto;flex:none}
   .seg button{font-size:12px;padding:8px 12px;min-height:40px}
   .hero{padding:28px 0 12px}
   .hero h1{font-size:clamp(22px,6vw,28px)}
@@ -282,8 +286,8 @@ footer h3{font-size:15px;margin-top:0}
 @media print{.rail,.topbar,.totop,.copy-btn,.q-opts{display:none!important}section{break-inside:avoid-page}}
 </style>
 </head>
-<body data-filter="all">
-<div class="app">
+<body data-filter="all" data-lang="th">
+<div class="app" data-i18n-html="app">
 <!-- ===== SIDEBAR ===== -->
 <nav class="rail" aria-label="สารบัญ">
   <div class="rail-brand">📘 Claude Code × Cowork<span class="sub">Best Practices · ฉบับเทรนนิ่ง 2026</span></div>
@@ -325,12 +329,21 @@ footer h3{font-size:15px;margin-top:0}
 <main class="main">
 <!-- ===== FILTER BAR ===== -->
 <div class="topbar">
-  <span class="lbl">โหมดการอ่าน:</span>
-  <div class="seg" role="group" aria-label="กรองเนื้อหาตามกลุ่มผู้ใช้">
-    <button data-f="all" aria-pressed="true">ทั้งหมด</button>
-    <button data-f="code" aria-pressed="false">🧑‍💻 Claude Code</button>
-    <button data-f="cowork" aria-pressed="false">🧑‍💼 Claude Cowork</button>
-    <button data-f="shared" aria-pressed="false">🤝 ใช้ร่วมกัน</button>
+  <div class="control-group">
+    <span class="lbl">โหมดการอ่าน:</span>
+    <div class="seg filter-seg" role="group" aria-label="กรองเนื้อหาตามกลุ่มผู้ใช้">
+      <button data-f="all" aria-pressed="true">ทั้งหมด</button>
+      <button data-f="code" aria-pressed="false">🧑‍💻 Claude Code</button>
+      <button data-f="cowork" aria-pressed="false">🧑‍💼 Claude Cowork</button>
+      <button data-f="shared" aria-pressed="false">🤝 ใช้ร่วมกัน</button>
+    </div>
+  </div>
+  <div class="control-group">
+    <span class="lbl">ภาษา:</span>
+    <div class="seg lang-seg" role="group" aria-label="เลือกภาษา">
+      <button data-lang-choice="th" aria-pressed="true">TH</button>
+      <button data-lang-choice="en" aria-pressed="false">EN</button>
+    </div>
   </div>
 </div>
 
@@ -1154,32 +1167,788 @@ Export it to PDF and attach to my 2PM calendar invite.</pre>
 </main>
 </div>
 <button class="totop" id="totop" aria-label="กลับขึ้นด้านบน">↑</button>
+<template id="tpl-en-app">
+<!-- ===== SIDEBAR ===== -->
+<nav class="rail" aria-label="Table of contents">
+  <div class="rail-brand">📘 Claude Code × Cowork<span class="sub">Best Practices · 2026 training edition</span></div>
+  <button class="rail-toggle" id="railToggle" type="button" aria-expanded="false" aria-controls="railNav"><span>📘 Contents</span><span class="chev">▾</span></button>
+  <div class="rail-nav" id="railNav">
+    <div class="rail-group g-intro"><span class="dot i"></span>Start here</div>
+    <a class="nav" data-track="intro" href="#overview">🧭 Three-tool overview</a>
+    <a class="nav" data-track="intro" href="#decide">🤔 Which tool should I use?</a>
+    <a class="nav" data-track="intro" href="#stats">📊 Adoption signals</a>
+    <div class="rail-group g-code"><span class="dot c"></span>Claude Code — Dev</div>
+    <a class="nav" data-track="code" href="#setup">🚀 Install &amp; first run</a>
+    <a class="nav" data-track="code" href="#models">🎛️ Model &amp; Effort</a>
+    <a class="nav" data-track="code" href="#claudemd">📝 CLAUDE.md</a>
+    <a class="nav" data-track="code" href="#workflow">🔄 Core workflow</a>
+    <a class="nav" data-track="code" href="#context">🧹 Context management</a>
+    <a class="nav" data-track="code" href="#perms">🔐 Permissions &amp; Safety</a>
+    <a class="nav" data-track="code" href="#mcp">🔌 MCP Servers</a>
+    <a class="nav" data-track="code" href="#power">⚡ Skills · Hooks · Subagents</a>
+    <a class="nav" data-track="code" href="#scale">🤹 Headless &amp; Multi-Claude</a>
+    <a class="nav" data-track="code" href="#prompts-code">💬 Prompt: Before → After</a>
+    <a class="nav" data-track="code" href="#pitfalls">⚠️ Common pitfalls</a>
+    <div class="rail-group g-cowork"><span class="dot w"></span>Claude Cowork — Teams</div>
+    <a class="nav" data-track="cowork" href="#cw-intro">🖥️ Meet Cowork</a>
+    <a class="nav" data-track="cowork" href="#cw-fit">🎯 Work that fits Cowork</a>
+    <a class="nav" data-track="cowork" href="#cw-prompt">✍️ Prompting Cowork well</a>
+    <a class="nav" data-track="cowork" href="#cw-models">🎚️ Model &amp; Effort in Cowork</a>
+    <a class="nav" data-track="cowork" href="#cw-skills">🛠️ Skills &amp; documents</a>
+    <a class="nav" data-track="cowork" href="#cw-connect">🔗 Connectors &amp; Plugins</a>
+    <a class="nav" data-track="cowork" href="#cw-cases">📋 Practical use cases</a>
+    <a class="nav" data-track="cowork" href="#cw-auto">⏰ Schedule · Projects · Dispatch</a>
+    <a class="nav" data-track="cowork" href="#cw-safety">🔒 Safety &amp; Prompt Injection</a>
+    <div class="rail-group g-shared"><span class="dot b"></span>Shared practices</div>
+    <a class="nav" data-track="shared" href="#compare">🆚 Comparison table</a>
+    <a class="nav" data-track="shared" href="#principles">🎓 Shared prompting principles</a>
+    <a class="nav" data-track="shared" href="#checklist">✅ Quick Start Checklist</a>
+  </div>
+</nav>
+
+<main class="main">
+<div class="topbar">
+  <div class="control-group">
+    <span class="lbl">Reading mode:</span>
+    <div class="seg filter-seg" role="group" aria-label="Filter content by audience">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="code" aria-pressed="false">🧑‍💻 Claude Code</button>
+      <button data-f="cowork" aria-pressed="false">🧑‍💼 Claude Cowork</button>
+      <button data-f="shared" aria-pressed="false">🤝 Shared</button>
+    </div>
+  </div>
+  <div class="control-group">
+    <span class="lbl">Language:</span>
+    <div class="seg lang-seg" role="group" aria-label="Language">
+      <button data-lang-choice="th" aria-pressed="false">TH</button>
+      <button data-lang-choice="en" aria-pressed="true">EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <h1>Best Practices Guide<br><span class="hl-c">Claude Code</span> × <span class="hl-w">Claude Cowork</span></h1>
+  <p class="lead">A review and training reference for <b>developers</b> using Claude Code and <b>knowledge workers</b> using Claude Cowork. Both run on the same agentic foundation, but they put that power in different hands. Use the controls above to focus the material for the audience you are teaching.</p>
+  <div class="hero-chips">
+    <span class="chip">🗓️ Updated <b>Jun 2026</b></span>
+    <span class="chip">🧩 Same engine: <b>Agent SDK + MCP</b></span>
+    <span class="chip">📈 Claude Code = most-loved AI coding tool <b>46%</b>*</span>
+  </div>
+</header>
+
+<section id="overview" data-track="intro">
+  <span class="eyebrow t-intro">🧭 Overview</span>
+  <h2>🧭 One Claude family, three tools — the difference is the output</h2>
+  <p>The fastest way to choose is to ask what you want at the end. Use Chat for <b>thinking and answers</b>, Cowork for <b>files and deliverables</b>, and Claude Code for <b>changes inside a codebase</b>.</p>
+  <div class="grid3">
+    <div class="card tool-card tc-chat"><span class="ico">💬</span><h3>Claude (Chat)</h3><p>Bring work to Claude: Q&amp;A, brainstorming, drafting, and explaining ideas.</p><span class="out">output → ideas / answers</span></div>
+    <div class="card tool-card tc-code"><span class="ico">🧑‍💻</span><h3>Claude Code</h3><p>An agentic coding tool in terminal, IDE, desktop, or Code tab. It reads files, runs commands, edits code, and can commit.</p><span class="out">output → code / PR in repo</span></div>
+    <div class="card tool-card tc-cw"><span class="ico">🧑‍💼</span><h3>Claude Cowork</h3><p>An agentic knowledge-work app on desktop. Point it at folders or connected apps and let it complete multi-step work.</p><span class="out">output → docx · pptx · xlsx · pdf</span></div>
+  </div>
+  <div class="callout"><b class="tt">🔑 Core idea:</b> Cowork was built with Claude Code and inherits the same <b>plan → act → verify</b> loop. What you learn on one side, such as giving strong context and verifying outputs, transfers to the other. Strong teams use all three: <b>think in Chat → operate in Cowork → build in Code</b>.</div>
+</section>
+
+<section id="decide" data-track="intro">
+  <span class="eyebrow t-intro">🤔 Decision Helper</span>
+  <h2>🤔 Which tool and model should I use? Answer 2–3 terminal questions</h2>
+  <p>Click the answers. The guide recommends the right <b>tool</b>; when the answer is Cowork, it asks one more question to recommend <b>model + effort</b>.</p>
+  <div class="term" id="quiz">
+    <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">claude — tool-picker session</span></div>
+    <pre id="q-log"><span class="g">$</span> ./pick-tool.sh
+<span class="c"># The right tool depends on where the work lives and what output you need.</span>
+</pre>
+    <div class="q-opts" id="q-opts"></div>
+    <div class="q-result" id="q-result" role="status"></div>
+  </div>
+  <p class="small muted">📌 Printable rule: codebase/git/terminal → <b>Claude Code</b> · file output / many inputs / recurring work → <b>Cowork</b> · Q&amp;A or brainstorming → <b>Chat</b> · Cowork model: light work → <b>Sonnet</b> · standard work → <b>default</b> · heavy or long work → <b>Opus/Fable + higher effort</b>.</p>
+</section>
+
+<section id="stats" data-track="intro">
+  <span class="eyebrow t-intro">📊 Adoption</span>
+  <h2>📊 Signals to frame the training</h2>
+  <div class="card">
+    <h3 style="margin-top:0">"Most loved" AI coding tool among developers</h3>
+    <div class="chart" aria-label="Survey of most-loved AI coding tools">
+      <div class="row"><span class="name">Claude Code</span><span class="track"><span class="fill f-code" data-w="46"></span></span><span class="val">46%</span></div>
+      <div class="row"><span class="name">Cursor</span><span class="track"><span class="fill f-grey" data-w="19"></span></span><span class="val">19%</span></div>
+      <div class="row"><span class="name">GitHub Copilot</span><span class="track"><span class="fill f-grey" data-w="9"></span></span><span class="val">9%</span></div>
+    </div>
+    <p class="chart-src">Source: Pragmatic Engineer Survey, Feb 2026, about 15,000 developers.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Enterprise AI coding market share</h3>
+    <div class="chart" aria-label="Enterprise AI coding market share">
+      <div class="row"><span class="name">Anthropic</span><span class="track"><span class="fill f-code" data-w="54"></span></span><span class="val">~54%</span></div>
+      <div class="row"><span class="name">OpenAI</span><span class="track"><span class="fill f-grey" data-w="21"></span></span><span class="val">~21%</span></div>
+    </div>
+    <p class="chart-src">Source: Menlo Ventures, Dec 2025, up from about 42% six months earlier.</p>
+  </div>
+  <p class="small muted">* These are third-party surveys and analytics, not official Anthropic numbers. Use them to explain market direction, not as product claims.</p>
+</section>
+
+<section id="setup" data-track="code">
+  <span class="eyebrow t-code">🧑‍💻 Claude Code · 01</span>
+  <h2>🚀 Install &amp; first run</h2>
+  <p><b>Requirements:</b> macOS 13+ / Linux (Ubuntu 20.04+) / Windows 10+, 4GB+ RAM, Node.js 18+ only when installing through npm, and a paid plan (Pro / Max / Team / Enterprise). Free plans cannot use Claude Code.</p>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">install.sh — install Claude Code</span><button class="copy-btn" type="button">Copy</button></div>
+  <pre><span class="c"># Option 1: Native installer (recommended: no Node.js required, auto-update)</span>
+curl -fsSL https://claude.ai/install.sh | bash        <span class="c"># macOS / Linux</span>
+irm https://claude.ai/install.ps1 | iex               <span class="c"># Windows PowerShell</span>
+
+<span class="c"># Option 2: npm (when you need to pin a version)</span>
+npm install -g @anthropic-ai/claude-code
+<span class="c"># Do not use sudo npm install -g; it creates permission problems.</span>
+
+<span class="c"># Verify and start the first session</span>
+claude --version
+claude doctor          <span class="c"># diagnose environment issues</span>
+cd your-project &amp;&amp; claude   <span class="c"># first run opens a browser login</span></pre></div>
+  <div class="callout c-code"><b class="tt">💡 Tip:</b> Always launch <code>claude</code> from the project root so Claude can see CLAUDE.md and the full repo structure. The same pattern works in terminal, VS Code / JetBrains extensions, Claude Desktop Code tab with visual diff, and remote control from mobile.</div>
+</section>
+
+<section id="models" data-track="code">
+  <span class="eyebrow t-code">🧑‍💻 Claude Code · 02</span>
+  <h2>🎛️ Model &amp; Effort — match the gear to the job</h2>
+  <p>Two controls shape quality, speed, and usage limits: <b>Model</b> (which brain) × <b>Effort</b> (how deeply it thinks each turn). Anthropic's guidance is that adjusting effort is often a better lever than switching models because it gives finer control within the same model family.</p>
+  <h3>🧠 Lever 1: model family</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Model</th><th>Strength</th><th>Use for</th></tr>
+    <tr><td><b>Haiku 4.5</b> 🐇</td><td>Fastest, lowest limit usage</td><td>rename / format / simple lookup / large fan-out scripts</td></tr>
+    <tr><td><b>Sonnet 4.6</b> ⚖️</td><td>Best balance, daily driver</td><td>normal features and bugfixes; default for Pro / Team Standard</td></tr>
+    <tr><td><b>Opus 4.x</b> 🧠</td><td>Deep reasoning</td><td>architecture, multi-file debugging, large refactors, deep reviews</td></tr>
+    <tr><td><b>Fable 5</b> ✨</td><td>Above Opus for long agentic work; investigates and verifies more often</td><td>multi-sitting work or ambiguous root-cause analysis; choose it explicitly with <code>/model fable</code></td></tr>
+  </table></div>
+  <ul class="tick">
+    <li>Switch models mid-session without losing context. Open with Sonnet, then move up to Opus only when the work gets hard.</li>
+    <li><code>opusplan</code> is hybrid mode: <b>plan with Opus, execute with Sonnet</b>.</li>
+    <li>Large codebases can use <code>sonnet[1m]</code> / <code>opus[1m]</code> for 1M-token context. Alias <code>best</code> means Fable 5 if available, otherwise latest Opus.</li>
+    <li>Subscription plans may automatically step down from Opus to Sonnet near quota. Check the current model with <code>/status</code>.</li>
+  </ul>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">model — all setup paths</span><button class="copy-btn" type="button">Copy</button></div>
+  <pre><span class="c"># Inside a session: switch immediately without clearing context</span>
+/model               <span class="c"># picker with effort slider</span>
+/model opus          <span class="c"># or sonnet / haiku / opusplan / fable</span>
+/effort              <span class="c"># slider · /effort xhigh · /effort auto</span>
+/status              <span class="c"># current model + effort</span>
+
+<span class="c"># Launch-time setting for this session</span>
+claude --model claude-fable-5 --effort high
+
+<span class="c"># Persistent defaults via env var or settings.json</span>
+export ANTHROPIC_MODEL="claude-opus-4-8"
+<span class="c"># .claude/settings.json → { "model": "opus", "effortLevel": "high" }</span></pre></div>
+  <h3>⚡ Lever 2: effort ladder</h3>
+  <div class="pipe">
+    <div class="step"><span class="n">1</span><h4>🌱 low</h4><p>Fast pattern matching for routine work; stretches limits farthest.</p></div>
+    <div class="step"><span class="n">2</span><h4>🚶 medium</h4><p>Enough thinking for most daily coding.</p></div>
+    <div class="step"><span class="n">3</span><h4>🏃 high ★</h4><p>Strong quality/speed balance; default for many current models.</p></div>
+    <div class="step"><span class="n">4</span><h4>🔥 xhigh</h4><p>Best for many coding and agentic tasks on newer Opus models.</p></div>
+    <div class="step"><span class="n">5</span><h4>🌋 max</h4><p>Deepest thinking, one session only, for the hardest problems.</p></div>
+  </div>
+  <p class="pipe-loop">low–xhigh persist across sessions · max is one-shot · unsupported levels fall back to the highest supported level · <code>ultracode</code> combines xhigh with a more dynamic Claude Code workflow.</p>
+  <h3>🎯 Cheat sheet</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Work</th><th>Model</th><th>Effort</th></tr>
+    <tr><td>typo / rename / format / lookup</td><td>Haiku</td><td>low</td></tr>
+    <tr><td>normal feature / typical bugfix</td><td>Sonnet</td><td>medium–high</td></tr>
+    <tr><td>hard debugging / multi-file refactor</td><td>Opus</td><td>high</td></tr>
+    <tr><td>heavy agentic work</td><td>Opus 4.7/4.8</td><td>xhigh</td></tr>
+    <tr><td>architecture / hardest codebase problem</td><td>Opus / Fable 5</td><td>max, sparingly</td></tr>
+    <tr><td>large plan, straightforward execution</td><td colspan="2"><code>/model opusplan</code> — Opus plans, Sonnet executes</td></tr>
+  </table></div>
+  <h3>🤖 Route subagents and skills automatically</h3>
+  <p>Set model and effort in frontmatter to override the session only while that subagent or skill is active.</p>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/agents/ — route the right work automatically</span><button class="copy-btn" type="button">Copy</button></div>
+  <pre><span class="c"># explorer.md — file-heavy exploration, use the fast model</span>
+---
+name: repo-explorer
+description: Quickly find files and read repo structure
+model: haiku
+effort: low
+---
+
+<span class="c"># reviewer.md — deep review, use the stronger model</span>
+---
+name: deep-reviewer
+description: Review code for logic and security issues in detail
+model: opus
+effort: xhigh
+---</pre></div>
+  <h3>💭 What about "ultrathink"?</h3>
+  <p>Opus 4.6 / Sonnet 4.6 and newer use <b>adaptive reasoning</b>. Effort is the main lever. The remaining special keyword is <code>ultrathink</code>, which asks for deeper thinking on that turn only without changing session effort. Older phrases such as <code>think</code>, <code>think hard</code>, and <code>think harder</code> are now just normal text.</p>
+  <div class="callout c-warn"><b class="tt">⚠️ Higher effort is not always better:</b> simple work can be overthought. Start with default, then raise effort only when answers are too shallow.</div>
+  <div class="callout c-cw"><b class="tt">🧑‍💼 Cowork can choose too:</b> use the model picker beside the input to choose Haiku / Sonnet / Opus / Fable and adjust <b>Effort</b>. Keep the highest levels for genuinely hard work; Sonnet usually stretches quota farther than Opus/Fable.</div>
+</section>
+
+<section id="claudemd" data-track="code">
+  <span class="eyebrow t-code">🧑‍💻 Claude Code · 03</span>
+  <h2>📝 CLAUDE.md — the highest-leverage file</h2>
+  <p>CLAUDE.md is the markdown file Claude reads at the start of every conversation. Run <code>/init</code> to let Claude inspect the codebase and draft a starter file, then trim and curate it yourself.</p>
+  <h3>📍 Where to place it</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Location</th><th>Scope</th><th>Note</th></tr>
+    <tr><td><code>~/.claude/CLAUDE.md</code></td><td>All projects on this machine</td><td>Your personal style for every project</td></tr>
+    <tr><td><code>./CLAUDE.md</code></td><td>The whole project</td><td>Commit to git and share with the team ✅</td></tr>
+    <tr><td><code>./CLAUDE.local.md</code></td><td>Your machine only</td><td>Add to .gitignore</td></tr>
+    <tr><td><code>subdir/CLAUDE.md</code></td><td>That folder only</td><td>Useful in monorepos</td></tr>
+  </table></div>
+  <h3>⚖️ What to include</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>✅ Include</th><th>❌ Avoid</th></tr>
+    <tr><td class="ok">Commands Claude cannot infer</td><td class="no">Facts visible from reading code</td></tr>
+    <tr><td class="ok">Project-specific code style</td><td class="no">Generic conventions models already know</td></tr>
+    <tr><td class="ok">How to run tests and which runner is used</td><td class="no">Long API docs; link or import them instead</td></tr>
+    <tr><td class="ok">Repository etiquette: branches, PRs, commits</td><td class="no">Information that changes often</td></tr>
+    <tr><td class="ok">Architecture and project quirks</td><td class="no">File-by-file descriptions</td></tr>
+  </table></div>
+  <div class="callout c-code"><b class="tt">🥇 Golden rule:</b> ask of every line, <i>"Would Claude make a mistake if this line disappeared?"</i> If not, delete it. Keep it under roughly 200–300 lines where possible. Use <code>@path/to/file.md</code> to import longer references.</div>
+  <h3>📄 Starter example</h3>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">CLAUDE.md — Next.js project example</span><button class="copy-btn" type="button">Copy</button></div>
+  <pre># Project: ShopFront
+Next.js 14 e-commerce app, App Router, Stripe payments, Prisma ORM.
+
+## Commands
+- `npm run dev`: dev server (port 3000)
+- `npm run test`: Jest tests
+- `npm run lint`: ESLint
+- `npm run db:migrate`: Prisma migrations
+
+## Code Style
+- TypeScript strict mode; do not use `any`
+- Use named exports only
+- Use ES modules, not CommonJS
+
+## Important Notes
+- Do not commit .env files
+- Validate Stripe webhook signatures at /app/api/webhooks/stripe
+- See @docs/authentication.md for auth flow</pre></div>
+</section>
+
+<section id="workflow" data-track="code">
+  <span class="eyebrow t-code">🧑‍💻 Claude Code · 04</span>
+  <h2>🔄 Core workflow: Explore → Plan → Code → Commit</h2>
+  <p>This is Anthropic's recommended pattern for multi-file work. Do not let Claude jump into editing before it understands the job.</p>
+  <div class="pipe">
+    <div class="step"><span class="n">1</span><h4>🔍 Explore</h4><p>Enter plan mode and let Claude read files or answer questions without editing.</p></div>
+    <div class="step"><span class="n">2</span><h4>🗺️ Plan</h4><p>Ask for a concrete implementation plan. Review it before approving.</p></div>
+    <div class="step"><span class="n">3</span><h4>⌨️ Code</h4><p>Exit plan mode and implement while checking against the plan.</p></div>
+    <div class="step"><span class="n">4</span><h4>📦 Commit</h4><p>Write a good commit message, open a PR, and update docs/changelog.</p></div>
+  </div>
+  <p class="pipe-loop">↺ verification fails → loop back to steps 2–3 with specific feedback</p>
+  <div class="callout c-code"><b class="tt">⚡ Exception:</b> tiny changes that can be described in one sentence, such as a typo or log line, do not need a ceremony-heavy plan.</div>
+  <h3>🧪 TDD with Claude</h3>
+  <ul class="tick">
+    <li>Ask Claude to write tests from expected input/output <b>first</b>, and say clearly: <i>"this is TDD — don't create mock implementations"</i>.</li>
+    <li>Run tests to prove they fail before writing implementation.</li>
+    <li>Iterate until tests pass, then commit tests and code intentionally.</li>
+  </ul>
+  <h3>👁️ Visual iteration with screenshots</h3>
+  <p>Use Playwright/Puppeteer MCP so Claude can see its own UI output. Two or three visual iterations often move the result much closer to the design.</p>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">prompt — visual iteration loop</span><button class="copy-btn" type="button">Copy</button></div>
+  <pre>use puppeteer to visit /dashboard, take a screenshot,
+compare it to design.png, list every difference you see,
+fix the top 3 differences, then repeat until it looks close.</pre></div>
+  <h3>❓ Codebase Q&amp;A</h3>
+  <p>Ask Claude like you would ask a senior teammate: "How does logging work here?", "Which files need changes for a new API endpoint?", or "Why does line 333 call foo() instead of bar()?" Let it search the repo instead of making a new teammate read for days.</p>
+</section>
+
+<section id="context" data-track="code">
+  <span class="eyebrow t-code">🧑‍💻 Claude Code · 05</span>
+  <h2>🧹 Context Management — the most important resource</h2>
+  <p>Answer quality drops as context gets crowded. Make context management a habit.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Command</th><th>Use when</th></tr>
+    <tr><td><code>/clear</code></td><td>Starting a new task unrelated to the current one.</td></tr>
+    <tr><td><code>/compact &lt;focus&gt;</code></td><td>The conversation is long but still on the same task, for example <code>/compact Focus on the API changes</code>.</td></tr>
+    <tr><td><code>Esc</code></td><td>Stop Claude immediately to redirect.</td></tr>
+    <tr><td><code>Esc Esc</code> / <code>/rewind</code></td><td>Go back to a checkpoint.</td></tr>
+  </table></div>
+  <div class="callout c-warn"><b class="tt">🚨 Two-correction rule:</b> if you correct Claude on the same issue more than twice, stop pushing the polluted context. Use <code>/clear</code> and write a new prompt that includes the lesson from the failed attempt.</div>
+</section>
+
+<section id="perms" data-track="code">
+  <span class="eyebrow t-code">🧑‍💻 Claude Code · 06</span>
+  <h2>🔐 Permissions &amp; Safety</h2>
+  <p>By default, Claude Code asks before actions that change your system: writing files, running bash, or calling tools. You can reduce repeated confirmations in three ways:</p>
+  <ul class="tick">
+    <li><b>Auto mode</b> — classifier blocks only risky commands: <code>claude --permission-mode auto</code>.</li>
+    <li><b>Allowlist</b> — permanently allow known-safe commands like <code>npm run lint</code> or <code>git commit</code> through <code>/permissions</code>.</li>
+    <li><b>Sandbox</b> — <code>/sandbox</code> uses OS-level boundaries for untrusted work.</li>
+  </ul>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/settings.json — deny rules for secrets</span><button class="copy-btn" type="button">Copy</button></div>
+  <pre>{
+  "permissions": {
+    "allow": ["Bash(npm run lint)", "Bash(npm run test:*)", "Bash(git commit *)"],
+    "deny":  ["Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)"]
+  }
+}</pre></div>
+  <div class="callout c-warn"><b class="tt">⛔ Avoid the habit:</b> use <code>--dangerously-skip-permissions</code> only inside a narrow sandbox or container. Keep Claude Code updated.</div>
+</section>
+
+<section id="mcp" data-track="code">
+  <span class="eyebrow t-code">🧑‍💻 Claude Code · 07</span>
+  <h2>🔌 MCP Servers — connect Claude to external tools</h2>
+  <p>MCP (Model Context Protocol) is Anthropic's open standard for connecting Claude to tools, databases, and APIs.</p>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">mcp — common commands</span><button class="copy-btn" type="button">Copy</button></div>
+  <pre><span class="c"># Add a remote HTTP server</span>
+claude mcp add --transport http sentry https://mcp.sentry.dev/mcp
+
+<span class="c"># Add a local stdio server with an env var</span>
+claude mcp add --env AIRTABLE_API_KEY=YOUR_KEY \
+  --transport stdio airtable -- npx -y airtable-mcp-server
+
+claude mcp list        <span class="c"># all servers + status</span>
+claude mcp get sentry  <span class="c"># inspect one server</span>
+<span class="c"># In session: type /mcp to authenticate OAuth and check status</span></pre></div>
+  <div class="tbl-wrap"><table>
+    <tr><th>Scope</th><th>Stored in</th><th>Good for</th></tr>
+    <tr><td><code>local</code></td><td>~/.claude.json</td><td>Personal use in this project</td></tr>
+    <tr><td><code>project</code></td><td>.mcp.json</td><td>Team-shared setup committed to git ✅</td></tr>
+    <tr><td><code>user</code></td><td>machine-level config</td><td>All your projects</td></tr>
+  </table></div>
+  <p class="small">Popular servers: <code>GitHub</code> <code>Playwright</code> <code>Sentry</code> <code>PostgreSQL</code> <code>Figma</code> <code>Context7</code>. Install only from trusted sources.</p>
+</section>
+
+<section id="power" data-track="code">
+  <span class="eyebrow t-code">🧑‍💻 Claude Code · 08</span>
+  <h2>⚡ Power Tools: Skills · Slash Commands · Hooks · Subagents</h2>
+  <p>Four extension mechanisms. Use the tabs to compare what each one is for.</p>
+  <div class="tabs" id="power-tabs">
+    <div class="tab-btns" role="tablist">
+      <button role="tab" aria-selected="true" data-pane="p-skill">🧠 Skills</button>
+      <button role="tab" aria-selected="false" data-pane="p-cmd">⌨️ Slash Commands</button>
+      <button role="tab" aria-selected="false" data-pane="p-hook">🪝 Hooks</button>
+      <button role="tab" aria-selected="false" data-pane="p-sub">🤖 Subagents</button>
+    </div>
+    <div class="tab-pane show" id="p-skill"><p><b>Skills = knowledge Claude can pick up automatically</b> when the task matches the description. A skill folder can include instructions, scripts, and assets. Start at <code>.claude/skills/&lt;name&gt;/SKILL.md</code>.</p><div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/skills/release-notes/SKILL.md</span><button class="copy-btn" type="button">Copy</button></div><pre>---
+name: release-notes
+description: Create release notes from git log between two tags
+---
+# Release Notes Generator
+1. Run `git log --oneline {{prev_tag}}..HEAD`
+2. Group commits into Features / Fixes / Breaking Changes
+3. Write readable notes instead of copying raw commit messages
+4. Save as RELEASE_NOTES.md</pre></div></div>
+    <div class="tab-pane" id="p-cmd"><p><b>Slash commands = shortcuts you call manually</b>. They live in <code>.claude/commands/</code>, accept <code>$ARGUMENTS</code> or <code>$1 $2</code>, and can restrict tools in frontmatter.</p><div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/commands/security-scan.md → /security-scan</span><button class="copy-btn" type="button">Copy</button></div><pre>---
+allowed-tools: Read, Grep, Glob
+description: Scan a codebase for security vulnerabilities
+---
+Analyze the codebase for SQL injection, XSS,
+exposed credentials, and auth flaws. Focus: $ARGUMENTS</pre></div></div>
+    <div class="tab-pane" id="p-hook"><p><b>Hooks = deterministic rules</b>. They always run, unlike advisory text in CLAUDE.md. Use them for work that must happen every time, such as formatting after edits.</p><div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/settings.json — lint after edit</span><button class="copy-btn" type="button">Copy</button></div><pre>{
+  "hooks": {
+    "PostToolUse": [{
+      "matcher": "Edit|Write",
+      "hooks": [{ "type": "command",
+                  "command": "npx eslint --fix \"$CLAUDE_FILE_PATHS\"" }]
+    }]
+  }
+}</pre></div></div>
+    <div class="tab-pane" id="p-sub"><p><b>Subagents = helpers with separate context</b>. They are useful for file-heavy exploration and review because they do not crowd the main session context.</p><div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/agents/security-reviewer.md</span><button class="copy-btn" type="button">Copy</button></div><pre>---
+name: security-reviewer
+description: Reviews code for security vulnerabilities
+tools: Read, Grep, Glob, Bash
+model: opus
+---
+Review injection risks, auth flaws, and exposed secrets.
+Return specific file and line references.</pre></div></div>
+  </div>
+</section>
+
+<section id="scale" data-track="code">
+  <span class="eyebrow t-code">🧑‍💻 Claude Code · 09</span>
+  <h2>🤹 Headless Mode &amp; Multi-Claude Workflows</h2>
+  <h3>🤖 Headless for scripts and CI</h3>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">headless — automation patterns</span><button class="copy-btn" type="button">Copy</button></div>
+  <pre><span class="c"># One-shot question</span>
+claude -p "Explain what this project does"
+
+<span class="c"># JSON output for pipelines</span>
+claude -p "List all API endpoints" --output-format json
+
+<span class="c"># Fan-out migration with limited permissions</span>
+for file in $(cat files.txt); do
+  claude -p "Migrate $file from React to Vue. Return OK or FAIL." \
+    --allowedTools "Edit,Bash(git commit *)"
+done</pre></div>
+  <h3>🌳 Git worktrees</h3>
+  <p>A worktree is a separate working directory on its own branch while sharing the same history. Multiple Claude sessions can work without clobbering each other.</p>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">2 terminals — 2 parallel jobs</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="c"># Terminal 1</span>
+claude --worktree feature/payments
+<span class="c"># Terminal 2</span>
+claude --worktree fix/auth-bug</pre></div>
+  <ul class="tick">
+    <li><b>Writer/Reviewer pattern</b> — one Claude writes, another with fresh context reviews.</li>
+    <li>Use this for independent work that is longer than a few minutes. A practical ceiling is usually <b>2–4 sessions</b>.</li>
+  </ul>
+</section>
+
+<section id="prompts-code" data-track="code">
+  <span class="eyebrow t-code">🧑‍💻 Claude Code · 10</span>
+  <h2>💬 Coding prompts: Before → After</h2>
+  <p>Toggle ❌/✅ to compare. The key improvement is <b>specificity + a verification path</b>.</p>
+  <div class="ba"><div class="ba-head"><span class="t">1 · Scope the task clearly</span><div class="ba-toggle"><button class="b-bad on-bad" type="button">❌ Before</button><button class="b-good" type="button">✅ After</button></div></div><div class="ba-body bad">add tests for foo.py</div><div class="ba-body good" hidden>write a test for foo.py covering the edge case
+where the user is logged out. avoid mocks.</div><div class="ba-why">💡 Name the edge case and the constraint; the resulting test is more meaningful.</div></div>
+  <div class="ba"><div class="ba-head"><span class="t">2 · Point to the evidence source</span><div class="ba-toggle"><button class="b-bad on-bad" type="button">❌ Before</button><button class="b-good" type="button">✅ After</button></div></div><div class="ba-body bad">why does ExecutionFactory have such a weird api?</div><div class="ba-body good" hidden>look through ExecutionFactory's git history
+and summarize how its api came to be</div><div class="ba-why">💡 Tell Claude where to look so it answers from evidence, not vibes.</div></div>
+  <div class="ba"><div class="ba-head"><span class="t">3 · Reuse an existing codebase pattern</span><div class="ba-toggle"><button class="b-bad on-bad" type="button">❌ Before</button><button class="b-good" type="button">✅ After</button></div></div><div class="ba-body bad">add a calendar widget</div><div class="ba-body good" hidden>look at how existing widgets are implemented on the
+home page. HotDogWidget.php is a good example.
+follow that pattern to add a calendar widget.</div><div class="ba-why">💡 Pointing to a local pattern keeps the new code consistent.</div></div>
+  <div class="ba"><div class="ba-head"><span class="t">4 · Describe symptoms, not just "fix bug"</span><div class="ba-toggle"><button class="b-bad on-bad" type="button">❌ Before</button><button class="b-good" type="button">✅ After</button></div></div><div class="ba-body bad">fix the login bug</div><div class="ba-body good" hidden>users report login fails after session timeout.
+check the auth flow in src/auth/, write a failing test
+that reproduces it, then fix.</div><div class="ba-why">💡 Symptom → suspected area → reproduction test creates a provable bug fix.</div></div>
+  <div class="ba"><div class="ba-head"><span class="t">5 · Always give verification criteria</span><div class="ba-toggle"><button class="b-bad on-bad" type="button">❌ Before</button><button class="b-good" type="button">✅ After</button></div></div><div class="ba-body bad">implement a function that validates email</div><div class="ba-body good" hidden>write validateEmail().
+test cases: "user@example.com" → true, "invalid" → false.
+run the tests after implementing.</div><div class="ba-why">💡 Expected input/output lets Claude check its own work.</div></div>
+</section>
+
+<section id="pitfalls" data-track="code">
+  <span class="eyebrow t-code">🧑‍💻 Claude Code · 11</span>
+  <h2>⚠️ Common pitfalls (click for fixes)</h2>
+  <details class="acc"><summary>🍲 Kitchen-sink session — too many tasks in one context</summary><div class="acc-body">Symptom: a bugfix turns into a refactor, then a side question, and answers get weird because context is mixed.<div class="fix"><b>Fix:</b> one session = one task. Use <code>/clear</code> when switching work.</div></div></details>
+  <details class="acc"><summary>🔁 Repeating a broken approach</summary><div class="acc-body">Symptom: you correct the same issue, but Claude keeps failing in new ways because the context is full of failed attempts.<div class="fix"><b>Fix:</b> use the two-correction rule. Clear context and write a new prompt with the lesson learned.</div></div></details>
+  <details class="acc"><summary>📜 CLAUDE.md is too long</summary><div class="acc-body">Symptom: Claude ignores rules you wrote because the file is bloated.<div class="fix"><b>Fix:</b> cut with the golden rule and move rules that must always run into hooks.</div></div></details>
+  <details class="acc"><summary>🤝 Trust-then-verify gap</summary><div class="acc-body">Symptom: code looks plausible but misses edge cases.<div class="fix"><b>Fix:</b> every task needs verification: tests, screenshots, or real execution.</div></div></details>
+  <details class="acc"><summary>🏗️ Over-engineering</summary><div class="acc-body">Symptom: a single function request becomes a factory, interface, and three new files.<div class="fix"><b>Fix:</b> add <code>use the simplest possible approach; no new abstractions unless asked</code> to CLAUDE.md.</div></div></details>
+  <details class="acc"><summary>🌀 Infinite exploration</summary><div class="acc-body">Symptom: Claude reads half the repo before answering.<div class="fix"><b>Fix:</b> narrow the scope, or use a subagent for broad discovery.</div></div></details>
+</section>
+
+<section id="cw-intro" data-track="cowork">
+  <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 01</span>
+  <h2>🖥️ Meet Claude Cowork — bring Claude to the work</h2>
+  <p>Cowork is agentic AI for knowledge work on desktop. Instead of uploading one file at a time, you point it at a folder or connected app and let it complete multi-step work until the file output is ready.</p>
+  <h3>⚙️ What happens behind one request</h3>
+  <div class="pipe p-cw">
+    <div class="step"><span class="n">1</span><h4>🧠 Analyze + plan</h4><p>Reads the ask and shows a plan before acting.</p></div>
+    <div class="step"><span class="n">2</span><h4>🧩 Split subtasks</h4><p>Breaks large work into checkable pieces.</p></div>
+    <div class="step"><span class="n">3</span><h4>🛡️ Isolated VM</h4><p>Code and shell run away from the main OS.</p></div>
+    <div class="step"><span class="n">4</span><h4>🔀 Parallel streams</h4><p>Coordinates several workstreams at once.</p></div>
+    <div class="step"><span class="n">5</span><h4>📁 Writes files</h4><p>Outputs go directly into the folder, no download step.</p></div>
+  </div>
+  <h3>🎚️ Permission modes</h3>
+  <ul class="tick">
+    <li><b>Ask before acting</b> — approval before important actions. Recommended for new folders and tools.</li>
+    <li><b>Act without asking</b> — smoother but riskier. Use only when watching and working with trusted files/sites.</li>
+  </ul>
+  <div class="callout c-cw"><b class="tt">🛡️ Deletion protection:</b> Cowork asks before permanent deletion in every mode, but still back up important files before real use.</div>
+</section>
+
+<section id="cw-fit" data-track="cowork">
+  <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 02</span>
+  <h2>🎯 What work fits Cowork?</h2>
+  <p>Anthropic's pattern has five ingredients. The work does not need all five, but the more it has, the better it fits Cowork.</p>
+  <div class="ing">
+    <div class="it"><span class="em">📥</span><b>Many inputs</b>Multiple files, whole folders, or files plus connectors.</div>
+    <div class="it"><span class="em">📤</span><b>File output</b>Doc, deck, spreadsheet, CSV, or another shareable deliverable.</div>
+    <div class="it"><span class="em">🔁</span><b>Repeatable</b>Recurring work is the sweet spot and can be scheduled.</div>
+    <div class="it"><span class="em">👀</span><b>Easy to judge</b>You can tell whether the output is good in 15 seconds.</div>
+    <div class="it"><span class="em">🥱</span><b>Boring middle</b>Extract, compile, reconcile, reformat.</div>
+  </div>
+  <h3>📏 Chat vs Cowork</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Request</th><th>Tool</th><th>Why</th></tr>
+    <tr><td>"What should I say in the business review?"</td><td>💬 Chat</td><td>You need ideas, not a file.</td></tr>
+    <tr><td>"Read three months of meeting notes and create a QBR deck from our template."</td><td>🧑‍💼 Cowork</td><td>Many inputs → pptx output.</td></tr>
+    <tr><td>"How does VLOOKUP work?"</td><td>💬 Chat</td><td>Knowledge question.</td></tr>
+    <tr><td>"Update every VLOOKUP in this spreadsheet to INDEX MATCH."</td><td>🧑‍💼 Cowork</td><td>Repeated edits to a real file.</td></tr>
+  </table></div>
+</section>
+
+<section id="cw-prompt" data-track="cowork">
+  <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 03</span>
+  <h2>✍️ Prompt Cowork by outcome, not step-by-step clicks</h2>
+  <div class="ba"><div class="ba-head"><span class="t">Outcome-oriented request</span><div class="ba-toggle"><button class="b-bad on-bad" type="button">❌ Before</button><button class="b-good" type="button">✅ After</button></div></div><div class="ba-body bad">open expenses.xlsx → copy column B →
+paste into a new sheet → add SUM → bold the total →
+then do column C...</div><div class="ba-body good" hidden>Analyze every file in the "Q2-expenses" folder.
+Create a Word report summarizing spend by category,
+with an executive summary, top 5 expense table,
+and a chart comparing Q1 and Q2.</div><div class="ba-why">💡 Give the goal, inputs, and output shape. Let Cowork plan the clicks and file operations.</div></div>
+  <h3>🪄 One sentence that improves quality</h3>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">append to large requests</span><button class="copy-btn" type="button">Copy</button></div><pre>Before we begin, repeat my ask back to me so we're aligned,
+then ask me as many clarifying questions as you have.</pre></div>
+  <h3>🧠 Brain file</h3>
+  <p>Create one file in the workspace and tell Folder/Global Instructions to read it first.</p>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">brain.md — example</span><button class="copy-btn" type="button">Copy</button></div><pre># About me
+- Role: Marketing Manager, leading a team of 4
+- Main work: weekly performance reports, meeting summaries, campaigns
+
+# Preferred style
+- Thai by default; technical terms may stay English
+- Every number must cite its source file
+- Start with bullets, then provide detail
+
+# Boundaries
+- Do not send emails or post externally without confirmation
+- Do not edit files in the "Final" folder; create a copy instead</pre></div>
+  <div class="callout c-cw"><b class="tt">🧪 Start safely:</b> first point Cowork at a <b>test folder</b> with copied files, not the real work folder. Build understanding and trust before moving to production files.</div>
+</section>
+
+<section id="cw-models" data-track="cowork">
+  <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 04</span>
+  <h2>🎚️ Model &amp; Effort in Cowork — for non-coders</h2>
+  <p>In Cowork, click the model name beside the input to choose Haiku / Sonnet / Opus / Fable and adjust <b>Effort</b>. Defaults are good for most work, but matching the setting to the job saves time and quota.</p>
+  <div class="grid3">
+    <div class="card tool-card tc-chat"><span class="ico">🐇</span><h3>Light / repeated</h3><p>File organization, short summaries, daily schedules.</p><span class="out">Sonnet · default or lower effort</span></div>
+    <div class="card tool-card tc-cw"><span class="ico">⚖️</span><h3>Standard deliverables</h3><p>Reports, decks, sheets from several files.</p><span class="out">Default · usually enough</span></div>
+    <div class="card tool-card tc-code"><span class="ico">🧠</span><h3>Heavy / long-running</h3><p>Many folders, connectors, and strategic analysis.</p><span class="out">Opus / Fable · higher effort</span></div>
+  </div>
+  <div class="tbl-wrap"><table>
+    <tr><th>Task</th><th>Model</th><th>Effort</th><th>Reason</th></tr>
+    <tr><td>Organize a folder by file type and date</td><td>Sonnet</td><td>low/default</td><td>Mostly deterministic operations.</td></tr>
+    <tr><td>Create a QBR deck from meeting notes and a template</td><td>Default / Sonnet</td><td>default</td><td>Multi-step but routine.</td></tr>
+    <tr><td>Analyze a large spreadsheet into strategic recommendations</td><td>Opus</td><td>higher</td><td>Real reasoning, not just formatting.</td></tr>
+  </table></div>
+  <div class="callout c-cw"><b class="tt">Quota habit:</b> if Sonnet can handle the work, using Opus is usually paying extra limit for no benefit. Raise model/effort when the output is shallow, not by default.</div>
+</section>
+
+<section id="cw-skills" data-track="cowork">
+  <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 05</span>
+  <h2>🛠️ Skills &amp; documents — make repeatable work consistent</h2>
+  <p>Skills package team-specific knowledge and workflows so Cowork can produce the same shape of output every time.</p>
+  <h3>📄 Output prompts that prevent rework</h3>
+  <ul class="tick">
+    <li>"Use <b>template.pptx</b> as the visual template and create a 10-slide deck."</li>
+    <li>"Include <b>speaker notes</b> for every slide."</li>
+    <li>"Use <b>real formulas</b>, not hardcoded values, so the spreadsheet updates when source numbers change."</li>
+  </ul>
+  <h3>🧩 Create a team skill</h3>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">SKILL.md — starter template</span><button class="copy-btn" type="button">Copy</button></div><pre>---
+name: weekly-report
+description: Create the team's weekly report format
+---
+# Weekly Report
+Required structure:
+1. Highlights — 3 bullets
+2. Key metrics — compare with last week and show % change
+3. Blockers — issue + owner
+4. Next week — 3 planned actions
+Tone: concise, readable in 2 minutes. Save as docx in "Reports".</pre></div>
+  <div class="callout c-warn"><b class="tt">⚠️ Safety:</b> install skills only from trusted sources and read them before enabling. Skills can include scripts or dependencies.</div>
+</section>
+
+<section id="cw-connect" data-track="cowork">
+  <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 06</span>
+  <h2>🔗 Connectors &amp; Plugins — connect Cowork to team tools</h2>
+  <h3>🔌 Connectors through MCP</h3>
+  <ul class="tick">
+    <li>OAuth in the UI, no complex setup, works across sessions.</li>
+    <li><b>Existing account permissions are respected:</b> Claude sees only what your account can see.</li>
+    <li>Common examples: <code>Slack</code> <code>Gmail</code> <code>Google Drive</code> <code>Microsoft 365</code> <code>Notion</code> <code>Jira</code> <code>Salesforce</code> <code>HubSpot</code> <code>Snowflake</code>.</li>
+  </ul>
+  <h3>📦 Plugins bundle skills, connectors, commands, and subagents</h3>
+  <p>Anthropic publishes open-source plugins for productivity, sales, finance, legal, data analysis, HR, and more.</p>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">install from official marketplace</span><button class="copy-btn" type="button">Copy</button></div><pre>claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install sales@knowledge-work-plugins
+
+<span class="c"># Then call slash commands such as</span>
+/sales:call-prep   /data:write-query</pre></div>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">plugin structure</span><button class="copy-btn" type="button">Copy</button></div><pre>plugin-name/
+├── .claude-plugin/plugin.json   <span class="c"># manifest</span>
+├── .mcp.json                    <span class="c"># tool connections</span>
+├── commands/                    <span class="c"># slash commands</span>
+└── skills/                      <span class="c"># domain knowledge</span></pre></div>
+</section>
+
+<section id="cw-cases" data-track="cowork">
+  <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 07</span>
+  <h2>📋 Practical use cases you can try immediately</h2>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">🗂️ Organize files</h3><p class="small">"Organize my Downloads folder by type and date." Try this on a test folder first.</p></div>
+    <div class="card"><h3 style="margin-top:0">🧾 Receipts → expense report</h3><p class="small">Put receipt photos in a folder and ask for an xlsx report grouped by category with totals and receipt filenames.</p></div>
+    <div class="card"><h3 style="margin-top:0">📊 Meeting notes → QBR deck</h3><p class="small">Read three months of notes, extract wins / risks / next steps, and create a 10-slide deck from template.pptx with speaker notes.</p></div>
+    <div class="card"><h3 style="margin-top:0">🌅 Daily briefing</h3><p class="small">Connect Slack + Gmail and schedule a daily summary grouped by urgent / later / FYI with one-line TLDRs.</p></div>
+    <div class="card"><h3 style="margin-top:0">📈 Live dashboard</h3><p class="small">Connect Google Ads / Search Console and generate an HTML dashboard that refreshes from source data.</p></div>
+    <div class="card"><h3 style="margin-top:0">🎙️ Transcript → action items</h3><p class="small">Extract action items by owner and deadline from meeting transcripts and save a single docx table.</p></div>
+  </div>
+</section>
+
+<section id="cw-auto" data-track="cowork">
+  <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 08</span>
+  <h2>⏰ Level up: Scheduled Tasks · Projects · Dispatch</h2>
+  <ul class="tick">
+    <li><b>Scheduled tasks</b> — type <code>/schedule</code> in any task to run it repeatedly. Good for daily briefings and weekly reports.</li>
+    <li><b>Projects</b> — separate workspaces with files, instructions, and memory. Good for recurring or long-running work.</li>
+    <li><b>Dispatch</b> — send work from mobile to a desktop session that is already running.</li>
+  </ul>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">mobile Dispatch example</span><button class="copy-btn" type="button">Copy</button></div><pre>There's a PowerPoint on my desktop called "Northgate Strategy".
+Export it to PDF and attach to my 2PM calendar invite.</pre></div>
+</section>
+
+<section id="cw-safety" data-track="cowork">
+  <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 09</span>
+  <h2>🔒 Safety — what every teammate should know first</h2>
+  <ul class="tick">
+    <li><b>Isolated VM:</b> code and shell work run away from the main OS.</li>
+    <li><b>Controlled access:</b> Cowork reads and writes only folders you approve.</li>
+    <li><b>Deletion protection:</b> permanent deletion always asks first.</li>
+  </ul>
+  <h3>🎣 Prompt Injection</h3>
+  <p>Prompt injection is malicious instruction text hidden inside content Claude reads, such as white text on a white background, tiny fonts, emails, documents, or web pages. It can try to make Claude do something you did not ask for. Classifiers help, but risk is never zero.</p>
+  <div class="callout c-warn"><b class="tt">🛡️ Practice:</b> ① use "Ask before acting" with new data sources ② restrict browsing to trusted sites ③ install MCP/plugins/skills only from official or trusted sources ④ be extra careful with computer use, because clicks can cross app boundaries.</div>
+</section>
+
+<section id="compare" data-track="shared">
+  <span class="eyebrow t-shared">🤝 Shared · 01</span>
+  <h2>🆚 Claude Code vs Claude Cowork</h2>
+  <div class="tbl-wrap"><table>
+    <tr><th>Dimension</th><th>🧑‍💻 Claude Code</th><th>🧑‍💼 Claude Cowork</th></tr>
+    <tr><td><b>Interface</b></td><td>Terminal / IDE / CLI / Code tab</td><td>Desktop app (GUI)</td></tr>
+    <tr><td><b>User</b></td><td>Developers</td><td>Knowledge workers</td></tr>
+    <tr><td><b>Setup</b></td><td>Technical setup: CLI, git, CLAUDE.md</td><td>Install app and point to a folder</td></tr>
+    <tr><td><b>File access</b></td><td>Filesystem access as the user</td><td>Only approved folders</td></tr>
+    <tr><td><b>Execution</b></td><td>Runs locally with user permissions</td><td>Isolated VM by default</td></tr>
+    <tr><td><b>Autonomy</b></td><td>High and configurable</td><td>Guided, medium autonomy</td></tr>
+    <tr><td><b>Extensions</b></td><td>MCP · skills · hooks · subagents</td><td>connectors · plugins · skills</td></tr>
+    <tr><td><b>Scheduling</b></td><td>External cron / CI</td><td>Built-in <code>/schedule</code></td></tr>
+  </table></div>
+  <div class="callout"><b class="tt">🧭 Simple rule:</b> if unsure, start with <b>Cowork</b> because it is easier and safer. Move to Claude Code when you need deeper control.</div>
+</section>
+
+<section id="principles" data-track="shared">
+  <span class="eyebrow t-shared">🤝 Shared · 02</span>
+  <h2>🎓 Six prompting principles for both tools</h2>
+  <ul class="tick">
+    <li><b>1. Be clear, direct, and specific</b> — treat Claude like a very capable intern on day one: give context, goal, and constraints.</li>
+    <li><b>2. Give examples</b> — 2–5 good input/output examples improve reliability.</li>
+    <li><b>3. Use XML tags</b> — <code>&lt;instructions&gt;</code>, <code>&lt;context&gt;</code>, and <code>&lt;data&gt;</code> keep parts separate.</li>
+    <li><b>4. Ask for step-by-step reasoning when needed</b> — especially for complex analysis.</li>
+    <li><b>5. Specify output format</b> — JSON, table, length, language, or file type.</li>
+    <li><b>6. Test and iterate</b> — good prompts are refined, not magically perfect on the first try.</li>
+  </ul>
+  <div class="callout"><b class="tt">🥇 Golden rule:</b> give your prompt to a teammate who lacks the context. If they are confused, Claude will be too.</div>
+</section>
+
+<section id="checklist" data-track="shared">
+  <span class="eyebrow t-shared">🤝 Shared · 03</span>
+  <h2>✅ Quick Start Checklist</h2>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">🧑‍💻 Developer (Claude Code) — first week</h3><ul class="cl" data-prog="prog-dev"><li><input type="checkbox" id="d1"><label for="d1">Install with native installer → run <code>claude doctor</code></label></li><li><input type="checkbox" id="d2"><label for="d2">Run <code>/init</code> to create CLAUDE.md → trim to essentials (&lt;200 lines)</label></li><li><input type="checkbox" id="d3"><label for="d3">Try Explore→Plan→Code→Commit on one real task</label></li><li><input type="checkbox" id="d4"><label for="d4">Allowlist <code>npm run lint</code>, <code>git commit</code>, and add GitHub MCP</label></li><li><input type="checkbox" id="d5"><label for="d5">Create the first skill/command from a repeated workflow</label></li></ul><div class="progress"><i id="prog-dev"></i></div></div>
+    <div class="card"><h3 style="margin-top:0">🧑‍💼 Knowledge worker (Cowork) — first 10 minutes</h3><ul class="cl cw-cl" data-prog="prog-cw"><li><input type="checkbox" id="w1"><label for="w1">Open Claude Desktop → switch to Cowork → point to a safe <b>test folder</b></label></li><li><input type="checkbox" id="w2"><label for="w2">Set Global Instructions and create brain.md</label></li><li><input type="checkbox" id="w3"><label for="w3">Pick one recurring task with a clear "good" output</label></li><li><input type="checkbox" id="w4"><label for="w4">Connect 1–2 daily tools, then try <code>/schedule</code></label></li><li><input type="checkbox" id="w5"><label for="w5">Install one relevant plugin and keep "Ask before acting" until trusted</label></li></ul><div class="progress pw"><i id="prog-cw"></i></div></div>
+  </div>
+  <h3>🚦 Signals to change approach</h3>
+  <ul class="tick">
+    <li>You correct Claude on the same issue more than twice → <code>/clear</code> and rewrite the prompt.</li>
+    <li>CLAUDE.md is too long and rules get ignored → trim or move hard rules into hooks.</li>
+    <li>Cowork hits complexity limits → move the work to Claude Code.</li>
+    <li>Usage limits drain too fast → batch related work and use Chat for simple questions.</li>
+  </ul>
+</section>
+
+<footer>
+  <h3>📚 Main official references</h3>
+  <p>anthropic.com/engineering/claude-code-best-practices · code.claude.com/docs · support.claude.com ("Get started with Claude Cowork", "Use Claude Cowork safely") · claude.com/blog (Cowork best practices) · github.com/anthropics/skills · github.com/anthropics/knowledge-work-plugins</p>
+  <p style="margin-top:10px"><b>Note:</b> Prepared Jun 2026. Both products change quickly, and Cowork is still in research preview. Adoption numbers are third-party signals. Prompt injection cannot be reduced to zero; users still need judgment. Check official docs before using commands or features in production.</p>
+</footer>
+</main>
+</template>
 <script>
 (function(){
 "use strict";
 var $=function(s,c){return (c||document).querySelector(s)};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var LANG_KEY='claude-best-practices-lang';
+var app=$('.app');
+var thApp=app.innerHTML;
+var enTpl=$('#tpl-en-app');
+var currentLang='th';
+var spy=null;
 
-/* 1) Track filter */
-$$('.seg button').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    $$('.seg button').forEach(function(b){b.setAttribute('aria-pressed','false')});
-    btn.setAttribute('aria-pressed','true');
-    var f=btn.dataset.f;
-    document.body.setAttribute('data-filter',f);
-    /* เลื่อนไปยัง section แรกของโหมดที่เลือก (ทั้งหมด = กลับขึ้นบนสุด) */
-    var target=(f==='all')?null:document.querySelector('section[data-track="'+f+'"]');
-    if(target){
-      target.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
-    }else{
-      window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+var TRANSLATIONS={
+  th:{
+    title:'คู่มือ Best Practices — Claude Code & Claude Cowork (2026)',
+    htmlLang:'th',
+    top:'กลับขึ้นด้านบน',
+    copied:'คัดลอกแล้ว ✓',
+    quizIntro:'<span class="g">$</span> ./pick-tool.sh\n<span class="c"># เครื่องมือที่ใช่ ขึ้นกับว่างานอยู่ที่ไหน และอยากได้อะไรออกมา</span>\n',
+    finish:'วิเคราะห์เสร็จ — คำแนะนำอยู่ด้านล่าง ↓',
+    reset:'↺ เริ่มใหม่',
+    questions:[
+      {q:'Q1 · งานนี้อยู่ใน codebase / git / terminal หรือเปล่า?',opts:[{k:'y',t:'ใช่',next:'CODE'},{k:'n',t:'ไม่',next:1}]},
+      {q:'Q2 · อยากได้ output เป็นไฟล์ (doc/deck/sheet) หรือมี input หลายไฟล์ / เป็นงานทำซ้ำ?',opts:[{k:'y',t:'ใช่',next:2},{k:'n',t:'ไม่',next:'CHAT'}]},
+      {q:'Q3 · แล้วงาน Cowork ชิ้นนี้ "หนัก" ประมาณไหน? (เพื่อเลือก model + effort)',opts:[
+        {k:'a',t:'เบา/ซ้ำๆ — จัดไฟล์ สรุปสั้น งาน schedule รายวัน',next:'CW_LIGHT'},
+        {k:'b',t:'มาตรฐาน — รายงาน/สไลด์/sheet จากหลายไฟล์',next:'CW_STD'},
+        {k:'c',t:'หนัก/ยาว — หลาย folder + connector วิเคราะห์ลึก',next:'CW_HEAVY'}
+      ]}
+    ],
+    results:{
+      CODE:'🧑‍💻 <b>ใช้ Claude Code</b> — งานในโลกของ repo, branch, test, terminal คือบ้านของมัน → เริ่มที่ <a href="#setup">การติดตั้ง</a> แล้วเลือกรุ่น/ความลึกที่ <a href="#models">Model &amp; Effort</a>',
+      CHAT:'💬 <b>ใช้ Claude (Chat) ก็พอ</b> — ถาม-ตอบ brainstorm ร่างข้อความ จบในบทสนทนา · รุ่น default + effort default เหมาะกับงานแบบนี้อยู่แล้ว',
+      CW_LIGHT:'🧑‍💼 <b>Cowork + 🐇 Sonnet (effort default หรือลดลง)</b> — งานเบา/ซ้ำๆ เน้นความไวและประหยัดโควตา โดยเฉพาะงานที่ schedule รันทุกวัน → ดูตัวอย่างที่ <a href="#cw-models">Model &amp; Effort ใน Cowork</a>',
+      CW_STD:'🧑‍💼 <b>Cowork + ⚖️ ค่า default</b> (หรือ Sonnet เพื่อยืดโควตา) — รายงาน/สไลด์/sheet มาตรฐาน ค่าตั้งต้นเอาอยู่สบาย → <a href="#cw-models">ดู use cases</a> และ <a href="#cw-prompt">วิธีสั่งงาน</a>',
+      CW_HEAVY:'🧑‍💼 <b>Cowork + 🧠 Opus (หรือ Fable ถ้ามีสิทธิ์) + effort สูง</b> — งานหลายขั้นตอน run ยาว ความลึกคุ้มโควตาที่จ่าย → <a href="#cw-models">ดูเหตุผล + ตัวอย่างเต็ม</a>'
     }
-  });
-});
+  },
+  en:{
+    title:'Best Practices Guide — Claude Code & Claude Cowork (2026)',
+    htmlLang:'en',
+    top:'Back to top',
+    copied:'Copied ✓',
+    quizIntro:'<span class="g">$</span> ./pick-tool.sh\n<span class="c"># The right tool depends on where the work lives and what output you need.</span>\n',
+    finish:'Analysis complete — recommendation below ↓',
+    reset:'↺ Start over',
+    questions:[
+      {q:'Q1 · Is this work inside a codebase, git repo, or terminal?',opts:[{k:'y',t:'Yes',next:'CODE'},{k:'n',t:'No',next:1}]},
+      {q:'Q2 · Do you need a file output, many inputs, or a repeatable workflow?',opts:[{k:'y',t:'Yes',next:2},{k:'n',t:'No',next:'CHAT'}]},
+      {q:'Q3 · How heavy is this Cowork task?',opts:[
+        {k:'a',t:'Light/repeated — organize files, short summaries, daily schedule',next:'CW_LIGHT'},
+        {k:'b',t:'Standard — report/deck/sheet from several files',next:'CW_STD'},
+        {k:'c',t:'Heavy/long — many folders, connectors, deep analysis',next:'CW_HEAVY'}
+      ]}
+    ],
+    results:{
+      CODE:'🧑‍💻 <b>Use Claude Code</b> — repo, branch, tests, and terminal are its home. Start with <a href="#setup">installation</a>, then tune <a href="#models">Model &amp; Effort</a>.',
+      CHAT:'💬 <b>Claude Chat is enough</b> — Q&amp;A, brainstorming, and drafting that end inside the conversation. Default model and effort are usually right.',
+      CW_LIGHT:'🧑‍💼 <b>Cowork + 🐇 Sonnet (default or lower effort)</b> — light repeatable work favors speed and quota efficiency. See <a href="#cw-models">Model &amp; Effort in Cowork</a>.',
+      CW_STD:'🧑‍💼 <b>Cowork + ⚖️ default</b> (or Sonnet to stretch quota) — standard reports, decks, and sheets are what defaults are built for. See <a href="#cw-cases">use cases</a> and <a href="#cw-prompt">prompting</a>.',
+      CW_HEAVY:'🧑‍💼 <b>Cowork + 🧠 Opus/Fable + higher effort</b> — use for long multi-step work where deeper reasoning is worth the quota.'
+    }
+  }
+};
 
-/* 2) Copy buttons */
-function flash(b){var o=b.textContent;b.textContent='คัดลอกแล้ว ✓';setTimeout(function(){b.textContent=o},1600)}
+function meta(){return TRANSLATIONS[currentLang]}
+function setPressed(selector,attr,value){
+  $$(selector).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute(attr)===value?'true':'false')});
+}
+function syncChrome(){
+  var m=meta();
+  document.documentElement.lang=m.htmlLang;
+  document.title=m.title;
+  document.body.setAttribute('data-lang',currentLang);
+  var tt=$('#totop');
+  if(tt)tt.setAttribute('aria-label',m.top);
+  setPressed('.lang-seg button','data-lang-choice',currentLang);
+  setPressed('.filter-seg button','data-f',document.body.getAttribute('data-filter')||'all');
+}
+function applyLanguage(lang,persist){
+  if(!TRANSLATIONS[lang])lang='th';
+  var filter=document.body.getAttribute('data-filter')||'all';
+  currentLang=lang;
+  app.innerHTML=lang==='en'?enTpl.innerHTML.trim():thApp;
+  document.body.setAttribute('data-filter',filter);
+  syncChrome();
+  resetQuiz();
+  hydrateDynamicBits();
+  if(persist){
+    try{localStorage.setItem(LANG_KEY,lang)}catch(e){}
+  }
+}
+function setFilter(f,scroll){
+  document.body.setAttribute('data-filter',f);
+  setPressed('.filter-seg button','data-f',f);
+  if(!scroll)return;
+  var target=(f==='all')?null:document.querySelector('section[data-track="'+f+'"]');
+  if(target)target.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+  else window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+}
+
+function flash(b){
+  var original=b.dataset.copyLabel||b.textContent;
+  b.dataset.copyLabel=original;
+  b.textContent=meta().copied;
+  setTimeout(function(){b.textContent=original},1600);
+}
 function fallbackCopy(t,b){
   var ta=document.createElement('textarea');ta.value=t;
   ta.style.position='fixed';ta.style.opacity='0';
@@ -1187,39 +1956,18 @@ function fallbackCopy(t,b){
   try{document.execCommand('copy');flash(b)}catch(e){}
   document.body.removeChild(ta);
 }
-$$('.copy-btn').forEach(function(b){
-  b.addEventListener('click',function(){
-    var pre=b.closest('.term').querySelector('pre');
-    var t=pre.innerText;
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(t).then(function(){flash(b)}).catch(function(){fallbackCopy(t,b)});
-    }else{fallbackCopy(t,b)}
-  });
-});
+function copyTerm(btn){
+  var pre=btn.closest('.term')&&btn.closest('.term').querySelector('pre');
+  if(!pre)return;
+  var text=pre.innerText;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){flash(btn)}).catch(function(){fallbackCopy(text,btn)});
+  }else fallbackCopy(text,btn);
+}
 
-/* 3) Quiz terminal */
-var qLog=$('#q-log'),qOpts=$('#q-opts'),qRes=$('#q-result');
-var QS=[
-  {q:'Q1 · งานนี้อยู่ใน codebase / git / terminal หรือเปล่า?',
-   opts:[{k:'y',t:'ใช่',next:'CODE'},{k:'n',t:'ไม่',next:1}]},
-  {q:'Q2 · อยากได้ output เป็นไฟล์ (doc/deck/sheet) หรือมี input หลายไฟล์ / เป็นงานทำซ้ำ?',
-   opts:[{k:'y',t:'ใช่',next:2},{k:'n',t:'ไม่',next:'CHAT'}]},
-  {q:'Q3 · แล้วงาน Cowork ชิ้นนี้ "หนัก" ประมาณไหน? (เพื่อเลือก model + effort)',
-   opts:[
-     {k:'a',t:'เบา/ซ้ำๆ — จัดไฟล์ สรุปสั้น งาน schedule รายวัน',next:'CW_LIGHT'},
-     {k:'b',t:'มาตรฐาน — รายงาน/สไลด์/sheet จากหลายไฟล์',next:'CW_STD'},
-     {k:'c',t:'หนัก/ยาว — หลาย folder + connector วิเคราะห์ลึก',next:'CW_HEAVY'}
-   ]}
-];
-var RESULT={
-  CODE:'🧑‍💻 <b>ใช้ Claude Code</b> — งานในโลกของ repo, branch, test, terminal คือบ้านของมัน → เริ่มที่ <a href="#setup">การติดตั้ง</a> แล้วเลือกรุ่น/ความลึกที่ <a href="#models">Model &amp; Effort</a>',
-  CHAT:'💬 <b>ใช้ Claude (Chat) ก็พอ</b> — ถาม-ตอบ brainstorm ร่างข้อความ จบในบทสนทนา · รุ่น default + effort default เหมาะกับงานแบบนี้อยู่แล้ว',
-  CW_LIGHT:'🧑‍💼 <b>Cowork + 🐇 Sonnet (effort default หรือลดลง)</b> — งานเบา/ซ้ำๆ เน้นความไวและประหยัดโควตา โดยเฉพาะงานที่ schedule รันทุกวัน → ดูตัวอย่างที่ <a href="#cw-models">Model &amp; Effort ใน Cowork</a>',
-  CW_STD:'🧑‍💼 <b>Cowork + ⚖️ ค่า default</b> (หรือ Sonnet เพื่อยืดโควตา) — รายงาน/สไลด์/sheet มาตรฐาน ค่าตั้งต้นเอาอยู่สบาย → <a href="#cw-models">ดู use cases</a> และ <a href="#cw-prompt">วิธีสั่งงาน</a>',
-  CW_HEAVY:'🧑‍💼 <b>Cowork + 🧠 Opus (หรือ Fable ถ้ามีสิทธิ์) + effort สูง</b> — งานหลายขั้นตอน run ยาว ความลึกคุ้มโควตาที่จ่าย → <a href="#cw-models">ดูเหตุผล + ตัวอย่างเต็ม</a>'
-};
 function addLine(text,done){
-  if(!qLog){return}
+  var qLog=$('#q-log');
+  if(!qLog)return;
   var p=document.createElement('span');p.className='a';p.textContent='claude> ';qLog.appendChild(p);
   var t=document.createElement('span');qLog.appendChild(t);
   if(reduced){t.textContent=text;qLog.appendChild(document.createTextNode('\n'));if(done)done();return}
@@ -1229,134 +1977,158 @@ function addLine(text,done){
     if(i>=text.length){clearInterval(iv);qLog.appendChild(document.createTextNode('\n'));if(done)done()}
   },14);
 }
-function addAns(a){var s=document.createElement('span');s.className='g';s.textContent='you> '+a+'\n';qLog.appendChild(s)}
+function addAns(a){
+  var qLog=$('#q-log');
+  if(!qLog)return;
+  var s=document.createElement('span');s.className='g';s.textContent='you> '+a+'\n';qLog.appendChild(s);
+}
 function renderOpts(idx){
+  var qOpts=$('#q-opts'),qs=meta().questions;
+  if(!qOpts||!qs[idx])return;
   qOpts.innerHTML='';
-  QS[idx].opts.forEach(function(o){
-    var b=document.createElement('button');b.type='button';b.textContent=o.k+' — '+o.t;
-    b.addEventListener('click',function(){answer(idx,o)});
+  qs[idx].opts.forEach(function(o){
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='q-opt';
+    b.dataset.qIndex=idx;
+    b.dataset.next=String(o.next);
+    b.dataset.key=o.k;
+    b.textContent=o.k+' — '+o.t;
     qOpts.appendChild(b);
   });
 }
-function answer(idx,o){
-  qOpts.innerHTML='';addAns(o.k);
-  if(typeof o.next==='number'){showQ(o.next)}else{finish(o.next)}
+function showQ(idx){addLine(meta().questions[idx].q,function(){renderOpts(idx)})}
+function answerQuiz(btn){
+  var idx=Number(btn.dataset.qIndex);
+  var next=btn.dataset.next;
+  var qOpts=$('#q-opts');
+  if(qOpts)qOpts.innerHTML='';
+  addAns(btn.dataset.key);
+  if(/^\d+$/.test(next))showQ(Number(next));else finishQuiz(next);
 }
-function finish(code){
-  addLine('วิเคราะห์เสร็จ — คำแนะนำอยู่ด้านล่าง ↓',function(){
-    qRes.innerHTML=RESULT[code];qRes.style.display='block';
-    var rb=document.createElement('button');rb.type='button';rb.textContent='↺ เริ่มใหม่';
-    rb.addEventListener('click',resetQuiz);qOpts.appendChild(rb);
-  });
-}
-function showQ(idx){addLine(QS[idx].q,function(){renderOpts(idx)})}
-function resetQuiz(){
-  qLog.innerHTML='<span class="g">$</span> ./pick-tool.sh\n<span class="c"># เครื่องมือที่ใช่ ขึ้นกับว่างานอยู่ที่ไหน และอยากได้อะไรออกมา</span>\n';
-  qRes.style.display='none';qRes.innerHTML='';qOpts.innerHTML='';
-  showQ(0);
-}
-if(qLog){showQ(0)}
-
-/* 4) Tabs */
-$$('.tabs').forEach(function(tabs){
-  var btns=$$('[role=tab]',tabs);
-  btns.forEach(function(b){
-    b.addEventListener('click',function(){
-      btns.forEach(function(x){x.setAttribute('aria-selected','false')});
-      b.setAttribute('aria-selected','true');
-      $$('.tab-pane',tabs).forEach(function(p){p.classList.remove('show')});
-      var pane=document.getElementById(b.dataset.pane);
-      if(pane)pane.classList.add('show');
-    });
-  });
-});
-
-/* 5) Before/After toggles */
-$$('.ba').forEach(function(ba){
-  var bb=$('.b-bad',ba),bg=$('.b-good',ba);
-  var bodyB=$('.ba-body.bad',ba),bodyG=$('.ba-body.good',ba);
-  if(!bb||!bg||!bodyB||!bodyG)return;
-  function set(good){
-    bodyB.hidden=good;bodyG.hidden=!good;
-    bb.classList.toggle('on-bad',!good);bg.classList.toggle('on-good',good);
-  }
-  bb.addEventListener('click',function(){set(false)});
-  bg.addEventListener('click',function(){set(true)});
-});
-
-/* 6) Checklist progress */
-$$('.cl').forEach(function(list){
-  var bar=document.getElementById(list.dataset.prog);
-  var boxes=$$('input[type=checkbox]',list);
-  if(!bar||!boxes.length)return;
-  function upd(){
-    var n=boxes.filter(function(b){return b.checked}).length;
-    bar.style.width=(n/boxes.length*100)+'%';
-  }
-  boxes.forEach(function(b){b.addEventListener('change',upd)});
-});
-
-/* 7) Animate chart bars when visible */
-var fills=$$('.chart .fill');
-function fillBars(){fills.forEach(function(f){f.style.width=f.dataset.w+'%'})}
-if(reduced||!('IntersectionObserver' in window)){fillBars()}
-else{
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';io.unobserve(e.target)}
-    });
-  },{threshold:0.4});
-  fills.forEach(function(f){io.observe(f)});
-}
-
-/* 8) Scrollspy on rail */
-var navLinks=$$('.rail a.nav');
-var navMap={};
-navLinks.forEach(function(a){navMap[a.getAttribute('href').slice(1)]=a});
-if('IntersectionObserver' in window){
-  var spy=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting){
-        navLinks.forEach(function(a){a.classList.remove('active')});
-        var a=navMap[e.target.id];
-        if(a)a.classList.add('active');
-      }
-    });
-  },{rootMargin:'-15% 0px -70% 0px'});
-  $$('section[id]').forEach(function(s){spy.observe(s)});
-}
-
-/* 9) Back to top */
-var tt=$('#totop');
-if(tt){
-  window.addEventListener('scroll',function(){
-    tt.style.display=window.scrollY>600?'block':'none';
-  },{passive:true});
-  tt.addEventListener('click',function(){
-    window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
-  });
-}
-
-/* 10) Mobile nav dropdown */
-var rail=$('.rail'),railToggle=$('#railToggle');
-if(rail&&railToggle){
-  railToggle.addEventListener('click',function(){
-    var open=rail.classList.toggle('open');
-    railToggle.setAttribute('aria-expanded',open?'true':'false');
-  });
-  $$('.rail a.nav').forEach(function(a){
-    a.addEventListener('click',function(){
-      rail.classList.remove('open');
-      railToggle.setAttribute('aria-expanded','false');
-    });
-  });
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&rail.classList.contains('open')){
-      rail.classList.remove('open');
-      railToggle.setAttribute('aria-expanded','false');
+function finishQuiz(code){
+  addLine(meta().finish,function(){
+    var qRes=$('#q-result'),qOpts=$('#q-opts');
+    if(qRes){qRes.innerHTML=meta().results[code];qRes.style.display='block'}
+    if(qOpts){
+      var rb=document.createElement('button');
+      rb.type='button';
+      rb.className='q-reset';
+      rb.textContent=meta().reset;
+      qOpts.appendChild(rb);
     }
   });
 }
+function resetQuiz(){
+  var qLog=$('#q-log'),qRes=$('#q-result'),qOpts=$('#q-opts');
+  if(!qLog)return;
+  qLog.innerHTML=meta().quizIntro;
+  if(qRes){qRes.style.display='none';qRes.innerHTML=''}
+  if(qOpts)qOpts.innerHTML='';
+  showQ(0);
+}
+
+function selectTab(btn){
+  var tabs=btn.closest('.tabs');
+  if(!tabs)return;
+  $$('[role=tab]',tabs).forEach(function(x){x.setAttribute('aria-selected','false')});
+  btn.setAttribute('aria-selected','true');
+  $$('.tab-pane',tabs).forEach(function(p){p.classList.remove('show')});
+  var pane=document.getElementById(btn.dataset.pane);
+  if(pane)pane.classList.add('show');
+}
+function setBeforeAfter(btn,good){
+  var ba=btn.closest('.ba');
+  if(!ba)return;
+  var bb=$('.b-bad',ba),bg=$('.b-good',ba),bodyB=$('.ba-body.bad',ba),bodyG=$('.ba-body.good',ba);
+  if(!bb||!bg||!bodyB||!bodyG)return;
+  bodyB.hidden=good;bodyG.hidden=!good;
+  bb.classList.toggle('on-bad',!good);
+  bg.classList.toggle('on-good',good);
+}
+function updateChecklist(list){
+  var bar=document.getElementById(list.dataset.prog);
+  var boxes=$$('input[type=checkbox]',list);
+  if(!bar||!boxes.length)return;
+  var n=boxes.filter(function(b){return b.checked}).length;
+  bar.style.width=(n/boxes.length*100)+'%';
+}
+function hydrateDynamicBits(){
+  $$('.chart .fill').forEach(function(f){f.style.width=(f.dataset.w||0)+'%'});
+  $$('.cl').forEach(updateChecklist);
+  setupScrollspy();
+}
+function setupScrollspy(){
+  if(spy){spy.disconnect();spy=null}
+  var navLinks=$$('.rail a.nav');
+  var navMap={};
+  navLinks.forEach(function(a){navMap[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    spy=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          navLinks.forEach(function(a){a.classList.remove('active')});
+          var a=navMap[e.target.id];
+          if(a)a.classList.add('active');
+        }
+      });
+    },{rootMargin:'-15% 0px -70% 0px'});
+    $$('section[id]').forEach(function(s){spy.observe(s)});
+  }
+}
+
+document.addEventListener('click',function(e){
+  var langBtn=e.target.closest('[data-lang-choice]');
+  if(langBtn){applyLanguage(langBtn.dataset.langChoice,true);return}
+  var filterBtn=e.target.closest('.filter-seg [data-f]');
+  if(filterBtn){setFilter(filterBtn.dataset.f,true);return}
+  var copyBtn=e.target.closest('.copy-btn');
+  if(copyBtn){copyTerm(copyBtn);return}
+  var qBtn=e.target.closest('.q-opt');
+  if(qBtn){answerQuiz(qBtn);return}
+  if(e.target.closest('.q-reset')){resetQuiz();return}
+  var tab=e.target.closest('[role=tab]');
+  if(tab){selectTab(tab);return}
+  var bad=e.target.closest('.b-bad');
+  if(bad){setBeforeAfter(bad,false);return}
+  var good=e.target.closest('.b-good');
+  if(good){setBeforeAfter(good,true);return}
+  if(e.target.closest('#totop')){window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});return}
+  var railToggle=e.target.closest('#railToggle');
+  if(railToggle){
+    var rail=$('.rail');
+    var open=rail&&rail.classList.toggle('open');
+    railToggle.setAttribute('aria-expanded',open?'true':'false');
+    return;
+  }
+  var nav=e.target.closest('.rail a.nav');
+  if(nav){
+    var r=$('.rail'),rt=$('#railToggle');
+    if(r)r.classList.remove('open');
+    if(rt)rt.setAttribute('aria-expanded','false');
+  }
+});
+document.addEventListener('change',function(e){
+  var box=e.target.closest('.cl input[type=checkbox]');
+  if(box)updateChecklist(box.closest('.cl'));
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    var rail=$('.rail'),railToggle=$('#railToggle');
+    if(rail&&rail.classList.contains('open')){
+      rail.classList.remove('open');
+      if(railToggle)railToggle.setAttribute('aria-expanded','false');
+    }
+  }
+});
+window.addEventListener('scroll',function(){
+  var tt=$('#totop');
+  if(tt)tt.style.display=window.scrollY>600?'block':'none';
+},{passive:true});
+
+var saved='th';
+try{saved=localStorage.getItem(LANG_KEY)||'th'}catch(e){}
+applyLanguage(saved==='en'?'en':'th',false);
 })();
 </script>
 </body>

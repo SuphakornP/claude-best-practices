@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.0] - 2026-06-14
+
+### Added
+
+- เพิ่ม English mode สำหรับ presentation หลักใน `index.html` ครอบคลุม sidebar, hero, controls, quiz, sections, footer, metadata และข้อความ interactive
+- เพิ่ม language toggle `TH / EN` บน sticky topbar พร้อมจำภาษาที่ผู้ใช้เลือกไว้ใน `localStorage`
+
+### Changed
+
+- ปรับ topbar ให้รองรับทั้ง reading-mode filter และ language toggle โดยยังคง responsive layout บน desktop/mobile
+- ปรับ JavaScript interaction เป็น event delegation เพื่อให้ filter, quiz, copy buttons, tabs, before/after toggles, checklist progress, scrollspy, mobile nav และ back-to-top ยังทำงานหลังสลับภาษา
+- อัปเดต README ส่วนวิธีใช้งานและเทคโนโลยีที่ใช้ให้สะท้อน bilingual presentation
+
 ## [1.1.0] - 2026-06-10
 
 ### Fixed
