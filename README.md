@@ -84,7 +84,8 @@ Everything about Claude/
 ## 🚀 วิธีใช้งาน
 
 1. เปิดไฟล์ `index.html` ในเบราว์เซอร์ หรือเข้าผ่าน GitHub Pages
-2. ใช้ปุ่มกรองด้านบนเพื่อเลือกดูเนื้อหาเฉพาะกลุ่ม:
+2. ใช้ปุ่ม `TH / EN` ด้านบนเพื่อสลับภาษาไทย/อังกฤษ (ระบบจำภาษาที่เลือกไว้ในเบราว์เซอร์)
+3. ใช้ปุ่มกรองด้านบนเพื่อเลือกดูเนื้อหาเฉพาะกลุ่ม:
    - 🧑‍💻 **Claude Code** — สำหรับ developer
    - 🧑‍💼 **Claude Cowork** — สำหรับ knowledge worker
    - 🤝 **ใช้ร่วมกัน** — หลักการที่ใช้ได้ทั้งสองฝั่ง
@@ -125,6 +126,7 @@ mindmap
 ## 🛠️ เทคโนโลยีที่ใช้
 
 - HTML/CSS/JS (Single-file, ไม่มี dependency ภายนอก)
+- Bilingual UI/content toggle (ไทย/อังกฤษ) ภายในไฟล์เดียว
 - Google Fonts: Bai Jamjuree, IBM Plex Sans Thai, IBM Plex Mono
 - Responsive design รองรับทั้ง desktop และ mobile
 
