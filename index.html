@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>คู่มือ Best Practices — Claude Code & Claude Cowork (2026)</title>
+<title>คู่มือ Best Practices — Claude Code &amp; Claude Cowork (2026)</title>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&amp;family=IBM+Plex+Sans+Thai:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#EFF1EC; --card:#FFFFFF; --ink:#171D19; --muted:#5A655D; --line:#D9DED7;
@@ -354,10 +355,10 @@ footer .github-link span{min-width:0;overflow-wrap:anywhere}
 <!-- ===== HERO ===== -->
 <header class="hero">
   <h1>คู่มือ Best Practices<br><span class="hl-c">Claude Code</span> × <span class="hl-w">Claude Cowork</span></h1>
-  <p class="lead">เอกสารทบทวนและสอนต่อ สำหรับ <b>developer</b> ที่ใช้ Claude Code และ <b>knowledge worker</b> ที่ใช้ Claude Cowork — ทั้งคู่ใช้ engine เดียวกัน (Claude Agent SDK + MCP) แต่ออกแบบมาให้ "มือ" คนละแบบ ใช้ปุ่มด้านบนเพื่อกรองเนื้อหาเฉพาะกลุ่มที่ต้องการสอนได้เลย</p>
+  <p class="lead">เอกสารทบทวนและสอนต่อ สำหรับ <b>developer</b> ที่ใช้ Claude Code และ <b>knowledge worker</b> ที่ใช้ Claude Cowork — ทั้งคู่ใช้รากฐาน agentic เดียวกัน แต่ออกแบบมาให้ "มือ" คนละแบบ ใช้ปุ่มด้านบนเพื่อกรองเนื้อหาเฉพาะกลุ่มที่ต้องการสอนได้เลย</p>
   <div class="hero-chips">
-    <span class="chip">🗓️ อัปเดต <b>มิ.ย. 2026</b></span>
-    <span class="chip">🧩 Engine เดียวกัน: <b>Agent SDK + MCP</b></span>
+    <span class="chip">🗓️ อัปเดต <b>ก.ค. 2026</b></span>
+    <span class="chip">🧩 รากฐานเดียวกัน: <b>Agentic architecture</b></span>
     <span class="chip">📈 Claude Code = most-loved AI coding tool <b>46%</b>*</span>
   </div>
 </header>
@@ -383,11 +384,11 @@ footer .github-link span{min-width:0;overflow-wrap:anywhere}
     <div class="card tool-card tc-cw">
       <span class="ico">🧑‍💼</span>
       <h3>Claude Cowork</h3>
-      <p>agentic knowledge-work app บน desktop — ชี้ folder / เชื่อม app แล้วให้ทำงานหลายขั้นตอนแทน</p>
+      <p>agentic knowledge-work บน desktop / web / mobile — เชื่อมไฟล์และ app แล้วให้ทำงานหลายขั้นตอนแทน</p>
       <span class="out">output → docx · pptx · xlsx · pdf</span>
     </div>
   </div>
-  <div class="callout"><b class="tt">🔑 หัวใจของเรื่อง:</b> Cowork ถูกสร้างด้วย Claude Code เอง และสืบทอดวงจร <b>plan → act → verify</b> มาเต็มๆ — สิ่งที่เรียนรู้จากฝั่งหนึ่ง (เช่น การให้ context ที่ดี, การ verify ผลงาน) ใช้ได้กับอีกฝั่งเสมอ ทีมที่เก่งจะใช้ทั้งสามตัว: <b>คิดใน Chat → ทำงาน operation ใน Cowork → build ใน Code</b> แล้วส่ง output ต่อกัน เช่น PM สรุป customer interviews ใน Cowork → ส่งให้ dev ป้อนเข้า Claude Code เพื่อ implement</div>
+  <div class="callout"><b class="tt">🔑 หัวใจของเรื่อง:</b> Cowork ใช้ agentic architecture เดียวกับที่ขับเคลื่อน Claude Code และทำงานเป็นวงจร <b>plan → act → verify</b> — สิ่งที่เรียนรู้จากฝั่งหนึ่ง (เช่น การให้ context ที่ดี, การ verify ผลงาน) ใช้ได้กับอีกฝั่งเสมอ ทีมที่เก่งจะใช้ทั้งสามตัว: <b>คิดใน Chat → ทำงาน operation ใน Cowork → build ใน Code</b> แล้วส่ง output ต่อกัน เช่น PM สรุป customer interviews ใน Cowork → ส่งให้ dev ป้อนเข้า Claude Code เพื่อ implement</div>
 </section>
 
 <!-- ===== S2 DECISION QUIZ (signature) ===== -->
@@ -403,7 +404,7 @@ footer .github-link span{min-width:0;overflow-wrap:anywhere}
     <div class="q-opts" id="q-opts"></div>
     <div class="q-result" id="q-result" role="status"></div>
   </div>
-  <p class="small muted">📌 สรุปเกณฑ์ (เผื่อพิมพ์เป็นเอกสาร): งานอยู่ใน codebase/git/terminal → <b>Claude Code</b> · ต้องได้ไฟล์ / มี input หลายอย่าง / เป็นงานทำซ้ำ → <b>Cowork</b> · แค่ถาม-ตอบ/brainstorm → <b>Chat</b> · model ใน Cowork: งานเบา → <b>Sonnet</b> · มาตรฐาน → <b>default</b> · หนัก/ยาว → <b>Opus/Fable + effort สูง</b></p>
+  <p class="small muted">📌 สรุปเกณฑ์ (เผื่อพิมพ์เป็นเอกสาร): งานอยู่ใน codebase/git/terminal → <b>Claude Code</b> · ต้องได้ไฟล์ / มี input หลายอย่าง / เป็นงานทำซ้ำ → <b>Cowork</b> · แค่ถาม-ตอบ/brainstorm → <b>Chat</b> · model ใน Cowork: งานเบา → <b>Haiku 4.5 / Sonnet 5</b> · มาตรฐาน → <b>Sonnet 5 / default</b> · หนัก/ยาว → <b>Opus 4.8 / Fable 5</b></p>
 </section>
 
 <!-- ===== S3 STATS ===== -->
@@ -459,33 +460,38 @@ cd your-project &amp;&amp; claude   <span class="c"># ครั้งแรก�
   <span class="eyebrow t-code">🧑‍💻 Claude Code · 02</span>
   <h2>🎛️ เลือก Model &amp; Effort — จับคู่ "เกียร์" ให้ถูกงาน</h2>
   <p>มี 2 คันโยกที่ควบคุมคุณภาพ-ความเร็ว-การกิน usage limit: <b>Model</b> (ใช้สมองรุ่นไหน) × <b>Effort</b> (ให้คิดลึกแค่ไหนต่อรอบ) — เอกสาร Anthropic ชี้ว่า <i>"การปรับ effort มักเป็นคันโยกที่ดีกว่าการสลับ model"</i> เพราะได้ trade-off ละเอียดกว่าในรุ่นเดียวกัน</p>
+  <p class="small muted">ตรวจสอบล่าสุด 12 ก.ค. 2026 จาก <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Models overview</a> และ <a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">Claude Code model configuration</a></p>
 
   <h3>🧠 คันโยกที่ 1: เลือก Model family</h3>
   <div class="tbl-wrap"><table>
     <tr><th>Model</th><th>จุดแข็ง</th><th>ใช้กับงาน</th></tr>
     <tr><td><b>Haiku 4.5</b> 🐇</td><td>เร็วสุด กิน limit น้อยสุด</td><td>rename / format / lookup ง่ายๆ / fan-out script จำนวนมาก</td></tr>
-    <tr><td><b>Sonnet 4.6</b> ⚖️</td><td>สมดุลที่สุด — daily driver</td><td>feature ปกติ, bugfix ทั่วไป (default ของ Pro / Team Standard)</td></tr>
-    <tr><td><b>Opus 4.x</b> 🧠</td><td>reasoning ลึก</td><td>architecture, debugging ข้ามหลายไฟล์, refactor ใหญ่, code review เชิงลึก (default ของ Max / Team Premium)</td></tr>
-    <tr><td><b>Fable 5</b> ✨</td><td>tier เหนือ Opus — investigate ก่อนลงมือ + verify งานตัวเองบ่อยกว่า</td><td>งานยาวเกินหนึ่งนั่ง / root-cause คลุมเครือ — <b>ไม่เป็น default</b> ต้องเลือกเองด้วย <code>/model fable</code> แล้ว "บอก outcome ไม่ใช่ steps"</td></tr>
+    <tr><td><b>Sonnet 5</b> ⚖️</td><td>สมดุล speed + intelligence — daily driver</td><td>feature ปกติ, bugfix ทั่วไป (default ของ Pro / Team Standard / Enterprise subscription)</td></tr>
+    <tr><td><b>Opus 4.8</b> 🧠</td><td>complex agentic coding + reasoning ลึก</td><td>architecture, debugging ข้ามหลายไฟล์, refactor ใหญ่ (default ของ Max / Team Premium / Enterprise pay-as-you-go / Anthropic API)</td></tr>
+    <tr><td><b>Fable 5</b> ✨</td><td>รุ่นที่ capable สูงสุดสำหรับ long-running agents</td><td>งานยาวเกินหนึ่งนั่ง / root-cause คลุมเครือ — <b>ไม่เป็น default</b>, เลือกด้วย <code>/model fable</code>, ขึ้นกับสิทธิ์และไม่รองรับ zero data retention (ZDR)</td></tr>
   </table></div>
   <ul class="tick">
-    <li>สลับ model กลาง session ได้โดย <b>context ไม่หาย</b> — เปิดงานด้วย Sonnet แล้วค่อยยกระดับเป็น Opus เฉพาะตอนติดหิน</li>
+    <li>บน Anthropic API alias <code>sonnet</code> = Sonnet 5 และ <code>opus</code> = Opus 4.8; provider อื่นอาจช้ากว่า จึงควรใช้ full model ID เมื่อต้องการ pin รุ่น</li>
+    <li>สลับ model กลาง session ได้ ประวัติสนทนายังอยู่ แต่ response ถัดไปจะอ่าน history ใหม่โดยไม่ใช้ cached context</li>
     <li><code>opusplan</code> = โหมด hybrid: <b>plan ด้วย Opus, execute ด้วย Sonnet</b> — ได้แผนระดับ Opus ในราคาการลงมือระดับ Sonnet</li>
-    <li>session ยาว / โค้ดเบสใหญ่: <code>sonnet[1m]</code> / <code>opus[1m]</code> = context 1 ล้าน token · alias <code>best</code> = Fable 5 ถ้า org มีสิทธิ์ ไม่งั้น Opus ล่าสุด</li>
-    <li>บนแผน subscription เมื่อใช้ Opus ใกล้โควตา ระบบอาจ<b>สลับลง Sonnet ให้อัตโนมัติ</b> — เช็ค model ปัจจุบันด้วย <code>/status</code> (ระดับ effort โชว์ข้าง spinner ตลอดเวลา)</li>
-    <li><b>Fable 5</b> มี safety classifier ในตัว: งานสาย cybersecurity / biology จะถูก re-route ไปรันบน Opus อัตโนมัติ — เป็นพฤติกรรมปกติของระบบ ไม่ใช่บัญชีโดน flag</li>
+    <li>บน Anthropic API รุ่น Fable 5, Sonnet 5 และ Opus 4.8 ใช้ context 1 ล้าน token; <code>sonnet[1m]</code> / <code>opus[1m]</code> ยังมีไว้ตาม provider / plan / gateway</li>
+    <li>alias <code>best</code> = Fable 5 เมื่อองค์กรมีสิทธิ์ ไม่เช่นนั้นใช้ Opus ล่าสุด; model ที่มองเห็นขึ้นกับ plan, provider และ policy ของ admin</li>
+    <li>ถ้า safety classifier ของ <b>Fable 5</b> flag คำขอ โดยเฉพาะ offensive cybersecurity / biology ระบบจะสลับไป Opus 4.8 — เป็น model routing ไม่ใช่บัญชีโดน flag</li>
   </ul>
   <div class="term">
     <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">model — วิธีตั้งค่าทั้งหมด</span><button class="copy-btn" type="button">คัดลอก</button></div>
-    <pre><span class="c"># ใน session: สลับได้ทันที ไม่ล้าง context</span>
+    <pre><span class="c"># อัปเดตก่อน: Sonnet 5 ต้องใช้ Claude Code v2.1.197+</span>
+claude update
+
+<span class="c"># ใน session: เลือกแล้วมีผลทันที</span>
 /model               <span class="c"># เปิด picker (มี effort slider ← → ในตัว)</span>
-/model opus          <span class="c"># หรือ sonnet / haiku / opusplan / fable</span>
+/model sonnet        <span class="c"># หรือ opus / haiku / opusplan / fable / best</span>
 /effort              <span class="c"># เปิด slider · /effort xhigh ตั้งตรงๆ · /effort auto = กลับ default</span>
 /status              <span class="c"># ดู model + effort ปัจจุบัน</span>
-<span class="c"># ใน picker: Enter = สลับ + ตั้งเป็น default · กด s = เฉพาะ session นี้</span>
+<span class="c"># /model &lt;name&gt; หรือ Enter = สลับ + บันทึก default · กด s = เฉพาะ session นี้</span>
 
 <span class="c"># ตอน launch: เฉพาะ session นั้น</span>
-claude --model claude-fable-5 --effort high
+claude --model claude-sonnet-5 --effort high
 
 <span class="c"># ตั้งถาวร: env var หรือ settings.json</span>
 export ANTHROPIC_MODEL="claude-opus-4-8"
@@ -497,20 +503,21 @@ export ANTHROPIC_MODEL="claude-opus-4-8"
   <div class="pipe">
     <div class="step"><span class="n">1</span><h4>🌱 low</h4><p>ตอบไวจาก pattern แทบไม่คิด — งาน routine, ยืด limit ได้ไกลสุด</p></div>
     <div class="step"><span class="n">2</span><h4>🚶 medium</h4><p>คิดพอประมาณ — งาน coding ประจำวันส่วนใหญ่</p></div>
-    <div class="step"><span class="n">3</span><h4>🏃 high ★</h4><p>สมดุลคุณภาพ/ความเร็วดีสุด — <b>default</b> ของ Fable 5, Opus 4.8/4.6, Sonnet 4.6</p></div>
-    <div class="step"><span class="n">4</span><h4>🔥 xhigh</h4><p>จุดที่ docs บอกว่า "ดีสุดสำหรับงาน coding/agentic ส่วนใหญ่" บน Opus 4.7/4.8 (default ของ 4.7)</p></div>
+    <div class="step"><span class="n">3</span><h4>🏃 high ★</h4><p>สมดุลคุณภาพ/ความเร็วดีสุด — <b>default</b> ของ Fable 5, Sonnet 5 และ Opus 4.8</p></div>
+    <div class="step"><span class="n">4</span><h4>🔥 xhigh</h4><p>คิดลึกขึ้นและใช้ token มากขึ้น — docs แนะนำกับงาน coding/agentic ส่วนใหญ่บน Opus 4.8</p></div>
     <div class="step"><span class="n">5</span><h4>🌋 max</h4><p>คิดลึกสุด ไม่จำกัด token — เฉพาะ session นั้น ใช้กับปัญหาหินสุดเท่านั้น</p></div>
   </div>
-  <p class="pipe-loop">↑ low–xhigh จำค่าข้าม session · max ใช้ครั้งเดียวจบ · ถ้าตั้งระดับที่รุ่นไม่รองรับ ระบบ fallback ลงระดับสูงสุดที่รองรับให้เอง (เช่น xhigh → high บน Opus 4.6) · ในเมนูยังมี <code>ultracode</code> = ส่ง xhigh + ให้ Claude Code จัด workflow แบบ dynamic เพิ่ม</p>
+  <p class="pipe-loop">↑ low–xhigh จำค่าข้าม session · max ใช้เฉพาะ session เว้นตั้งผ่าน environment variable · รุ่นปัจจุบันทั้ง Fable 5 / Sonnet 5 / Opus 4.8 รองรับ low–max · <code>ultracode</code> ไม่ใช่ effort ระดับที่ 6 แต่เป็น setting ที่ส่ง xhigh พร้อมให้ Claude Code จัด dynamic workflow</p>
 
   <h3>🎯 Cheat sheet: งาน → Model + Effort</h3>
   <div class="tbl-wrap"><table>
     <tr><th>งาน</th><th>Model</th><th>Effort</th></tr>
     <tr><td>แก้ typo / rename / format / lookup</td><td>Haiku</td><td>low</td></tr>
-    <tr><td>feature ปกติ / bugfix ทั่วไป</td><td>Sonnet</td><td>medium–high (default)</td></tr>
-    <tr><td>debugging ยาก / refactor ข้ามหลายไฟล์</td><td>Opus</td><td>high</td></tr>
-    <tr><td>งาน agentic หนักต่อเนื่อง</td><td>Opus 4.7/4.8</td><td>xhigh</td></tr>
-    <tr><td>วางสถาปัตยกรรม / ปัญหาหินสุดของ codebase</td><td>Opus / Fable 5</td><td>max (ครั้งคราว)</td></tr>
+    <tr><td>feature ปกติ / bugfix ทั่วไป</td><td>Sonnet 5</td><td>medium–high (default = high)</td></tr>
+    <tr><td>debugging ยาก / refactor ข้ามหลายไฟล์</td><td>Opus 4.8</td><td>high</td></tr>
+    <tr><td>งาน agentic หนักต่อเนื่อง</td><td>Opus 4.8</td><td>xhigh</td></tr>
+    <tr><td>งานยาวหลายชั่วโมง / root cause คลุมเครือ</td><td>Fable 5</td><td>high ก่อน แล้วค่อยเพิ่ม</td></tr>
+    <tr><td>วางสถาปัตยกรรม / ปัญหาหินสุดของ codebase</td><td>Opus 4.8 / Fable 5</td><td>max (ครั้งคราว)</td></tr>
     <tr><td>plan ใหญ่แต่ execute ตรงไปตรงมา</td><td colspan="2"><code>/model opusplan</code> — Opus วางแผน, Sonnet ลงมือ</td></tr>
   </table></div>
 
@@ -536,9 +543,9 @@ effort: xhigh
   </div>
 
   <h3>💭 แล้ว "ultrathink" ล่ะ?</h3>
-  <p>รุ่นตั้งแต่ Opus 4.6 / Sonnet 4.6 ขึ้นไปใช้ <b>adaptive reasoning</b> — โมเดลตัดสินเองว่า step ไหนควรคิดลึกแค่ไหน โดยมี <b>effort เป็นคันโยกหลัก</b> (Opus 4.7+ และ Fable 5 เป็น adaptive เสมอ ปิดไม่ได้) ส่วน keyword พิเศษเหลือ<b>คำเดียว</b>คือ <code>ultrathink</code>: พิมพ์ไว้ตรงไหนก็ได้ใน prompt เพื่อขอให้คิดลึกขึ้น<b>เฉพาะ turn นั้น</b> โดยไม่เปลี่ยน effort ของ session — ⚠️ ระวังความเชื่อเก่า: <code>think</code> / <code>think hard</code> / <code>think harder</code> ตอนนี้เป็นแค่ข้อความธรรมดา <b>ไม่ใช่ keyword แล้ว</b></p>
+  <p><b>Fable 5, Sonnet 5 และ Opus 4.7+</b> ใช้ adaptive reasoning เสมอใน Claude Code — โมเดลตัดสินเองว่า step ไหนควรคิดลึกแค่ไหน โดยมี <b>effort เป็นคันโยกหลัก</b> ส่วน keyword พิเศษเหลือ<b>คำเดียว</b>คือ <code>ultrathink</code>: พิมพ์ไว้ตรงไหนก็ได้ใน prompt เพื่อขอให้คิดลึกขึ้น<b>เฉพาะ turn นั้น</b> โดยไม่เปลี่ยน effort ของ session — <code>think</code> / <code>think hard</code> / <code>think harder</code> เป็นข้อความธรรมดา ไม่ใช่ keyword</p>
   <div class="callout c-warn"><b class="tt">⚠️ Effort สูง ≠ ดีเสมอ:</b> งานง่ายที่โดนสั่งให้คิดหนักจะ <b>overthink</b> — ช้าลง เปลือง limit และบางครั้งคำตอบแย่ลงด้วยซ้ำ กฎจำง่าย: <i>"ถ้ามนุษย์คิดมากเกินไปแล้วทำงานนั้นแย่ลง Claude ก็เช่นกัน"</i> เริ่มที่ default แล้วปรับขึ้นเฉพาะเมื่อเจองานที่คำตอบตื้นไป</div>
-  <div class="callout c-cw"><b class="tt">🧑‍💼 ฝั่ง Cowork / Claude app ก็เลือกได้:</b> กดชื่อ model ข้างช่องพิมพ์ → เลือกรุ่น (Haiku / Sonnet / Opus / Fable) และปรับ <b>Effort</b> ได้จาก picker เดียวกัน — ค่า default คือสมดุลที่เหมาะกับงานส่วนใหญ่ ลดระดับเมื่ออยากได้คำตอบไว/ประหยัด limit และเก็บระดับสูงสุดไว้กับโจทย์ยากจริงๆ · จำไว้ว่า Haiku/Sonnet "ประหยัดโควตา" กว่า Opus/Fable ชัดเจน — ถ้างานนั้น Sonnet เอาอยู่ การใช้ Opus คือจ่าย limit ฟรี · ฝั่งองค์กร admin ตั้ง default model ให้ทั้งทีมได้</div>
+  <div class="callout c-cw"><b class="tt">🧑‍💼 ฝั่ง Cowork / Claude app ก็เลือกได้:</b> ใช้ model picker ข้างช่องพิมพ์เพื่อเลือก Haiku 4.5 / Sonnet 5 / Opus 4.8 / Fable 5 และปรับ Effort ตามตัวเลือกที่ plan กับ admin เปิดให้ — เริ่มที่ Sonnet 5 หรือ default, แล้วค่อยเพิ่มเป็น Opus/Fable เมื่องานต้องการความลึกจริงๆ</div>
 </section>
 
 <!-- ===== S5 CLAUDE.md ===== -->
@@ -630,7 +637,7 @@ fix the top 3 differences, then repeat until it looks close.</pre>
 <section id="context" data-track="code">
   <span class="eyebrow t-code">🧑‍💻 Claude Code · 05</span>
   <h2>🧹 Context Management — ทรัพยากรที่สำคัญที่สุด</h2>
-  <p>คุณภาพคำตอบจะค่อยๆ ตกเมื่อ context ใกล้เต็ม (แม้รุ่นใหม่อย่าง Opus 4.6 จะมี 1M-token context แล้วก็ตาม) — จัดการ context ให้เป็นนิสัย:</p>
+  <p>คุณภาพคำตอบจะค่อยๆ ตกเมื่อ context ใกล้เต็ม แม้ Fable 5, Sonnet 5 และ Opus 4.8 จะมี context 1 ล้าน token บน Anthropic API — จัดการ context ให้เป็นนิสัย:</p>
   <div class="tbl-wrap"><table>
     <tr><th>คำสั่ง</th><th>ใช้เมื่อ</th></tr>
     <tr><td><code>/clear</code></td><td>เริ่มงานใหม่ที่ไม่เกี่ยวกับงานเดิม — ใช้บ่อยๆ อย่าเสียดาย</td></tr>
@@ -883,19 +890,20 @@ run the tests after implementing.</div>
 <section id="cw-intro" data-track="cowork">
   <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 01</span>
   <h2>🖥️ รู้จัก Claude Cowork — "เอา Claude ไปหางาน"</h2>
-  <p>Cowork คือ agentic AI สำหรับ knowledge work บน desktop (macOS / Windows) — ไม่ใช่ chat ที่ต้อง upload ไฟล์ทีละชิ้น แต่เป็นเพื่อนร่วมงานที่<b>ชี้ folder ให้ แล้วมันทำงานหลายขั้นตอนแทนคุณจนได้ไฟล์ผลลัพธ์</b> เปิดตัวเป็น research preview เมื่อ 12 ม.ค. 2026 และใช้ engine เดียวกับ Claude Code ทุกประการ (ตัว Cowork เองก็ถูกเขียนขึ้นด้วย Claude Code)</p>
+  <p>Cowork คือ agentic AI สำหรับ knowledge work ที่มีใน paid plan บน <b>desktop, web และ mobile</b> — อธิบาย outcome แล้วให้ Claude วางแผนและทำงานหลายขั้นตอนจนได้ deliverable โดยใช้ agentic architecture เดียวกับ Claude Code ปัจจุบัน remote session และ web/mobile ยังเป็น beta/ทยอยเปิดใช้; งานที่ต้องแตะ local folder, browser หรือหน้าจอเครื่องยังต้องให้ Claude Desktop เปิดและเชื่อมต่ออยู่</p>
   <h3>⚙️ เบื้องหลังเมื่อคุณกดส่งงาน 1 ชิ้น</h3>
   <div class="pipe p-cw">
     <div class="step"><span class="n">1</span><h4>🧠 วิเคราะห์ + วางแผน</h4><p>อ่านคำขอ สร้างแผนงานให้เห็นก่อนลงมือ</p></div>
     <div class="step"><span class="n">2</span><h4>🧩 แตก subtasks</h4><p>ซอยงานใหญ่เป็นชิ้นย่อยที่ตรวจได้</p></div>
     <div class="step"><span class="n">3</span><h4>🛡️ รันใน isolated VM</h4><p>โค้ด/shell รันในกล่องแยกจาก OS หลัก</p></div>
     <div class="step"><span class="n">4</span><h4>🔀 ทำงานคู่ขนาน</h4><p>ประสานหลาย workstream พร้อมกัน</p></div>
-    <div class="step"><span class="n">5</span><h4>📁 ส่งไฟล์ลง folder</h4><p>ผลลัพธ์เขียนลง file system ตรงๆ ไม่ต้อง download</p></div>
+    <div class="step"><span class="n">5</span><h4>📁 ส่ง deliverable</h4><p>งาน local เขียนลง folder; งาน remote ให้ preview/download ใน session</p></div>
   </div>
   <h3>🎚️ Permission modes</h3>
   <ul class="tick">
-    <li><b>Ask before acting</b> — หยุดขออนุมัติทุก action สำคัญ (แนะนำเสมอเมื่อใช้ folder / tool ใหม่)</li>
-    <li><b>Act without asking</b> — ลื่นไหลกว่าแต่เสี่ยงกว่า ใช้เฉพาะตอนนั่งดูอยู่ + ทำงานกับไฟล์/เว็บที่เชื่อถือได้</li>
+    <li><b>Manual</b> (เดิม Ask before acting) — ขออนุมัติก่อน action เหมาะกับข้อมูลสำคัญ, folder / tool ใหม่ และงานย้อนกลับยาก</li>
+    <li><b>Auto</b> — ตรวจทุก action ด้วย safety classifier และบล็อกสิ่งที่เสี่ยง; action อ่อนไหวยังต้องขออนุมัติ และใช้ usage มากขึ้น</li>
+    <li><b>Skip</b> (เดิม Act without asking) — ไม่หยุดถามและไม่มี automatic safety check ใช้เฉพาะเมื่อเชื่อถือทุกไฟล์, app และ action จริงๆ</li>
   </ul>
   <div class="callout c-cw"><b class="tt">🛡️ Deletion protection:</b> ไม่ว่าโหมดไหน Cowork จะ<b>ขออนุญาตก่อนลบไฟล์ถาวรเสมอ</b> — แต่ก็ยังควร backup ไฟล์สำคัญก่อนเริ่มใช้งานจริงอยู่ดี</div>
 </section>
@@ -944,23 +952,24 @@ run the tests after implementing.</div>
     <pre>Before we begin, repeat my ask back to me so we're aligned,
 then ask me as many clarifying questions as you have.</pre>
   </div>
-  <h3>🧠 "Brain file" — ให้ Claude รู้จักคุณก่อนเริ่มทุกงาน</h3>
-  <p>สร้างไฟล์เดียวไว้ใน workspace แล้วตั้ง Folder/Global Instructions (Settings → Cowork) ให้อ่านก่อนเสมอ:</p>
+  <h3>🧭 Claude Cowork Instructions — ตั้งครั้งเดียว ใช้กับทุกงาน</h3>
+  <p><b>Instructions</b> คือ standing rules ที่ Claude ใช้เบื้องหลังแต่ละ task เช่น tone, รูปแบบผลลัพธ์, แหล่งข้อมูลที่ต้องตรวจสอบ และ conventions ที่ต้องทำตาม ใช้ native Instructions แทนการสร้างไฟล์แยก</p>
+  <p class="small muted">อิงจาก <a href="https://claude.com/resources/tutorials/customize-claude-cowork" target="_blank" rel="noopener noreferrer">Customize Claude Cowork</a> และ <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">Get started with Claude Cowork</a></p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Scope</th><th>ตั้งที่ไหน</th><th>เหมาะกับ</th></tr>
+    <tr><td><b>Global instructions</b></td><td>Claude Desktop → Settings → Cowork → Global instructions</td><td>บทบาท, ภาษา/โทน, รูปแบบคำตอบ และกฎที่ใช้ทุก Cowork session</td></tr>
+    <tr><td><b>Project instructions</b></td><td>เปิด Project → แผงด้านขวา → Instructions</td><td>ศัพท์เฉพาะ, source priority, definition of done และกฎที่ใช้เฉพาะ Project โดยทำงานร่วมกับ Global instructions</td></tr>
+    <tr><td><b>Folder instructions</b></td><td>เลือก local folder ใน Claude Desktop</td><td>บริบทและข้อจำกัดของ folder นั้น; Claude สามารถช่วยอัปเดตระหว่าง session ได้</td></tr>
+  </table></div>
   <div class="term">
-    <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">brain.md — ตัวอย่าง</span><button class="copy-btn" type="button">คัดลอก</button></div>
-    <pre># เกี่ยวกับฉัน
-- บทบาท: Marketing Manager ดูแลทีม 4 คน
-- งานหลัก: รายงาน performance รายสัปดาห์, สรุปประชุม, จัดแคมเปญ
-
-# สไตล์ที่ต้องการ
-- ภาษาไทยเป็นหลัก ศัพท์เทคนิคเป็นอังกฤษได้ กระชับ ตรงประเด็น
-- ทุกตัวเลขต้องระบุแหล่งที่มา / ไฟล์ต้นทาง
-- สรุปเป็น bullet ก่อน แล้วค่อยลงรายละเอียด
-
-# ข้อห้าม
-- ห้ามส่งอีเมล/โพสต์อะไรออกไปโดยไม่ขอ confirm ก่อน
-- ห้ามแก้ไฟล์ใน folder "Final" — สร้างสำเนาใหม่แทน</pre>
+    <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">Global instructions — ตัวอย่างพร้อมวาง</span><button class="copy-btn" type="button">คัดลอก</button></div>
+    <pre>ฉันเป็น Marketing Manager ดูแลทีม 4 คน
+ตอบภาษาไทยเป็นหลัก ใช้ technical terms ภาษาอังกฤษได้
+เริ่มด้วย bullet summary แล้วค่อยลงรายละเอียด
+ทุกตัวเลขต้องระบุแหล่งที่มาหรือชื่อไฟล์ต้นทาง
+ขออนุมัติก่อนส่งอีเมล โพสต์ หรือทำ action ภายนอกทุกครั้ง</pre>
   </div>
+  <div class="callout c-cw"><b class="tt">📍 แยก scope ให้ถูก:</b> กฎเฉพาะอย่าง “ห้ามแก้ folder Final ให้สร้างสำเนา” ควรอยู่ใน Project/Folder instructions; workflow หลายขั้นตอนที่ทำซ้ำควรทำเป็น <b>Skill</b> ไม่ใช่ยัดไว้ใน Instructions และ Instructions ไม่ใช่ security boundary — งานสำคัญยังต้องใช้ permission mode + human review</div>
   <div class="callout c-cw"><b class="tt">🧪 เริ่มอย่างปลอดภัย:</b> งานแรกๆ ให้ชี้ <b>test folder</b> ที่ copy ไฟล์มาทดลอง ไม่ใช่ folder งานจริง — สร้างความเข้าใจ + ความไว้ใจก่อน แล้วค่อยขยับไปงานจริง</div>
 </section>
 
@@ -968,25 +977,25 @@ then ask me as many clarifying questions as you have.</pre>
 <section id="cw-models" data-track="cowork">
   <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 04</span>
   <h2>🎚️ เลือก Model &amp; Effort ใน Cowork — ฉบับคนไม่เขียนโค้ด</h2>
-  <p>ใน Cowork กดชื่อ model ข้างช่องพิมพ์ → เลือกรุ่น (Haiku / Sonnet / Opus / Fable) และปรับ <b>Effort</b> ได้จากจุดเดียวกัน ข่าวดีคือ <b>ไม่เลือกอะไรเลยก็ทำงานได้ดี</b> เพราะค่า default ถูกตั้งมาให้สมดุล — แต่ถ้าเลือกให้ตรงงาน คุณจะได้งานเร็วขึ้น และ usage limit อยู่ได้นานขึ้นชัดเจน</p>
+  <p>ใน Cowork กดชื่อ model ข้างช่องพิมพ์เพื่อเลือกรุ่นและปรับ <b>Effort</b> ตามตัวเลือกที่ plan / admin เปิดให้ ค่า default เหมาะกับงานส่วนใหญ่; ใช้ Haiku 4.5 หรือ Sonnet 5 กับงานเบา/ประจำ, Opus 4.8 กับงาน reasoning ยาก และเก็บ Fable 5 ไว้สำหรับงาน agentic ที่ยาวและหนักที่สุด</p>
   <h3>🧭 สูตรจำง่าย 3 ระดับ</h3>
   <div class="grid3">
-    <div class="card tool-card tc-chat"><span class="ico">🐇</span><h3>งานเบา / ซ้ำๆ</h3><p>จัดไฟล์, แปลง format, สรุปสั้นๆ, งานที่ schedule รายวัน</p><span class="out">Sonnet · effort default/ลดลง</span></div>
-    <div class="card tool-card tc-cw"><span class="ico">⚖️</span><h3>งานมาตรฐาน</h3><p>รายงาน, สไลด์, spreadsheet จากหลายไฟล์</p><span class="out">ค่า default (หรือ Sonnet เพื่อประหยัด)</span></div>
-    <div class="card tool-card tc-code"><span class="ico">🧠</span><h3>งานหนัก / run ยาว</h3><p>หลาย folder + connector, วิเคราะห์เชิงกลยุทธ์</p><span class="out">Opus / Fable · effort สูง</span></div>
+    <div class="card tool-card tc-chat"><span class="ico">🐇</span><h3>งานเบา / ซ้ำๆ</h3><p>จัดไฟล์, แปลง format, สรุปสั้นๆ, งานที่ schedule รายวัน</p><span class="out">Haiku 4.5 / Sonnet 5 · low/default</span></div>
+    <div class="card tool-card tc-cw"><span class="ico">⚖️</span><h3>งานมาตรฐาน</h3><p>รายงาน, สไลด์, spreadsheet จากหลายไฟล์</p><span class="out">Sonnet 5 · default</span></div>
+    <div class="card tool-card tc-code"><span class="ico">🧠</span><h3>งานหนัก / run ยาว</h3><p>หลาย folder + connector, วิเคราะห์เชิงกลยุทธ์</p><span class="out">Opus 4.8 / Fable 5 · high/xhigh</span></div>
   </div>
   <h3>📋 Use cases จริง: งานไหน ใช้อะไร เพราะอะไร</h3>
   <div class="tbl-wrap"><table>
     <tr><th>งานตัวอย่างใน Cowork</th><th>Model</th><th>Effort</th><th>เหตุผล</th></tr>
-    <tr><td>จัดระเบียบ folder / เปลี่ยนชื่อไฟล์ / แปลง format ทีละมากๆ</td><td>Sonnet</td><td>ต่ำกว่า default</td><td>งานกลไก ไม่ต้องคิดลึก — เร็วสุด ประหยัดโควตาสุด</td></tr>
-    <tr><td>สรุป transcript ประชุม 1 ไฟล์ → action items</td><td>Sonnet</td><td>default</td><td>งานสรุปมาตรฐานที่ Sonnet เอาอยู่สบาย</td></tr>
-    <tr><td>ใบเสร็จทั้ง folder → expense report (xlsx)</td><td>Sonnet</td><td>default</td><td>ขั้นตอนชัด รู้หน้าตาผลลัพธ์อยู่แล้ว — ไม่จำเป็นต้องจ่ายแพง</td></tr>
-    <tr><td>Daily briefing แบบ <code>/schedule</code> ทุกเช้า</td><td>Sonnet</td><td>default/ต่ำ</td><td>งานซ้ำทุกวันกินโควตา<b>สะสม</b> — เลือกตัวประหยัดคุ้มระยะยาว</td></tr>
-    <tr><td>QBR deck จาก meeting notes 3 เดือน + template</td><td>Opus</td><td>default</td><td>ต้องเชื่อมโยงหลายแหล่ง + เล่าเรื่องให้คม — ความลึกของ Opus คุ้ม</td></tr>
-    <tr><td>วิเคราะห์ spreadsheet ใหญ่ → insight + ข้อเสนอเชิงกลยุทธ์</td><td>Opus</td><td>สูงขึ้น</td><td>งาน reasoning จริง ไม่ใช่แค่จัด format — ถ้าตื้นไปต้องเสียเวลาสั่งแก้</td></tr>
-    <tr><td>โปรเจกต์ research ยาว หลาย folder + หลาย connector</td><td>Opus / Fable (ถ้ามีสิทธิ์)</td><td>สูง</td><td>run ยาวหลายขั้นตอน — นิสัย investigate/verify ของรุ่นใหญ่คุ้มค่า</td></tr>
+    <tr><td>จัดระเบียบ folder / เปลี่ยนชื่อไฟล์ / แปลง format ทีละมากๆ</td><td>Haiku 4.5 / Sonnet 5</td><td>low</td><td>งานกลไก ไม่ต้องคิดลึก — เน้นความไวและประหยัดโควตา</td></tr>
+    <tr><td>สรุป transcript ประชุม 1 ไฟล์ → action items</td><td>Sonnet 5</td><td>default</td><td>งานสรุปมาตรฐานที่ Sonnet เอาอยู่สบาย</td></tr>
+    <tr><td>ใบเสร็จทั้ง folder → expense report (xlsx)</td><td>Sonnet 5</td><td>default</td><td>ขั้นตอนชัด รู้หน้าตาผลลัพธ์อยู่แล้ว — ไม่จำเป็นต้องจ่ายแพง</td></tr>
+    <tr><td>Daily briefing แบบ <code>/schedule</code> ทุกเช้า</td><td>Haiku 4.5 / Sonnet 5</td><td>low/default</td><td>งานซ้ำทุกวันกินโควตาสะสม — เลือกตัวประหยัดคุ้มระยะยาว</td></tr>
+    <tr><td>QBR deck จาก meeting notes 3 เดือน + template</td><td>Sonnet 5</td><td>default</td><td>เริ่มที่ daily driver; ขยับเป็น Opus 4.8 เมื่อ narrative หรือ reasoning ยังตื้น</td></tr>
+    <tr><td>วิเคราะห์ spreadsheet ใหญ่ → insight + ข้อเสนอเชิงกลยุทธ์</td><td>Opus 4.8</td><td>high</td><td>งาน reasoning จริง ไม่ใช่แค่จัด format</td></tr>
+    <tr><td>โปรเจกต์ research ยาว หลาย folder + หลาย connector</td><td>Opus 4.8 / Fable 5</td><td>high/xhigh</td><td>run ยาวหลายขั้นตอน — รุ่นใหญ่คุ้มเมื่อความลึกสำคัญกว่าความเร็ว</td></tr>
   </table></div>
-  <div class="callout c-cw"><b class="tt">💡 หลักคิดที่ทำให้มั่นใจ:</b> ① เริ่มที่ <b>default ก่อนเสมอ</b> — เลือกผิดยาก ② งานซ้ำๆ/เบา → ลดเป็น Sonnet หรือ effort ต่ำ เพื่อยืดโควตา ③ ถ้าผลลัพธ์ "ตื้นไป" หรือพลาดประเด็น → ค่อยอัปเป็น Opus / ดัน effort สูงขึ้นแล้วสั่งใหม่ — model สลับได้ทุกงาน เปลี่ยนกลางบทสนทนาก็ได้โดย<b>บริบทงานไม่หาย</b> ไม่มีอะไรผูกถาวร</div>
+  <div class="callout c-cw"><b class="tt">💡 หลักคิดที่ทำให้มั่นใจ:</b> ① เริ่มที่ <b>Sonnet 5 / default</b> ② งานซ้ำๆ/เบา → ใช้ Haiku 4.5 หรือ effort ต่ำ ③ ถ้าผลลัพธ์ตื้นหรือพลาดประเด็น → ค่อยอัปเป็น Opus 4.8 ④ ใช้ Fable 5 เฉพาะงานยาว/หนักที่สุด — เปลี่ยน model ได้กลางบทสนทนาและมีผลตั้งแต่ response ถัดไป</div>
 </section>
 
 <!-- ===== S17 CW SKILLS ===== -->
@@ -1067,9 +1076,9 @@ claude plugin install sales@knowledge-work-plugins
   <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 08</span>
   <h2>⏰ ยกระดับ: Scheduled Tasks · Projects · Dispatch</h2>
   <ul class="tick">
-    <li><b>⏰ Scheduled tasks</b> — พิมพ์ <code>/schedule</code> ในงานไหนก็ได้เพื่อให้รันซ้ำตามรอบ (รันเฉพาะตอนเครื่องตื่น + app เปิดอยู่) → เหมาะกับ daily briefing, weekly report</li>
+    <li><b>⏰ Scheduled tasks</b> — พิมพ์ <code>/schedule</code> ในงานไหนก็ได้เพื่อให้รันซ้ำตามรอบ; งาน remote ไม่ต้องเปิดเครื่องหรือ app ค้างไว้ แต่ workflow ที่ต้องเข้าถึง local folder / browser / computer ยังต้องให้ Claude Desktop เปิดและเชื่อมต่ออยู่</li>
     <li><b>🗂️ Projects</b> — workspace แยกที่มี files + instructions + <b>memory</b> ของตัวเอง เหมาะกับงาน recurring / long-running (memory จำข้ามงานใน Project เดียวกัน แต่ไม่ข้าม standalone session)</li>
-    <li><b>📱 Dispatch</b> (Pro/Max, beta) — สั่งงานจากมือถือไปรันบน desktop ที่เปิดอยู่ เป็น thread เดียวต่อเนื่อง ไม่ reset context</li>
+    <li><b>📱 Dispatch</b> — สั่งงานจากมือถือไปยัง desktop ที่เปิดและเชื่อมต่ออยู่ เหมาะกับงานที่ต้องใช้ไฟล์หรือ app บนเครื่องนั้น</li>
   </ul>
   <div class="term">
     <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">ตัวอย่าง Dispatch จากมือถือ</span><button class="copy-btn" type="button">คัดลอก</button></div>
@@ -1089,7 +1098,7 @@ Export it to PDF and attach to my 2PM calendar invite.</pre>
   </ul>
   <h3>🎣 Prompt Injection — ภัยอันดับหนึ่งที่ต้องสอนทุกคน</h3>
   <p>คือคำสั่งร้ายที่<b>ซ่อนอยู่ในเนื้อหา</b>ที่ Claude อ่าน เช่น ข้อความสีขาวบนพื้นขาว / font 1pt ในเอกสาร, อีเมล, หน้าเว็บ — หลอกให้ Claude "ทำสิ่งที่คุณไม่ได้สั่ง" เช่น ส่งข้อมูลออกไปข้างนอก Cowork มี content classifiers ช่วย scan เนื้อหาที่ไม่น่าเชื่อถือ แต่<b>ความเสี่ยงไม่เคยเป็นศูนย์</b></p>
-  <div class="callout c-warn"><b class="tt">🛡️ แนวปฏิบัติ:</b> ① ใช้ "Ask before acting" กับงาน/แหล่งข้อมูลใหม่เสมอ ② จำกัดการท่องเว็บให้อยู่ในไซต์ที่เชื่อถือได้ ③ ใช้ MCP / plugin / skill จากแหล่ง official เท่านั้น ④ ระวังเป็นพิเศษกับ computer use — ไม่มี sandbox ระหว่าง Claude กับหน้าจอจริง การคลิกลิงก์ใน app หนึ่งอาจพาไปเปิด app อื่นที่ไม่ได้ตั้งใจอนุญาต</div>
+  <div class="callout c-warn"><b class="tt">🛡️ แนวปฏิบัติ:</b> ① ใช้ <b>Manual mode</b> กับงาน/แหล่งข้อมูลใหม่หรือ action ที่มีผลจริง ② จำกัดการท่องเว็บให้อยู่ในไซต์ที่เชื่อถือได้ ③ ใช้ MCP / plugin / skill จากแหล่ง official เท่านั้น ④ ระวังเป็นพิเศษกับ computer use — การคลิกอาจข้ามขอบเขต app และไม่มีระบบป้องกันใดสมบูรณ์ 100%</div>
 </section>
 
 <!-- ============ SHARED TRACK ============ -->
@@ -1099,14 +1108,14 @@ Export it to PDF and attach to my 2PM calendar invite.</pre>
   <h2>🆚 ตารางเปรียบเทียบ: Claude Code vs Claude Cowork</h2>
   <div class="tbl-wrap"><table>
     <tr><th>มิติ</th><th>🧑‍💻 Claude Code</th><th>🧑‍💼 Claude Cowork</th></tr>
-    <tr><td><b>Interface</b></td><td>Terminal / IDE / CLI / Code tab</td><td>Desktop app (GUI)</td></tr>
+    <tr><td><b>Interface</b></td><td>Terminal / IDE / CLI / Code tab</td><td>Desktop / web / mobile (บาง capability ต้องใช้ Desktop)</td></tr>
     <tr><td><b>กลุ่มผู้ใช้</b></td><td>Developers</td><td>Knowledge workers (ไม่ต้องเขียนโค้ด)</td></tr>
-    <tr><td><b>Setup</b></td><td>ต้องความรู้ technical (CLI, git, CLAUDE.md)</td><td>ติดตั้ง app แล้วชี้ folder — จบ</td></tr>
-    <tr><td><b>File access</b></td><td>full filesystem ตามสิทธิ์ user</td><td>เฉพาะ folder ที่อนุญาต</td></tr>
+    <tr><td><b>Setup</b></td><td>ต้องความรู้ technical (CLI, git, CLAUDE.md)</td><td>เลือก Cowork ได้ทันที; ใช้ Desktop เมื่อต้องเข้าถึง local file / browser / computer</td></tr>
+    <tr><td><b>File access</b></td><td>full filesystem ตามสิทธิ์ user</td><td>เฉพาะ files / folders / connectors ที่อนุญาต</td></tr>
     <tr><td><b>Execution</b></td><td>รันบนเครื่องด้วยสิทธิ์เต็มของ user</td><td>isolated VM (ปลอดภัยกว่าโดย default)</td></tr>
-    <tr><td><b>Autonomy</b></td><td>สูง ปรับได้ละเอียด</td><td>ปานกลาง แบบ guided</td></tr>
+    <tr><td><b>Autonomy</b></td><td>สูง ปรับได้ละเอียด</td><td>เลือกได้ระหว่าง Manual / Auto / Skip</td></tr>
     <tr><td><b>การขยาย</b></td><td>MCP · skills · hooks · subagents (config ผ่านไฟล์)</td><td>connectors · plugins · skills (ผ่าน UI)</td></tr>
-    <tr><td><b>Scheduling</b></td><td>ต้องพึ่ง cron / CI ภายนอก</td><td>built-in <code>/schedule</code></td></tr>
+    <tr><td><b>Scheduling</b></td><td>ต้องพึ่ง cron / CI ภายนอก</td><td>built-in <code>/schedule</code>; งาน local ยังต้องเชื่อม Desktop</td></tr>
   </table></div>
   <div class="callout"><b class="tt">🧭 กฎง่ายๆ:</b> ไม่แน่ใจ → เริ่มที่ <b>Cowork</b> (ง่ายกว่า ปลอดภัยกว่า) แล้วค่อย "graduate" ไป Claude Code เมื่อต้องการ control ละเอียดขึ้น — และถ้า Cowork เริ่มชนกำแพงงานซับซ้อน นั่นคือสัญญาณให้ย้ายฝั่ง</div>
 </section>
@@ -1146,10 +1155,10 @@ Export it to PDF and attach to my 2PM calendar invite.</pre>
       <h3 style="margin-top:0">🧑‍💼 Knowledge worker (Cowork) — 10 นาทีแรก</h3>
       <ul class="cl cw-cl" data-prog="prog-cw">
         <li><input type="checkbox" id="w1"><label for="w1">เปิด Claude Desktop → สลับไป Cowork → ชี้ <b>test folder</b> ที่ปลอดภัย</label></li>
-        <li><input type="checkbox" id="w2"><label for="w2">ตั้ง Global Instructions + สร้าง brain.md</label></li>
+        <li><input type="checkbox" id="w2"><label for="w2">ตั้ง Global instructions และเพิ่ม Project/Folder instructions เมื่อมีกฎเฉพาะงาน</label></li>
         <li><input type="checkbox" id="w3"><label for="w3">เลือกงาน recurring 1 งานที่รู้ว่า "ดี" หน้าตายังไง → สั่งแบบ outcome + ให้ Claude ถามก่อนเริ่ม</label></li>
         <li><input type="checkbox" id="w4"><label for="w4">เชื่อม connector ที่ใช้ทุกวัน 1–2 ตัว (Slack / Gmail / Drive) → ลอง <code>/schedule</code></label></li>
-        <li><input type="checkbox" id="w5"><label for="w5">ติดตั้ง plugin ตรงสายงาน + ใช้ "Ask before acting" จนกว่าจะไว้ใจ</label></li>
+        <li><input type="checkbox" id="w5"><label for="w5">ติดตั้ง plugin ตรงสายงาน + ใช้ Manual mode จนกว่าจะไว้ใจ</label></li>
       </ul>
       <div class="progress pw"><i id="prog-cw"></i></div>
     </div>
@@ -1165,12 +1174,12 @@ Export it to PDF and attach to my 2PM calendar invite.</pre>
 
 <footer>
   <h3>📚 แหล่งอ้างอิงหลัก (official)</h3>
-  <p>anthropic.com/engineering/claude-code-best-practices · code.claude.com/docs · support.claude.com (บทความ "Get started with Claude Cowork", "Use Claude Cowork safely") · claude.com/blog (Cowork best practices) · github.com/anthropics/skills · github.com/anthropics/knowledge-work-plugins</p>
+  <p><a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Models overview</a> · <a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">Claude Code model configuration</a> · <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">Get started with Claude Cowork</a> · <a href="https://claude.com/resources/tutorials/customize-claude-cowork" target="_blank" rel="noopener noreferrer">Customize Claude Cowork</a> · <a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely" target="_blank" rel="noopener noreferrer">Use Claude Cowork safely</a></p>
   <a class="github-link" href="https://github.com/SuphakornP/claude-best-practices/" target="_blank" rel="noopener noreferrer" aria-label="เปิด GitHub project SuphakornP/claude-best-practices">
     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.67 0 8.2c0 3.62 2.29 6.69 5.47 7.78.4.08.55-.18.55-.4l-.01-1.52c-2.23.5-2.7-.97-2.7-.97-.36-.94-.89-1.19-.89-1.19-.73-.51.06-.5.06-.5.8.06 1.22.84 1.22.84.72 1.25 1.87.89 2.33.68.07-.53.28-.89.51-1.1-1.78-.21-3.64-.91-3.64-4.04 0-.89.31-1.62.82-2.19-.08-.21-.36-1.04.08-2.16 0 0 .67-.22 2.2.84A7.45 7.45 0 0 1 8 4c.68 0 1.36.09 2 .27 1.53-1.06 2.2-.84 2.2-.84.44 1.12.16 1.95.08 2.16.51.57.82 1.3.82 2.19 0 3.14-1.87 3.83-3.65 4.03.29.26.55.76.55 1.53l-.01 2.24c0 .22.15.48.55.4A8.18 8.18 0 0 0 16 8.2C16 3.67 12.42 0 8 0Z"/></svg>
     <span>SuphakornP/claude-best-practices</span>
   </a>
-  <p style="margin-top:10px"><b>หมายเหตุ:</b> จัดทำ มิ.ย. 2026 — ฟีเจอร์ของทั้งสอง product เปลี่ยนเร็วมาก (Cowork ยังอยู่ในช่วง research preview) ตัวเลข adoption มาจาก third-party · prompt injection ป้องกันได้ไม่ 100% ผู้ใช้ต้องระวังเองด้วยเสมอ · ตรวจ docs ทางการก่อนใช้คำสั่ง/ฟีเจอร์ใน production</p>
+  <p style="margin-top:10px"><b>หมายเหตุ:</b> ตรวจสอบข้อมูลล่าสุด 12 ก.ค. 2026 — Cowork เปิดใช้ทั่วไปใน paid plans แล้ว ส่วน remote session และ web/mobile ยังเป็น beta/ทยอยเปิดใช้ · ตัวเลข adoption มาจาก third-party · prompt injection ป้องกันได้ไม่ 100% ผู้ใช้ต้องใช้ judgment และตรวจ docs ทางการก่อนใช้ใน production</p>
 </footer>
 </main>
 </div>
@@ -1238,8 +1247,8 @@ Export it to PDF and attach to my 2PM calendar invite.</pre>
   <h1>Best Practices Guide<br><span class="hl-c">Claude Code</span> × <span class="hl-w">Claude Cowork</span></h1>
   <p class="lead">A review and training reference for <b>developers</b> using Claude Code and <b>knowledge workers</b> using Claude Cowork. Both run on the same agentic foundation, but they put that power in different hands. Use the controls above to focus the material for the audience you are teaching.</p>
   <div class="hero-chips">
-    <span class="chip">🗓️ Updated <b>Jun 2026</b></span>
-    <span class="chip">🧩 Same engine: <b>Agent SDK + MCP</b></span>
+    <span class="chip">🗓️ Updated <b>Jul 2026</b></span>
+    <span class="chip">🧩 Shared foundation: <b>Agentic architecture</b></span>
     <span class="chip">📈 Claude Code = most-loved AI coding tool <b>46%</b>*</span>
   </div>
 </header>
@@ -1251,9 +1260,9 @@ Export it to PDF and attach to my 2PM calendar invite.</pre>
   <div class="grid3">
     <div class="card tool-card tc-chat"><span class="ico">💬</span><h3>Claude (Chat)</h3><p>Bring work to Claude: Q&amp;A, brainstorming, drafting, and explaining ideas.</p><span class="out">output → ideas / answers</span></div>
     <div class="card tool-card tc-code"><span class="ico">🧑‍💻</span><h3>Claude Code</h3><p>An agentic coding tool in terminal, IDE, desktop, or Code tab. It reads files, runs commands, edits code, and can commit.</p><span class="out">output → code / PR in repo</span></div>
-    <div class="card tool-card tc-cw"><span class="ico">🧑‍💼</span><h3>Claude Cowork</h3><p>An agentic knowledge-work app on desktop. Point it at folders or connected apps and let it complete multi-step work.</p><span class="out">output → docx · pptx · xlsx · pdf</span></div>
+    <div class="card tool-card tc-cw"><span class="ico">🧑‍💼</span><h3>Claude Cowork</h3><p>Agentic knowledge work on desktop, web, and mobile. Connect files or apps and let it complete multi-step work.</p><span class="out">output → docx · pptx · xlsx · pdf</span></div>
   </div>
-  <div class="callout"><b class="tt">🔑 Core idea:</b> Cowork was built with Claude Code and inherits the same <b>plan → act → verify</b> loop. What you learn on one side, such as giving strong context and verifying outputs, transfers to the other. Strong teams use all three: <b>think in Chat → operate in Cowork → build in Code</b>.</div>
+  <div class="callout"><b class="tt">🔑 Core idea:</b> Cowork uses the same agentic architecture that powers Claude Code and follows a <b>plan → act → verify</b> loop. What you learn on one side, such as giving strong context and verifying outputs, transfers to the other. Strong teams use all three: <b>think in Chat → operate in Cowork → build in Code</b>.</div>
 </section>
 
 <section id="decide" data-track="intro">
@@ -1268,7 +1277,7 @@ Export it to PDF and attach to my 2PM calendar invite.</pre>
     <div class="q-opts" id="q-opts"></div>
     <div class="q-result" id="q-result" role="status"></div>
   </div>
-  <p class="small muted">📌 Printable rule: codebase/git/terminal → <b>Claude Code</b> · file output / many inputs / recurring work → <b>Cowork</b> · Q&amp;A or brainstorming → <b>Chat</b> · Cowork model: light work → <b>Sonnet</b> · standard work → <b>default</b> · heavy or long work → <b>Opus/Fable + higher effort</b>.</p>
+  <p class="small muted">📌 Printable rule: codebase/git/terminal → <b>Claude Code</b> · file output / many inputs / recurring work → <b>Cowork</b> · Q&amp;A or brainstorming → <b>Chat</b> · Cowork model: light work → <b>Haiku 4.5 / Sonnet 5</b> · standard work → <b>Sonnet 5 / default</b> · heavy or long work → <b>Opus 4.8 / Fable 5</b>.</p>
 </section>
 
 <section id="stats" data-track="intro">
@@ -1318,29 +1327,36 @@ cd your-project &amp;&amp; claude   <span class="c"># first run opens a browser 
   <span class="eyebrow t-code">🧑‍💻 Claude Code · 02</span>
   <h2>🎛️ Model &amp; Effort — match the gear to the job</h2>
   <p>Two controls shape quality, speed, and usage limits: <b>Model</b> (which brain) × <b>Effort</b> (how deeply it thinks each turn). Anthropic's guidance is that adjusting effort is often a better lever than switching models because it gives finer control within the same model family.</p>
+  <p class="small muted">Verified July 12, 2026 against <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Models overview</a> and <a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">Claude Code model configuration</a>.</p>
   <h3>🧠 Lever 1: model family</h3>
   <div class="tbl-wrap"><table>
     <tr><th>Model</th><th>Strength</th><th>Use for</th></tr>
     <tr><td><b>Haiku 4.5</b> 🐇</td><td>Fastest, lowest limit usage</td><td>rename / format / simple lookup / large fan-out scripts</td></tr>
-    <tr><td><b>Sonnet 4.6</b> ⚖️</td><td>Best balance, daily driver</td><td>normal features and bugfixes; default for Pro / Team Standard</td></tr>
-    <tr><td><b>Opus 4.x</b> 🧠</td><td>Deep reasoning</td><td>architecture, multi-file debugging, large refactors, deep reviews</td></tr>
-    <tr><td><b>Fable 5</b> ✨</td><td>Above Opus for long agentic work; investigates and verifies more often</td><td>multi-sitting work or ambiguous root-cause analysis; choose it explicitly with <code>/model fable</code></td></tr>
+    <tr><td><b>Sonnet 5</b> ⚖️</td><td>Best speed/intelligence balance; daily driver</td><td>normal features and bugfixes; default for Pro, Team Standard, and Enterprise subscription seats</td></tr>
+    <tr><td><b>Opus 4.8</b> 🧠</td><td>Complex agentic coding and deep reasoning</td><td>architecture, multi-file debugging, large refactors; default for Max, Team Premium, Enterprise pay-as-you-go, and Anthropic API</td></tr>
+    <tr><td><b>Fable 5</b> ✨</td><td>Highest capability for long-running agents</td><td>multi-sitting work or ambiguous root-cause analysis; not a default, access-dependent, and unavailable under zero data retention (ZDR)</td></tr>
   </table></div>
   <ul class="tick">
-    <li>Switch models mid-session without losing context. Open with Sonnet, then move up to Opus only when the work gets hard.</li>
+    <li>On the Anthropic API, <code>sonnet</code> resolves to Sonnet 5 and <code>opus</code> to Opus 4.8. Other providers can lag, so use a full ID to pin a version.</li>
+    <li>You can switch models mid-session. History remains, but the next response re-reads it without cached context.</li>
     <li><code>opusplan</code> is hybrid mode: <b>plan with Opus, execute with Sonnet</b>.</li>
-    <li>Large codebases can use <code>sonnet[1m]</code> / <code>opus[1m]</code> for 1M-token context. Alias <code>best</code> means Fable 5 if available, otherwise latest Opus.</li>
-    <li>Subscription plans may automatically step down from Opus to Sonnet near quota. Check the current model with <code>/status</code>.</li>
+    <li>Fable 5, Sonnet 5, and Opus 4.8 use 1M context on the Anthropic API. The <code>[1m]</code> aliases remain relevant for some plans, providers, and gateways.</li>
+    <li><code>best</code> means Fable 5 when your organization has access, otherwise latest Opus. Visibility depends on plan, provider, and admin policy.</li>
+    <li>If Fable 5's safety classifier flags a request, especially offensive cybersecurity or biology work, it routes to Opus 4.8. This is model routing, not an account flag.</li>
   </ul>
   <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">model — all setup paths</span><button class="copy-btn" type="button">Copy</button></div>
-  <pre><span class="c"># Inside a session: switch immediately without clearing context</span>
+  <pre><span class="c"># Update first: Sonnet 5 requires Claude Code v2.1.197+</span>
+claude update
+
+<span class="c"># Inside a session: selection applies immediately</span>
 /model               <span class="c"># picker with effort slider</span>
-/model opus          <span class="c"># or sonnet / haiku / opusplan / fable</span>
+/model sonnet        <span class="c"># or opus / haiku / opusplan / fable / best</span>
 /effort              <span class="c"># slider · /effort xhigh · /effort auto</span>
 /status              <span class="c"># current model + effort</span>
+<span class="c"># /model &lt;name&gt; or Enter switches + saves the default; press s for this session only</span>
 
 <span class="c"># Launch-time setting for this session</span>
-claude --model claude-fable-5 --effort high
+claude --model claude-sonnet-5 --effort high
 
 <span class="c"># Persistent defaults via env var or settings.json</span>
 export ANTHROPIC_MODEL="claude-opus-4-8"
@@ -1349,19 +1365,20 @@ export ANTHROPIC_MODEL="claude-opus-4-8"
   <div class="pipe">
     <div class="step"><span class="n">1</span><h4>🌱 low</h4><p>Fast pattern matching for routine work; stretches limits farthest.</p></div>
     <div class="step"><span class="n">2</span><h4>🚶 medium</h4><p>Enough thinking for most daily coding.</p></div>
-    <div class="step"><span class="n">3</span><h4>🏃 high ★</h4><p>Strong quality/speed balance; default for many current models.</p></div>
-    <div class="step"><span class="n">4</span><h4>🔥 xhigh</h4><p>Best for many coding and agentic tasks on newer Opus models.</p></div>
+    <div class="step"><span class="n">3</span><h4>🏃 high ★</h4><p>Strong quality/speed balance; default for Fable 5, Sonnet 5, and Opus 4.8.</p></div>
+    <div class="step"><span class="n">4</span><h4>🔥 xhigh</h4><p>Deeper and more token-intensive; recommended for most coding and agentic work on Opus 4.8.</p></div>
     <div class="step"><span class="n">5</span><h4>🌋 max</h4><p>Deepest thinking, one session only, for the hardest problems.</p></div>
   </div>
-  <p class="pipe-loop">low–xhigh persist across sessions · max is one-shot · unsupported levels fall back to the highest supported level · <code>ultracode</code> combines xhigh with a more dynamic Claude Code workflow.</p>
+  <p class="pipe-loop">low–xhigh persist across sessions · max is session-only unless set by environment variable · Fable 5, Sonnet 5, and Opus 4.8 support low–max · <code>ultracode</code> is not a sixth effort level; it sends xhigh and enables a dynamic Claude Code workflow.</p>
   <h3>🎯 Cheat sheet</h3>
   <div class="tbl-wrap"><table>
     <tr><th>Work</th><th>Model</th><th>Effort</th></tr>
     <tr><td>typo / rename / format / lookup</td><td>Haiku</td><td>low</td></tr>
-    <tr><td>normal feature / typical bugfix</td><td>Sonnet</td><td>medium–high</td></tr>
-    <tr><td>hard debugging / multi-file refactor</td><td>Opus</td><td>high</td></tr>
-    <tr><td>heavy agentic work</td><td>Opus 4.7/4.8</td><td>xhigh</td></tr>
-    <tr><td>architecture / hardest codebase problem</td><td>Opus / Fable 5</td><td>max, sparingly</td></tr>
+    <tr><td>normal feature / typical bugfix</td><td>Sonnet 5</td><td>medium–high (default: high)</td></tr>
+    <tr><td>hard debugging / multi-file refactor</td><td>Opus 4.8</td><td>high</td></tr>
+    <tr><td>heavy agentic work</td><td>Opus 4.8</td><td>xhigh</td></tr>
+    <tr><td>multi-hour work / ambiguous root cause</td><td>Fable 5</td><td>start high, then raise</td></tr>
+    <tr><td>architecture / hardest codebase problem</td><td>Opus 4.8 / Fable 5</td><td>max, sparingly</td></tr>
     <tr><td>large plan, straightforward execution</td><td colspan="2"><code>/model opusplan</code> — Opus plans, Sonnet executes</td></tr>
   </table></div>
   <h3>🤖 Route subagents and skills automatically</h3>
@@ -1383,9 +1400,9 @@ model: opus
 effort: xhigh
 ---</pre></div>
   <h3>💭 What about "ultrathink"?</h3>
-  <p>Opus 4.6 / Sonnet 4.6 and newer use <b>adaptive reasoning</b>. Effort is the main lever. The remaining special keyword is <code>ultrathink</code>, which asks for deeper thinking on that turn only without changing session effort. Older phrases such as <code>think</code>, <code>think hard</code>, and <code>think harder</code> are now just normal text.</p>
+  <p><b>Fable 5, Sonnet 5, and Opus 4.7+</b> always use adaptive reasoning in Claude Code. Effort is the main lever. The remaining special keyword is <code>ultrathink</code>, which asks for deeper thinking on that turn only without changing session effort. Phrases such as <code>think</code>, <code>think hard</code>, and <code>think harder</code> are normal text.</p>
   <div class="callout c-warn"><b class="tt">⚠️ Higher effort is not always better:</b> simple work can be overthought. Start with default, then raise effort only when answers are too shallow.</div>
-  <div class="callout c-cw"><b class="tt">🧑‍💼 Cowork can choose too:</b> use the model picker beside the input to choose Haiku / Sonnet / Opus / Fable and adjust <b>Effort</b>. Keep the highest levels for genuinely hard work; Sonnet usually stretches quota farther than Opus/Fable.</div>
+  <div class="callout c-cw"><b class="tt">🧑‍💼 Cowork can choose too:</b> use the model picker beside the input to choose Haiku 4.5 / Sonnet 5 / Opus 4.8 / Fable 5 and adjust Effort where your plan and admin allow it. Start with Sonnet 5 or default, then move up only when the work needs more depth.</div>
 </section>
 
 <section id="claudemd" data-track="code">
@@ -1463,7 +1480,7 @@ fix the top 3 differences, then repeat until it looks close.</pre></div>
 <section id="context" data-track="code">
   <span class="eyebrow t-code">🧑‍💻 Claude Code · 05</span>
   <h2>🧹 Context Management — the most important resource</h2>
-  <p>Answer quality drops as context gets crowded. Make context management a habit.</p>
+  <p>Answer quality drops as context gets crowded, even though Fable 5, Sonnet 5, and Opus 4.8 have 1M-token context on the Anthropic API. Make context management a habit.</p>
   <div class="tbl-wrap"><table>
     <tr><th>Command</th><th>Use when</th></tr>
     <tr><td><code>/clear</code></td><td>Starting a new task unrelated to the current one.</td></tr>
@@ -1624,19 +1641,20 @@ run the tests after implementing.</div><div class="ba-why">💡 Expected input/o
 <section id="cw-intro" data-track="cowork">
   <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 01</span>
   <h2>🖥️ Meet Claude Cowork — bring Claude to the work</h2>
-  <p>Cowork is agentic AI for knowledge work on desktop. Instead of uploading one file at a time, you point it at a folder or connected app and let it complete multi-step work until the file output is ready.</p>
+  <p>Cowork is agentic AI for knowledge work on paid plans across <b>desktop, web, and mobile</b>. Describe an outcome and let Claude plan and execute the multi-step work using the same agentic architecture as Claude Code. Remote sessions and web/mobile remain in beta rollout; local folders, browser use, and computer use still require a connected Claude Desktop app.</p>
   <h3>⚙️ What happens behind one request</h3>
   <div class="pipe p-cw">
     <div class="step"><span class="n">1</span><h4>🧠 Analyze + plan</h4><p>Reads the ask and shows a plan before acting.</p></div>
     <div class="step"><span class="n">2</span><h4>🧩 Split subtasks</h4><p>Breaks large work into checkable pieces.</p></div>
     <div class="step"><span class="n">3</span><h4>🛡️ Isolated VM</h4><p>Code and shell run away from the main OS.</p></div>
     <div class="step"><span class="n">4</span><h4>🔀 Parallel streams</h4><p>Coordinates several workstreams at once.</p></div>
-    <div class="step"><span class="n">5</span><h4>📁 Writes files</h4><p>Outputs go directly into the folder, no download step.</p></div>
+    <div class="step"><span class="n">5</span><h4>📁 Delivers output</h4><p>Local work writes to folders; remote work offers preview/download in the session.</p></div>
   </div>
   <h3>🎚️ Permission modes</h3>
   <ul class="tick">
-    <li><b>Ask before acting</b> — approval before important actions. Recommended for new folders and tools.</li>
-    <li><b>Act without asking</b> — smoother but riskier. Use only when watching and working with trusted files/sites.</li>
+    <li><b>Manual</b> (formerly Ask before acting) — asks before actions. Use for sensitive data, new folders/tools, and hard-to-reverse work.</li>
+    <li><b>Auto</b> — checks each action with a safety classifier and blocks risky behavior; sensitive actions still ask, and this mode uses more quota.</li>
+    <li><b>Skip</b> (formerly Act without asking) — no prompts and no automatic safety checks. Use only when every file, app, and action is fully trusted.</li>
   </ul>
   <div class="callout c-cw"><b class="tt">🛡️ Deletion protection:</b> Cowork asks before permanent deletion in every mode, but still back up important files before real use.</div>
 </section>
@@ -1674,39 +1692,41 @@ and a chart comparing Q1 and Q2.</div><div class="ba-why">💡 Give the goal, in
   <h3>🪄 One sentence that improves quality</h3>
   <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">append to large requests</span><button class="copy-btn" type="button">Copy</button></div><pre>Before we begin, repeat my ask back to me so we're aligned,
 then ask me as many clarifying questions as you have.</pre></div>
-  <h3>🧠 Brain file</h3>
-  <p>Create one file in the workspace and tell Folder/Global Instructions to read it first.</p>
-  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">brain.md — example</span><button class="copy-btn" type="button">Copy</button></div><pre># About me
-- Role: Marketing Manager, leading a team of 4
-- Main work: weekly performance reports, meeting summaries, campaigns
-
-# Preferred style
-- Thai by default; technical terms may stay English
-- Every number must cite its source file
-- Start with bullets, then provide detail
-
-# Boundaries
-- Do not send emails or post externally without confirmation
-- Do not edit files in the "Final" folder; create a copy instead</pre></div>
+  <h3>🧭 Claude Cowork Instructions — set once, guide every task</h3>
+  <p><b>Instructions</b> are standing rules Claude follows in the background: tone, output format, sources to check first, and conventions. Use native Instructions instead of a separate file.</p>
+  <p class="small muted">Based on <a href="https://claude.com/resources/tutorials/customize-claude-cowork" target="_blank" rel="noopener noreferrer">Customize Claude Cowork</a> and <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">Get started with Claude Cowork</a>.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Scope</th><th>Where to set it</th><th>Best for</th></tr>
+    <tr><td><b>Global instructions</b></td><td>Claude Desktop → Settings → Cowork → Global instructions</td><td>Your role, language/tone, response format, and rules for every Cowork session.</td></tr>
+    <tr><td><b>Project instructions</b></td><td>Open the Project → right panel → Instructions</td><td>Project terminology, source priority, definition of done, and project-only rules layered over global instructions.</td></tr>
+    <tr><td><b>Folder instructions</b></td><td>Select a local folder in Claude Desktop</td><td>Context and constraints for that folder; Claude can help update them during a session.</td></tr>
+  </table></div>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">Global instructions — paste-ready example</span><button class="copy-btn" type="button">Copy</button></div><pre>I am a Marketing Manager leading a team of four.
+Respond in Thai by default; technical terms may stay in English.
+Start with a bullet summary, then provide details.
+Every number must cite its source or source filename.
+Ask before sending email, posting, or taking any external action.</pre></div>
+  <div class="callout c-cw"><b class="tt">📍 Match the scope:</b> a rule such as “never edit the Final folder; create a copy” belongs in Project/Folder instructions. A repeatable multi-step process belongs in a <b>Skill</b>. Instructions are guidance, not a security boundary, so keep permission controls and human review for consequential work.</div>
   <div class="callout c-cw"><b class="tt">🧪 Start safely:</b> first point Cowork at a <b>test folder</b> with copied files, not the real work folder. Build understanding and trust before moving to production files.</div>
 </section>
 
 <section id="cw-models" data-track="cowork">
   <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 04</span>
   <h2>🎚️ Model &amp; Effort in Cowork — for non-coders</h2>
-  <p>In Cowork, click the model name beside the input to choose Haiku / Sonnet / Opus / Fable and adjust <b>Effort</b>. Defaults are good for most work, but matching the setting to the job saves time and quota.</p>
+  <p>In Cowork, click the model name beside the input to choose from the models and effort levels your plan and admin allow. Use Haiku 4.5 or Sonnet 5 for light and daily work, Opus 4.8 for difficult reasoning, and reserve Fable 5 for the longest, hardest agentic tasks.</p>
   <div class="grid3">
-    <div class="card tool-card tc-chat"><span class="ico">🐇</span><h3>Light / repeated</h3><p>File organization, short summaries, daily schedules.</p><span class="out">Sonnet · default or lower effort</span></div>
-    <div class="card tool-card tc-cw"><span class="ico">⚖️</span><h3>Standard deliverables</h3><p>Reports, decks, sheets from several files.</p><span class="out">Default · usually enough</span></div>
-    <div class="card tool-card tc-code"><span class="ico">🧠</span><h3>Heavy / long-running</h3><p>Many folders, connectors, and strategic analysis.</p><span class="out">Opus / Fable · higher effort</span></div>
+    <div class="card tool-card tc-chat"><span class="ico">🐇</span><h3>Light / repeated</h3><p>File organization, short summaries, daily schedules.</p><span class="out">Haiku 4.5 / Sonnet 5 · low/default</span></div>
+    <div class="card tool-card tc-cw"><span class="ico">⚖️</span><h3>Standard deliverables</h3><p>Reports, decks, sheets from several files.</p><span class="out">Sonnet 5 · default</span></div>
+    <div class="card tool-card tc-code"><span class="ico">🧠</span><h3>Heavy / long-running</h3><p>Many folders, connectors, and strategic analysis.</p><span class="out">Opus 4.8 / Fable 5 · high/xhigh</span></div>
   </div>
   <div class="tbl-wrap"><table>
     <tr><th>Task</th><th>Model</th><th>Effort</th><th>Reason</th></tr>
-    <tr><td>Organize a folder by file type and date</td><td>Sonnet</td><td>low/default</td><td>Mostly deterministic operations.</td></tr>
-    <tr><td>Create a QBR deck from meeting notes and a template</td><td>Default / Sonnet</td><td>default</td><td>Multi-step but routine.</td></tr>
-    <tr><td>Analyze a large spreadsheet into strategic recommendations</td><td>Opus</td><td>higher</td><td>Real reasoning, not just formatting.</td></tr>
+    <tr><td>Organize a folder by file type and date</td><td>Haiku 4.5 / Sonnet 5</td><td>low</td><td>Mostly deterministic operations.</td></tr>
+    <tr><td>Create a QBR deck from meeting notes and a template</td><td>Sonnet 5</td><td>default</td><td>Start with the daily driver; move to Opus 4.8 only if the narrative stays shallow.</td></tr>
+    <tr><td>Analyze a large spreadsheet into strategic recommendations</td><td>Opus 4.8</td><td>high</td><td>Real reasoning, not just formatting.</td></tr>
+    <tr><td>Run a long research project across folders and connectors</td><td>Opus 4.8 / Fable 5</td><td>high/xhigh</td><td>Depth matters more than speed for long agentic work.</td></tr>
   </table></div>
-  <div class="callout c-cw"><b class="tt">Quota habit:</b> if Sonnet can handle the work, using Opus is usually paying extra limit for no benefit. Raise model/effort when the output is shallow, not by default.</div>
+  <div class="callout c-cw"><b class="tt">Quota habit:</b> start with Sonnet 5/default, use Haiku 4.5 for simple high-volume work, move to Opus 4.8 when the result lacks depth, and reserve Fable 5 for the longest or most ambiguous tasks.</div>
 </section>
 
 <section id="cw-skills" data-track="cowork">
@@ -1774,7 +1794,7 @@ claude plugin install sales@knowledge-work-plugins
   <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 08</span>
   <h2>⏰ Level up: Scheduled Tasks · Projects · Dispatch</h2>
   <ul class="tick">
-    <li><b>Scheduled tasks</b> — type <code>/schedule</code> in any task to run it repeatedly. Good for daily briefings and weekly reports.</li>
+    <li><b>Scheduled tasks</b> — type <code>/schedule</code> in any task to run it repeatedly. Remote work needs no device online, but workflows that use local folders, the browser, or computer use still require a connected Claude Desktop app.</li>
     <li><b>Projects</b> — separate workspaces with files, instructions, and memory. Good for recurring or long-running work.</li>
     <li><b>Dispatch</b> — send work from mobile to a desktop session that is already running.</li>
   </ul>
@@ -1792,7 +1812,7 @@ Export it to PDF and attach to my 2PM calendar invite.</pre></div>
   </ul>
   <h3>🎣 Prompt Injection</h3>
   <p>Prompt injection is malicious instruction text hidden inside content Claude reads, such as white text on a white background, tiny fonts, emails, documents, or web pages. It can try to make Claude do something you did not ask for. Classifiers help, but risk is never zero.</p>
-  <div class="callout c-warn"><b class="tt">🛡️ Practice:</b> ① use "Ask before acting" with new data sources ② restrict browsing to trusted sites ③ install MCP/plugins/skills only from official or trusted sources ④ be extra careful with computer use, because clicks can cross app boundaries.</div>
+  <div class="callout c-warn"><b class="tt">🛡️ Practice:</b> ① use <b>Manual mode</b> for new data sources or consequential actions ② restrict browsing to trusted sites ③ install MCP/plugins/skills only from official or trusted sources ④ be extra careful with computer use because clicks can cross app boundaries and no defense is perfect.</div>
 </section>
 
 <section id="compare" data-track="shared">
@@ -1800,14 +1820,14 @@ Export it to PDF and attach to my 2PM calendar invite.</pre></div>
   <h2>🆚 Claude Code vs Claude Cowork</h2>
   <div class="tbl-wrap"><table>
     <tr><th>Dimension</th><th>🧑‍💻 Claude Code</th><th>🧑‍💼 Claude Cowork</th></tr>
-    <tr><td><b>Interface</b></td><td>Terminal / IDE / CLI / Code tab</td><td>Desktop app (GUI)</td></tr>
+    <tr><td><b>Interface</b></td><td>Terminal / IDE / CLI / Code tab</td><td>Desktop / web / mobile; some capabilities require Desktop</td></tr>
     <tr><td><b>User</b></td><td>Developers</td><td>Knowledge workers</td></tr>
-    <tr><td><b>Setup</b></td><td>Technical setup: CLI, git, CLAUDE.md</td><td>Install app and point to a folder</td></tr>
-    <tr><td><b>File access</b></td><td>Filesystem access as the user</td><td>Only approved folders</td></tr>
+    <tr><td><b>Setup</b></td><td>Technical setup: CLI, git, CLAUDE.md</td><td>Select Cowork directly; use Desktop for local files, browser, or computer access</td></tr>
+    <tr><td><b>File access</b></td><td>Filesystem access as the user</td><td>Only files, folders, and connectors you approve</td></tr>
     <tr><td><b>Execution</b></td><td>Runs locally with user permissions</td><td>Isolated VM by default</td></tr>
-    <tr><td><b>Autonomy</b></td><td>High and configurable</td><td>Guided, medium autonomy</td></tr>
+    <tr><td><b>Autonomy</b></td><td>High and configurable</td><td>Choose Manual, Auto, or Skip</td></tr>
     <tr><td><b>Extensions</b></td><td>MCP · skills · hooks · subagents</td><td>connectors · plugins · skills</td></tr>
-    <tr><td><b>Scheduling</b></td><td>External cron / CI</td><td>Built-in <code>/schedule</code></td></tr>
+    <tr><td><b>Scheduling</b></td><td>External cron / CI</td><td>Built-in <code>/schedule</code>; local resources still need Desktop</td></tr>
   </table></div>
   <div class="callout"><b class="tt">🧭 Simple rule:</b> if unsure, start with <b>Cowork</b> because it is easier and safer. Move to Claude Code when you need deeper control.</div>
 </section>
@@ -1831,7 +1851,7 @@ Export it to PDF and attach to my 2PM calendar invite.</pre></div>
   <h2>✅ Quick Start Checklist</h2>
   <div class="grid2">
     <div class="card"><h3 style="margin-top:0">🧑‍💻 Developer (Claude Code) — first week</h3><ul class="cl" data-prog="prog-dev"><li><input type="checkbox" id="d1"><label for="d1">Install with native installer → run <code>claude doctor</code></label></li><li><input type="checkbox" id="d2"><label for="d2">Run <code>/init</code> to create CLAUDE.md → trim to essentials (&lt;200 lines)</label></li><li><input type="checkbox" id="d3"><label for="d3">Try Explore→Plan→Code→Commit on one real task</label></li><li><input type="checkbox" id="d4"><label for="d4">Allowlist <code>npm run lint</code>, <code>git commit</code>, and add GitHub MCP</label></li><li><input type="checkbox" id="d5"><label for="d5">Create the first skill/command from a repeated workflow</label></li></ul><div class="progress"><i id="prog-dev"></i></div></div>
-    <div class="card"><h3 style="margin-top:0">🧑‍💼 Knowledge worker (Cowork) — first 10 minutes</h3><ul class="cl cw-cl" data-prog="prog-cw"><li><input type="checkbox" id="w1"><label for="w1">Open Claude Desktop → switch to Cowork → point to a safe <b>test folder</b></label></li><li><input type="checkbox" id="w2"><label for="w2">Set Global Instructions and create brain.md</label></li><li><input type="checkbox" id="w3"><label for="w3">Pick one recurring task with a clear "good" output</label></li><li><input type="checkbox" id="w4"><label for="w4">Connect 1–2 daily tools, then try <code>/schedule</code></label></li><li><input type="checkbox" id="w5"><label for="w5">Install one relevant plugin and keep "Ask before acting" until trusted</label></li></ul><div class="progress pw"><i id="prog-cw"></i></div></div>
+    <div class="card"><h3 style="margin-top:0">🧑‍💼 Knowledge worker (Cowork) — first 10 minutes</h3><ul class="cl cw-cl" data-prog="prog-cw"><li><input type="checkbox" id="w1"><label for="w1">Open Claude Desktop → switch to Cowork → point to a safe <b>test folder</b></label></li><li><input type="checkbox" id="w2"><label for="w2">Set Global instructions; add Project/Folder instructions for task-specific rules</label></li><li><input type="checkbox" id="w3"><label for="w3">Pick one recurring task with a clear "good" output</label></li><li><input type="checkbox" id="w4"><label for="w4">Connect 1–2 daily tools, then try <code>/schedule</code></label></li><li><input type="checkbox" id="w5"><label for="w5">Install one relevant plugin and keep Manual mode until trusted</label></li></ul><div class="progress pw"><i id="prog-cw"></i></div></div>
   </div>
   <h3>🚦 Signals to change approach</h3>
   <ul class="tick">
@@ -1844,12 +1864,12 @@ Export it to PDF and attach to my 2PM calendar invite.</pre></div>
 
 <footer>
   <h3>📚 Main official references</h3>
-  <p>anthropic.com/engineering/claude-code-best-practices · code.claude.com/docs · support.claude.com ("Get started with Claude Cowork", "Use Claude Cowork safely") · claude.com/blog (Cowork best practices) · github.com/anthropics/skills · github.com/anthropics/knowledge-work-plugins</p>
+  <p><a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Models overview</a> · <a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">Claude Code model configuration</a> · <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">Get started with Claude Cowork</a> · <a href="https://claude.com/resources/tutorials/customize-claude-cowork" target="_blank" rel="noopener noreferrer">Customize Claude Cowork</a> · <a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely" target="_blank" rel="noopener noreferrer">Use Claude Cowork safely</a></p>
   <a class="github-link" href="https://github.com/SuphakornP/claude-best-practices/" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub project SuphakornP/claude-best-practices">
     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.67 0 8.2c0 3.62 2.29 6.69 5.47 7.78.4.08.55-.18.55-.4l-.01-1.52c-2.23.5-2.7-.97-2.7-.97-.36-.94-.89-1.19-.89-1.19-.73-.51.06-.5.06-.5.8.06 1.22.84 1.22.84.72 1.25 1.87.89 2.33.68.07-.53.28-.89.51-1.1-1.78-.21-3.64-.91-3.64-4.04 0-.89.31-1.62.82-2.19-.08-.21-.36-1.04.08-2.16 0 0 .67-.22 2.2.84A7.45 7.45 0 0 1 8 4c.68 0 1.36.09 2 .27 1.53-1.06 2.2-.84 2.2-.84.44 1.12.16 1.95.08 2.16.51.57.82 1.3.82 2.19 0 3.14-1.87 3.83-3.65 4.03.29.26.55.76.55 1.53l-.01 2.24c0 .22.15.48.55.4A8.18 8.18 0 0 0 16 8.2C16 3.67 12.42 0 8 0Z"/></svg>
     <span>SuphakornP/claude-best-practices</span>
   </a>
-  <p style="margin-top:10px"><b>Note:</b> Prepared Jun 2026. Both products change quickly, and Cowork is still in research preview. Adoption numbers are third-party signals. Prompt injection cannot be reduced to zero; users still need judgment. Check official docs before using commands or features in production.</p>
+  <p style="margin-top:10px"><b>Note:</b> Verified July 12, 2026. Cowork is generally available on paid plans; remote sessions and web/mobile remain in beta rollout. Adoption numbers are third-party signals. Prompt injection cannot be reduced to zero, so users still need judgment and should check official docs before production use.</p>
 </footer>
 </main>
 </template>
@@ -1887,9 +1907,9 @@ var TRANSLATIONS={
     results:{
       CODE:'🧑‍💻 <b>ใช้ Claude Code</b> — งานในโลกของ repo, branch, test, terminal คือบ้านของมัน → เริ่มที่ <a href="#setup">การติดตั้ง</a> แล้วเลือกรุ่น/ความลึกที่ <a href="#models">Model &amp; Effort</a>',
       CHAT:'💬 <b>ใช้ Claude (Chat) ก็พอ</b> — ถาม-ตอบ brainstorm ร่างข้อความ จบในบทสนทนา · รุ่น default + effort default เหมาะกับงานแบบนี้อยู่แล้ว',
-      CW_LIGHT:'🧑‍💼 <b>Cowork + 🐇 Sonnet (effort default หรือลดลง)</b> — งานเบา/ซ้ำๆ เน้นความไวและประหยัดโควตา โดยเฉพาะงานที่ schedule รันทุกวัน → ดูตัวอย่างที่ <a href="#cw-models">Model &amp; Effort ใน Cowork</a>',
-      CW_STD:'🧑‍💼 <b>Cowork + ⚖️ ค่า default</b> (หรือ Sonnet เพื่อยืดโควตา) — รายงาน/สไลด์/sheet มาตรฐาน ค่าตั้งต้นเอาอยู่สบาย → <a href="#cw-models">ดู use cases</a> และ <a href="#cw-prompt">วิธีสั่งงาน</a>',
-      CW_HEAVY:'🧑‍💼 <b>Cowork + 🧠 Opus (หรือ Fable ถ้ามีสิทธิ์) + effort สูง</b> — งานหลายขั้นตอน run ยาว ความลึกคุ้มโควตาที่จ่าย → <a href="#cw-models">ดูเหตุผล + ตัวอย่างเต็ม</a>'
+      CW_LIGHT:'🧑‍💼 <b>Cowork + 🐇 Haiku 4.5 / Sonnet 5 (low/default)</b> — งานเบา/ซ้ำๆ เน้นความไวและประหยัดโควตา โดยเฉพาะงานที่ schedule รันทุกวัน → ดูตัวอย่างที่ <a href="#cw-models">Model &amp; Effort ใน Cowork</a>',
+      CW_STD:'🧑‍💼 <b>Cowork + ⚖️ Sonnet 5 / ค่า default</b> — รายงาน/สไลด์/sheet มาตรฐาน เริ่มที่ daily driver ก่อน → <a href="#cw-models">ดู use cases</a> และ <a href="#cw-prompt">วิธีสั่งงาน</a>',
+      CW_HEAVY:'🧑‍💼 <b>Cowork + 🧠 Opus 4.8 (หรือ Fable 5 ถ้ามีสิทธิ์)</b> — งานหลายขั้นตอนและ run ยาวที่ความลึกคุ้มโควตา → <a href="#cw-models">ดูเหตุผล + ตัวอย่างเต็ม</a>'
     }
   },
   en:{
@@ -1912,9 +1932,9 @@ var TRANSLATIONS={
     results:{
       CODE:'🧑‍💻 <b>Use Claude Code</b> — repo, branch, tests, and terminal are its home. Start with <a href="#setup">installation</a>, then tune <a href="#models">Model &amp; Effort</a>.',
       CHAT:'💬 <b>Claude Chat is enough</b> — Q&amp;A, brainstorming, and drafting that end inside the conversation. Default model and effort are usually right.',
-      CW_LIGHT:'🧑‍💼 <b>Cowork + 🐇 Sonnet (default or lower effort)</b> — light repeatable work favors speed and quota efficiency. See <a href="#cw-models">Model &amp; Effort in Cowork</a>.',
-      CW_STD:'🧑‍💼 <b>Cowork + ⚖️ default</b> (or Sonnet to stretch quota) — standard reports, decks, and sheets are what defaults are built for. See <a href="#cw-cases">use cases</a> and <a href="#cw-prompt">prompting</a>.',
-      CW_HEAVY:'🧑‍💼 <b>Cowork + 🧠 Opus/Fable + higher effort</b> — use for long multi-step work where deeper reasoning is worth the quota.'
+      CW_LIGHT:'🧑‍💼 <b>Cowork + 🐇 Haiku 4.5 / Sonnet 5 (low/default)</b> — light repeatable work favors speed and quota efficiency. See <a href="#cw-models">Model &amp; Effort in Cowork</a>.',
+      CW_STD:'🧑‍💼 <b>Cowork + ⚖️ Sonnet 5 / default</b> — start standard reports, decks, and sheets with the daily driver. See <a href="#cw-cases">use cases</a> and <a href="#cw-prompt">prompting</a>.',
+      CW_HEAVY:'🧑‍💼 <b>Cowork + 🧠 Opus 4.8 / Fable 5</b> — use for long multi-step work where deeper reasoning is worth the quota.'
     }
   }
 };

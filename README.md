@@ -12,7 +12,7 @@
 
 ```mermaid
 graph LR
-    A[🧠 Claude Engine<br/>Agent SDK + MCP] --> B[💬 Claude Chat]
+    A[🧠 Claude models<br/>+ agentic architecture] --> B[💬 Claude Chat]
     A --> C[🧑‍💻 Claude Code]
     A --> D[🧑‍💼 Claude Cowork]
 
@@ -101,7 +101,7 @@ mindmap
       สถิติ Adoption
     Claude Code
       ติดตั้ง & เริ่มต้น
-      Model & Effort
+      Model & Effort<br/>Fable 5 · Opus 4.8 · Sonnet 5 · Haiku 4.5
       CLAUDE.md
       Workflow
       Context Management
@@ -113,9 +113,12 @@ mindmap
       รู้จัก Cowork
       งานที่เหมาะ
       สั่งงานให้เวิร์ก
+      Global · Project · Folder Instructions
+      Model & Effort
       Skills & เอกสาร
       Connectors
       Use Cases
+      Scheduled Tasks · Projects · Dispatch
       Safety
     ใช้ร่วมกัน
       ตารางเปรียบเทียบ
@@ -132,7 +135,7 @@ mindmap
 
 ## 📅 อัปเดตล่าสุด
 
-มิถุนายน 2026 — ดูรายละเอียดเพิ่มเติมที่ [changelog](./docs/changelog.md)
+กรกฎาคม 2026 — ดูรายละเอียดเพิ่มเติมที่ [changelog](./docs/changelog.md)
 
 ## 👤 ผู้จัดทำ
 

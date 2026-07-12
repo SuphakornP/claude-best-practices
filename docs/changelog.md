@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.0] - 2026-07-12
+
+### Changed
+
+- อัปเดต model lineup จาก official Anthropic documentation เป็น Fable 5, Opus 4.8, Sonnet 5 และ Haiku 4.5 พร้อมแก้ Claude Code aliases, account defaults, effort levels, adaptive reasoning, context window และคำแนะนำเลือก model ทั้งภาษาไทย/อังกฤษ
+- เปลี่ยนหัวข้อ `brain.md` เป็น native Claude Cowork Instructions ครอบคลุม Global, Project และ Folder instructions พร้อมแยก repeatable workflow ไปใช้ Skill ตามคำแนะนำทางการ
+- อัปเดตข้อมูล Cowork ให้ตรงสถานะปัจจุบัน: รองรับ desktop/web/mobile, ใช้ permission modes แบบ Manual/Auto/Skip และ Scheduled tasks รันแบบ remote โดยไม่ต้องเปิดเครื่องค้างไว้ ยกเว้น workflow ที่ต้องใช้ local resources ผ่าน Claude Desktop
+- เพิ่มลิงก์อ้างอิงตรงไปยัง Models overview, Claude Code model configuration, Cowork setup/customization และ safety guide พร้อมอัปเดตวันที่ตรวจสอบเป็นกรกฎาคม 2026
+
+### Removed
+
+- ลบคำแนะนำให้สร้าง `brain.md`, ข้อมูล Sonnet 4.6 ในฐานะรุ่นปัจจุบัน, การนำเสนอชื่อ permission modes เดิมเป็นตัวเลือกปัจจุบัน และข้อความที่ระบุว่า Cowork ทั้งผลิตภัณฑ์ยังเป็น research preview
+
 ## [1.2.1] - 2026-06-14
 
 ### Added
