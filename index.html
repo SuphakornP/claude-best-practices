@@ -154,16 +154,6 @@ section[data-track="cowork"] code{background:var(--cw-soft);color:var(--cw-deep)
 .pipe .step p{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:3px}
 .pipe-loop{font-size:12.5px;color:var(--muted);font-family:var(--font-mono);margin-top:-6px;margin-bottom:14px;padding-left:6px}
 
-/* ===== Bar charts ===== */
-.chart{margin:16px 0}
-.chart .row{display:grid;grid-template-columns:150px 1fr 56px;align-items:center;gap:12px;margin:9px 0}
-.chart .name{font-size:13.5px;font-weight:500;text-align:right}
-.chart .track{background:#fff;border:1px solid var(--line);border-radius:999px;height:22px;overflow:hidden}
-.chart .fill{display:block;width:0;height:100%;border-radius:999px;background:var(--muted);transition:width .9s cubic-bezier(.2,.7,.3,1)}
-.chart .fill.f-code{background:var(--code)} .chart .fill.f-cw{background:var(--cw)} .chart .fill.f-grey{background:#9AA59D}
-.chart .val{font-family:var(--font-mono);font-size:13px;font-weight:500}
-.chart-src{font-size:12px;color:var(--muted);margin-top:6px}
-
 /* ===== Quiz terminal (signature) ===== */
 #quiz .term pre{min-height:200px}
 .q-opts{display:flex;gap:10px;padding:0 18px 16px;flex-wrap:wrap}
@@ -234,7 +224,6 @@ footer .github-link span{min-width:0;overflow-wrap:anywhere}
   .pipe .step:first-child{border-radius:var(--r) var(--r) 0 0}
   .pipe .step:last-child{border-radius:0 0 var(--r) var(--r)}
   .pipe .step+.step{border-top:0}
-  .chart .row{grid-template-columns:104px 1fr 48px}
 }
 @media (max-width:600px){
   body{font-size:15px;line-height:1.65}
@@ -268,9 +257,6 @@ footer .github-link span{min-width:0;overflow-wrap:anywhere}
   .ba-head{padding:9px 12px}
   .ba-body{padding:12px 14px;font-size:12px}
   .ba-toggle button{font-size:11px;padding:8px 13px;min-height:38px}
-  .chart .row{grid-template-columns:80px 1fr 40px;gap:8px;margin:7px 0}
-  .chart .name{font-size:12px}
-  .chart .val{font-size:12px}
   .q-opts{padding:0 14px 12px;gap:8px}
   .q-opts button{font-size:12px;padding:10px 14px;min-height:42px}
   .tab-btns button{font-size:12px;padding:9px 12px;min-height:40px}
@@ -301,7 +287,7 @@ footer .github-link span{min-width:0;overflow-wrap:anywhere}
     <div class="rail-group g-intro"><span class="dot i"></span>เริ่มต้นที่นี่</div>
     <a class="nav" data-track="intro" href="#overview">🧭 ภาพรวม 3 เครื่องมือ</a>
     <a class="nav" data-track="intro" href="#decide">🤔 เลือกเครื่องมือไหนดี</a>
-    <a class="nav" data-track="intro" href="#stats">📊 ตัวเลขน่ารู้</a>
+    <a class="nav" data-track="intro" href="#tool-fit">🧭 วิธีทำงานที่เหมาะ</a>
     <div class="rail-group g-code"><span class="dot c"></span>Claude Code — Dev</div>
     <a class="nav" data-track="code" href="#setup">🚀 ติดตั้ง &amp; เริ่มต้น</a>
     <a class="nav" data-track="code" href="#models">🎛️ Model &amp; Effort</a>
@@ -310,7 +296,7 @@ footer .github-link span{min-width:0;overflow-wrap:anywhere}
     <a class="nav" data-track="code" href="#context">🧹 Context Management</a>
     <a class="nav" data-track="code" href="#perms">🔐 Permissions &amp; Safety</a>
     <a class="nav" data-track="code" href="#mcp">🔌 MCP Servers</a>
-    <a class="nav" data-track="code" href="#power">⚡ Skills · Hooks · Subagents</a>
+    <a class="nav" data-track="code" href="#power">⚡ Skills · Hooks · Plugins</a>
     <a class="nav" data-track="code" href="#scale">🤹 Headless &amp; Multi-Claude</a>
     <a class="nav" data-track="code" href="#prompts-code">💬 Prompt: Before → After</a>
     <a class="nav" data-track="code" href="#pitfalls">⚠️ Pitfalls ที่พบบ่อย</a>
@@ -355,19 +341,20 @@ footer .github-link span{min-width:0;overflow-wrap:anywhere}
 <!-- ===== HERO ===== -->
 <header class="hero">
   <h1>คู่มือ Best Practices<br><span class="hl-c">Claude Code</span> × <span class="hl-w">Claude Cowork</span></h1>
-  <p class="lead">เอกสารทบทวนและสอนต่อ สำหรับ <b>developer</b> ที่ใช้ Claude Code และ <b>knowledge worker</b> ที่ใช้ Claude Cowork — ทั้งคู่ใช้รากฐาน agentic เดียวกัน แต่ออกแบบมาให้ "มือ" คนละแบบ ใช้ปุ่มด้านบนเพื่อกรองเนื้อหาเฉพาะกลุ่มที่ต้องการสอนได้เลย</p>
+  <p class="lead">Claude มี 3 วิธีทำงานที่เหมาะกับคนละสถานการณ์: ใช้ <b>Chat</b> เมื่อต้องการคิดและปรับคำตอบร่วมกันทีละ turn, ใช้ <b>Cowork</b> เมื่อต้องการมอบหมายงานหลายขั้นตอนข้ามไฟล์และเครื่องมือ และใช้ <b>Claude Code</b> เมื่องานอยู่ใน codebase, Git หรือ terminal — เลือกวิธีทำงานก่อน แล้วค่อยเลือก model และ effort</p>
   <div class="hero-chips">
-    <span class="chip">🗓️ อัปเดต <b>ก.ค. 2026</b></span>
-    <span class="chip">🧩 รากฐานเดียวกัน: <b>Agentic architecture</b></span>
-    <span class="chip">📈 Claude Code = most-loved AI coding tool <b>46%</b>*</span>
+    <span class="chip">🗓️ ตรวจสอบ <b>ก.ค. 2026</b></span>
+    <span class="chip">💬 Chat · <b>คิดร่วมกัน</b></span>
+    <span class="chip">🧑‍💼 Cowork · <b>มอบหมายงาน</b></span>
+    <span class="chip">🧑‍💻 Code · <b>ลงมือใน repo</b></span>
   </div>
 </header>
 
 <!-- ===== S1 OVERVIEW ===== -->
 <section id="overview" data-track="intro">
   <span class="eyebrow t-intro">🧭 ภาพรวม</span>
-  <h2>🧭 หนึ่งครอบครัว สามเครื่องมือ — ต่างกันที่ "output"</h2>
-  <p>วิธีจำง่ายที่สุด: ดูว่าอยากได้อะไรออกมาจากงานนั้น <b>ความคิด</b> ใช้ Chat, <b>ไฟล์/deliverable</b> ใช้ Cowork, <b>โค้ดใน codebase</b> ใช้ Claude Code</p>
+  <h2>🧭 หนึ่งครอบครัว สามวิธีทำงาน</h2>
+  <p>เลือกจาก<b>รูปแบบและที่อยู่ของงาน</b>: คุยและปรับความคิดทีละ turn ใช้ Chat, มอบหมายงานหลายขั้นตอนข้าม files/tools ใช้ Cowork และงานใน codebase/Git/terminal ใช้ Claude Code</p>
   <div class="grid3">
     <div class="card tool-card tc-chat">
       <span class="ico">💬</span>
@@ -395,40 +382,32 @@ footer .github-link span{min-width:0;overflow-wrap:anywhere}
 <section id="decide" data-track="intro">
   <span class="eyebrow t-intro">🤔 Decision Helper</span>
   <h2>🤔 เลือกเครื่องมือ + model ไหนดี? ตอบ 2–3 คำถามใน terminal นี้</h2>
-  <p>คลิกปุ่มเพื่อตอบ — ระบบจะแนะนำ<b>เครื่องมือ</b>ที่เหมาะกับงาน และถ้าคำตอบคือ Cowork จะถามต่ออีกข้อเพื่อแนะนำ <b>model + effort</b> ที่ควรใช้ด้วย (อิงเกณฑ์จากเอกสาร Anthropic)</p>
+  <p>คลิกปุ่มเพื่อตอบ — ระบบใช้เกณฑ์จากเอกสาร Anthropic เป็นฐาน แล้วสรุปเป็น decision helper ของคู่มือนี้ หากเหมาะกับ Cowork จะถามต่อเพื่อแนะนำ <b>model</b> และ <b>effort เมื่อรุ่นนั้นรองรับ</b></p>
   <div class="term" id="quiz">
     <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">claude — tool-picker session</span></div>
     <pre id="q-log"><span class="g">$</span> ./pick-tool.sh
-<span class="c"># เครื่องมือที่ใช่ ขึ้นกับว่างานอยู่ที่ไหน และอยากได้อะไรออกมา</span>
+<span class="c"># เลือกจากที่งานอยู่ วิธีทำงาน และผลลัพธ์ที่ต้องการ</span>
 </pre>
     <div class="q-opts" id="q-opts"></div>
     <div class="q-result" id="q-result" role="status"></div>
   </div>
-  <p class="small muted">📌 สรุปเกณฑ์ (เผื่อพิมพ์เป็นเอกสาร): งานอยู่ใน codebase/git/terminal → <b>Claude Code</b> · ต้องได้ไฟล์ / มี input หลายอย่าง / เป็นงานทำซ้ำ → <b>Cowork</b> · แค่ถาม-ตอบ/brainstorm → <b>Chat</b> · model ใน Cowork: งานเบา → <b>Haiku 4.5 / Sonnet 5</b> · มาตรฐาน → <b>Sonnet 5 / default</b> · หนัก/ยาว → <b>Opus 4.8 / Fable 5</b></p>
+  <p class="small muted">📌 สรุปเกณฑ์: codebase/Git/terminal → <b>Claude Code</b> · clear deliverable/action ที่เป็น multi-step, multi-source หรือข้าม files/tools → <b>Cowork</b> · คำถามครั้งเดียว, brainstorm หรือเป้าหมายยังไม่ชัด → <b>Chat</b> · งานเบาใน Cowork ใช้ <b>Haiku 4.5</b> หรือ <b>Sonnet 5</b></p>
 </section>
 
-<!-- ===== S3 STATS ===== -->
-<section id="stats" data-track="intro">
-  <span class="eyebrow t-intro">📊 Adoption</span>
-  <h2>📊 ตัวเลขน่ารู้ก่อนสอน — ทำไมต้องเรียนตอนนี้</h2>
-  <div class="card">
-    <h3 style="margin-top:0">"Most loved" AI coding tool ในหมู่ developer</h3>
-    <div class="chart" aria-label="ผลสำรวจเครื่องมือ AI coding ที่ developer ชอบที่สุด">
-      <div class="row"><span class="name">Claude Code</span><span class="track"><span class="fill f-code" data-w="46"></span></span><span class="val">46%</span></div>
-      <div class="row"><span class="name">Cursor</span><span class="track"><span class="fill f-grey" data-w="19"></span></span><span class="val">19%</span></div>
-      <div class="row"><span class="name">GitHub Copilot</span><span class="track"><span class="fill f-grey" data-w="9"></span></span><span class="val">9%</span></div>
-    </div>
-    <p class="chart-src">ที่มา: Pragmatic Engineer Survey ก.พ. 2026 (ผู้ตอบ ~15,000 devs)</p>
-  </div>
-  <div class="card">
-    <h3 style="margin-top:0">ส่วนแบ่งตลาด enterprise AI coding</h3>
-    <div class="chart" aria-label="ส่วนแบ่งตลาด enterprise AI coding">
-      <div class="row"><span class="name">Anthropic</span><span class="track"><span class="fill f-code" data-w="54"></span></span><span class="val">~54%</span></div>
-      <div class="row"><span class="name">OpenAI</span><span class="track"><span class="fill f-grey" data-w="21"></span></span><span class="val">~21%</span></div>
-    </div>
-    <p class="chart-src">ที่มา: Menlo Ventures ธ.ค. 2025 (เพิ่มจาก ~42% ในหกเดือนก่อนหน้า)</p>
-  </div>
-  <p class="small muted">* ตัวเลขทั้งหมดมาจาก third-party surveys/analytics ไม่ใช่ตัวเลขทางการจาก Anthropic — ใช้เพื่อเห็นภาพแนวโน้มเท่านั้น</p>
+<!-- ===== S3 OFFICIAL DECISION FRAMEWORK ===== -->
+<section id="tool-fit" data-track="intro">
+  <span class="eyebrow t-intro">🧭 Official Decision Framework</span>
+  <h2>เริ่มจาก “วิธีทำงาน” ที่ต้องการ</h2>
+  <p>แนวทางปัจจุบันของ Anthropic แยกเครื่องมือตามรูปแบบการทำงาน ไม่ใช่ตามว่าเครื่องมือใด “เก่งกว่า”: Chat คือการร่วมคิดทีละ turn, Cowork คือการมอบหมายงานให้ทำจนได้ผลลัพธ์ และ Claude Code คือ agent สำหรับงานใน software development lifecycle</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>มิติ</th><th>Claude Chat</th><th>Claude Cowork</th><th>Claude Code</th></tr>
+    <tr><td><b>วิธีทำงาน</b></td><td>คุณขับบทสนทนาทีละ turn</td><td>บอก outcome แล้วกลับมาตรวจผลงาน</td><td>มอบหมายงานใน repo แล้วตรวจ diff/tests</td></tr>
+    <tr><td><b>เหมาะกับ</b></td><td>คำถามครั้งเดียว, brainstorm, drafting, เป้าหมายยังไม่ชัด</td><td>clear deliverable/action, multi-step, multi-source, long-running</td><td>codebase, Git, terminal, build, test, debug, PR</td></tr>
+    <tr><td><b>Context หลัก</b></td><td>ข้อความและไฟล์ในบทสนทนา</td><td>files, folders, connectors, browser และ apps</td><td>repository, branches, commands และ development tools</td></tr>
+    <tr><td><b>ผลลัพธ์ทั่วไป</b></td><td>คำตอบ, draft หรือแนวคิด</td><td>finished file หรือ action ในเครื่องมือ</td><td>code change, commit หรือ pull request</td></tr>
+  </table></div>
+  <div class="callout"><b class="tt">🧭 กฎจำง่ายของคู่มือนี้:</b> เป้าหมายยังไม่ชัด → เริ่มใน Chat · กลายเป็นงานหลายขั้นตอนข้าม files/tools → ย้ายไป Cowork · ต้องควบคุม repo, tests หรือ branches → ใช้ Claude Code</div>
+  <p class="small muted">อิงจาก <a href="https://claude.com/resources/tutorials/choosing-between-claude-cowork-or-chat" target="_blank" rel="noopener noreferrer">Choosing between Claude Cowork or Chat</a> และ <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer">Claude Code documentation</a></p>
 </section>
 
 <!-- ============ CODE TRACK ============ -->
@@ -436,21 +415,22 @@ footer .github-link span{min-width:0;overflow-wrap:anywhere}
 <section id="setup" data-track="code">
   <span class="eyebrow t-code">🧑‍💻 Claude Code · 01</span>
   <h2>🚀 ติดตั้ง &amp; เริ่มต้นใช้งาน</h2>
-  <p><b>ความต้องการ:</b> macOS 13+ / Linux (Ubuntu 20.04+) / Windows 10+, RAM 4GB+, Node.js 18+ (เฉพาะถ้าติดตั้งผ่าน npm) และต้องมี paid plan (Pro / Max / Team / Enterprise) — free plan ใช้ไม่ได้</p>
+  <p><b>ความต้องการ:</b> macOS 13+; Windows 10 1809+ หรือ Server 2019+; Ubuntu 20.04+, Debian 10+ หรือ Alpine 3.19+; RAM 4GB+. Native installer ไม่ต้องใช้ Node.js; npm package ตั้งแต่ Claude Code v2.1.198 ต้องใช้ Node.js 22+. การใช้งานต้องมี Pro / Max / Team / Enterprise / Console account หรือ provider ที่รองรับ เช่น Amazon Bedrock, Google Cloud's Agent Platform หรือ Microsoft Foundry; free Claude.ai plan ไม่รวม Claude Code</p>
   <div class="term">
     <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">install.sh — ติดตั้ง Claude Code</span><button class="copy-btn" type="button">คัดลอก</button></div>
     <pre><span class="c"># วิธีที่ 1: Native installer (แนะนำ — ไม่ต้องมี Node.js, auto-update)</span>
 curl -fsSL https://claude.ai/install.sh | bash        <span class="c"># macOS / Linux</span>
 irm https://claude.ai/install.ps1 | iex               <span class="c"># Windows PowerShell</span>
 
-<span class="c"># วิธีที่ 2: npm (เมื่อต้องการ pin version)</span>
+<span class="c"># วิธีที่ 2: npm (ทางเลือก; ต้องใช้ Node.js 22+)</span>
 npm install -g @anthropic-ai/claude-code
+<span class="c"># เมื่อต้อง pin: npm install -g @anthropic-ai/claude-code@&lt;version&gt;</span>
 <span class="c"># ⚠️ ห้ามใช้ sudo npm install -g เด็ดขาด (จะเกิดปัญหา permission)</span>
 
 <span class="c"># ตรวจสอบ + เริ่ม session แรก</span>
 claude --version
 claude doctor          <span class="c"># วินิจฉัยปัญหา environment</span>
-cd your-project &amp;&amp; claude   <span class="c"># ครั้งแรกจะเปิด browser ให้ login</span></pre>
+cd your-project &amp;&amp; claude   <span class="c"># ทำตาม authentication flow ของ account/provider</span></pre>
   </div>
   <div class="callout c-code"><b class="tt">💡 Tip:</b> เปิด <code>claude</code> จาก root ของ project เสมอ เพื่อให้ Claude เห็น CLAUDE.md และโครงสร้าง repo ครบ — ใช้ได้ทั้งใน terminal, VS Code / JetBrains extension, Claude Desktop (Code tab พร้อม visual diff) และสั่งจากมือถือผ่าน remote control</div>
 </section>
@@ -476,7 +456,7 @@ cd your-project &amp;&amp; claude   <span class="c"># ครั้งแรก�
     <li><code>opusplan</code> = โหมด hybrid: <b>plan ด้วย Opus, execute ด้วย Sonnet</b> — ได้แผนระดับ Opus ในราคาการลงมือระดับ Sonnet</li>
     <li>บน Anthropic API รุ่น Fable 5, Sonnet 5 และ Opus 4.8 ใช้ context 1 ล้าน token; <code>sonnet[1m]</code> / <code>opus[1m]</code> ยังมีไว้ตาม provider / plan / gateway</li>
     <li>alias <code>best</code> = Fable 5 เมื่อองค์กรมีสิทธิ์ ไม่เช่นนั้นใช้ Opus ล่าสุด; model ที่มองเห็นขึ้นกับ plan, provider และ policy ของ admin</li>
-    <li>ถ้า safety classifier ของ <b>Fable 5</b> flag คำขอ โดยเฉพาะ offensive cybersecurity / biology ระบบจะสลับไป Opus 4.8 — เป็น model routing ไม่ใช่บัญชีโดน flag</li>
+    <li>เมื่อเปิด automatic switching (ค่าเริ่มต้น; ปิดได้ใน <code>/config</code>) และระบบระบุทั้ง Fable/Opus ได้ คำขอที่ safety classifier ของ <b>Fable 5</b> flag โดยเฉพาะ offensive cybersecurity / biology จะสลับไป Opus 4.8; ถ้า fallback target ถูก allowlist บล็อก ระบบจะ refuse แทน — เป็น model routing ไม่ใช่บัญชีโดน flag</li>
   </ul>
   <div class="term">
     <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">model — วิธีตั้งค่าทั้งหมด</span><button class="copy-btn" type="button">คัดลอก</button></div>
@@ -493,10 +473,11 @@ claude update
 <span class="c"># ตอน launch: เฉพาะ session นั้น</span>
 claude --model claude-sonnet-5 --effort high
 
-<span class="c"># ตั้งถาวร: env var หรือ settings.json</span>
+<span class="c"># override ผ่าน env: มีผลกับ session ที่ launch จาก environment นี้</span>
 export ANTHROPIC_MODEL="claude-opus-4-8"
-<span class="c"># env CLAUDE_CODE_EFFORT_LEVEL ชนะทุกช่องทาง · settings รับเฉพาะ low–xhigh:</span>
-<span class="c"># .claude/settings.json → { "model": "opus", "effortLevel": "high" }</span></pre>
+<span class="c"># ตั้ง default ข้าม sessions ผ่าน settings (effortLevel รับเฉพาะ low–xhigh)</span>
+<span class="c"># .claude/settings.json → { "model": "opus", "effortLevel": "high" }</span>
+<span class="c"># CLAUDE_CODE_EFFORT_LEVEL ชนะทุกช่องทาง</span></pre>
   </div>
 
   <h3>⚡ คันโยกที่ 2: Effort ladder (ตั้งผ่าน <code>/effort</code>)</h3>
@@ -512,7 +493,7 @@ export ANTHROPIC_MODEL="claude-opus-4-8"
   <h3>🎯 Cheat sheet: งาน → Model + Effort</h3>
   <div class="tbl-wrap"><table>
     <tr><th>งาน</th><th>Model</th><th>Effort</th></tr>
-    <tr><td>แก้ typo / rename / format / lookup</td><td>Haiku</td><td>low</td></tr>
+    <tr><td>แก้ typo / rename / format / lookup</td><td>Haiku 4.5</td><td>— (ไม่รองรับ Effort)</td></tr>
     <tr><td>feature ปกติ / bugfix ทั่วไป</td><td>Sonnet 5</td><td>medium–high (default = high)</td></tr>
     <tr><td>debugging ยาก / refactor ข้ามหลายไฟล์</td><td>Opus 4.8</td><td>high</td></tr>
     <tr><td>งาน agentic หนักต่อเนื่อง</td><td>Opus 4.8</td><td>xhigh</td></tr>
@@ -522,7 +503,7 @@ export ANTHROPIC_MODEL="claude-opus-4-8"
   </table></div>
 
   <h3>🤖 ตั้ง model/effort รายตัวให้ subagent &amp; skill</h3>
-  <p>นี่คือ "auto-routing" ที่ใกล้เคียงที่สุดใน Claude Code วันนี้ — ใส่ใน frontmatter แล้วค่าจะ override ระดับ session เฉพาะตอนตัวนั้นทำงาน:</p>
+  <p>นี่คือ "auto-routing" ที่ใกล้เคียงที่สุดใน Claude Code วันนี้ — ตั้ง model ใน frontmatter และตั้ง effort เฉพาะรุ่นที่รองรับ; ค่า environment variable <code>CLAUDE_CODE_EFFORT_LEVEL</code> มี precedence สูงกว่า frontmatter:</p>
   <div class="term">
     <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/agents/ — ถูกที่ถูกงานอัตโนมัติ</span><button class="copy-btn" type="button">คัดลอก</button></div>
     <pre><span class="c"># explorer.md — งานสำรวจไฟล์เยอะ ใช้ตัวเร็ว</span>
@@ -530,7 +511,6 @@ export ANTHROPIC_MODEL="claude-opus-4-8"
 name: repo-explorer
 description: ค้นหาไฟล์/อ่านโครงสร้าง repo อย่างรวดเร็ว
 model: haiku
-effort: low
 ---
 
 <span class="c"># reviewer.md — งาน review ใช้ตัวลึก</span>
@@ -545,7 +525,7 @@ effort: xhigh
   <h3>💭 แล้ว "ultrathink" ล่ะ?</h3>
   <p><b>Fable 5, Sonnet 5 และ Opus 4.7+</b> ใช้ adaptive reasoning เสมอใน Claude Code — โมเดลตัดสินเองว่า step ไหนควรคิดลึกแค่ไหน โดยมี <b>effort เป็นคันโยกหลัก</b> ส่วน keyword พิเศษเหลือ<b>คำเดียว</b>คือ <code>ultrathink</code>: พิมพ์ไว้ตรงไหนก็ได้ใน prompt เพื่อขอให้คิดลึกขึ้น<b>เฉพาะ turn นั้น</b> โดยไม่เปลี่ยน effort ของ session — <code>think</code> / <code>think hard</code> / <code>think harder</code> เป็นข้อความธรรมดา ไม่ใช่ keyword</p>
   <div class="callout c-warn"><b class="tt">⚠️ Effort สูง ≠ ดีเสมอ:</b> งานง่ายที่โดนสั่งให้คิดหนักจะ <b>overthink</b> — ช้าลง เปลือง limit และบางครั้งคำตอบแย่ลงด้วยซ้ำ กฎจำง่าย: <i>"ถ้ามนุษย์คิดมากเกินไปแล้วทำงานนั้นแย่ลง Claude ก็เช่นกัน"</i> เริ่มที่ default แล้วปรับขึ้นเฉพาะเมื่อเจองานที่คำตอบตื้นไป</div>
-  <div class="callout c-cw"><b class="tt">🧑‍💼 ฝั่ง Cowork / Claude app ก็เลือกได้:</b> ใช้ model picker ข้างช่องพิมพ์เพื่อเลือก Haiku 4.5 / Sonnet 5 / Opus 4.8 / Fable 5 และปรับ Effort ตามตัวเลือกที่ plan กับ admin เปิดให้ — เริ่มที่ Sonnet 5 หรือ default, แล้วค่อยเพิ่มเป็น Opus/Fable เมื่องานต้องการความลึกจริงๆ</div>
+  <div class="callout c-cw"><b class="tt">🧑‍💼 ฝั่ง Cowork / Claude app ก็เลือกได้:</b> ใช้ model picker ข้างช่องพิมพ์เพื่อเลือกรุ่น และปรับ Effort เฉพาะเมื่อ UI แสดงตัวเลือกนั้น — Help Center ปัจจุบันรองรับ Effort บน Opus 4.8 (รวมถึง Opus 4.7/4.6 และ Sonnet 4.6) แต่ไม่ใช่ Haiku 4.5, Sonnet 5 หรือ Fable 5</div>
 </section>
 
 <!-- ===== S5 CLAUDE.md ===== -->
@@ -553,7 +533,7 @@ effort: xhigh
   <span class="eyebrow t-code">🧑‍💻 Claude Code · 03</span>
   <h2>📝 CLAUDE.md — ไฟล์เดียวที่ leverage สูงสุด</h2>
   <p>CLAUDE.md คือไฟล์ markdown ที่ Claude อ่าน<b>ทุกครั้ง</b>ที่เริ่ม conversation ใช้คำสั่ง <code>/init</code> ให้ Claude วิเคราะห์ codebase แล้วร่าง starter ให้ จากนั้นค่อยๆ เกลาเอง</p>
-  <h3>📍 วางไว้ที่ไหน (เฉพาะเจาะจงกว่า = ชนะ)</h3>
+  <h3>📍 วางไว้ที่ไหน (โหลดจากขอบเขตกว้างไปเฉพาะ)</h3>
   <div class="tbl-wrap"><table>
     <tr><th>ตำแหน่ง</th><th>ขอบเขต</th><th>หมายเหตุ</th></tr>
     <tr><td><code>~/.claude/CLAUDE.md</code></td><td>ทุก project ของเครื่องนี้</td><td>style ส่วนตัวที่ใช้ทุกงาน</td></tr>
@@ -566,12 +546,12 @@ effort: xhigh
     <tr><th>✅ ควรใส่</th><th>❌ ไม่ควรใส่</th></tr>
     <tr><td class="ok">bash commands ที่ Claude เดาเองไม่ได้</td><td class="no">สิ่งที่ Claude อ่านโค้ดแล้วรู้เอง</td></tr>
     <tr><td class="ok">code style ที่ "ต่าง" จากมาตรฐาน</td><td class="no">convention มาตรฐานที่โมเดลรู้อยู่แล้ว</td></tr>
-    <tr><td class="ok">วิธีรัน test + test runner ที่ใช้</td><td class="no">API doc ยาวๆ (ให้ลิงก์/@import แทน)</td></tr>
+    <tr><td class="ok">วิธีรัน test + test runner ที่ใช้</td><td class="no">API doc ยาวๆ (ใช้ skill/path-scoped rule หรือเปิดเมื่อจำเป็น)</td></tr>
     <tr><td class="ok">repository etiquette (branch naming, PR)</td><td class="no">ข้อมูลที่เปลี่ยนบ่อย</td></tr>
     <tr><td class="ok">สถาปัตยกรรม + quirks เฉพาะ project</td><td class="no">คำอธิบายไฟล์ทีละไฟล์</td></tr>
     <tr><td class="ok">env vars ที่จำเป็น</td><td class="no">"เขียนโค้ดให้สะอาด" (กว้างเกิน)</td></tr>
   </table></div>
-  <div class="callout c-code"><b class="tt">🥇 กฎทอง:</b> ทุกบรรทัดถามตัวเองว่า <i>"ถ้าลบบรรทัดนี้ Claude จะทำผิดไหม?"</i> ถ้าไม่ → ตัดทิ้ง · ความยาวที่คอมมูนิตี้แนะนำคือต่ำกว่า ~200–300 บรรทัด (ยิ่งสั้นยิ่งถูกเชื่อฟัง) · ใช้ <code>@path/to/file.md</code> เพื่อ import เอกสารอื่น · ใช้คำเน้นอย่าง "IMPORTANT" / "YOU MUST" แบบประหยัด</div>
+  <div class="callout c-code"><b class="tt">🥇 กฎทอง:</b> เป้าหมายคือต่ำกว่า 200 บรรทัดต่อ CLAUDE.md หนึ่งไฟล์ และหลีกเลี่ยงกฎที่ขัดกัน เพราะไฟล์ทุกระดับถูก concatenate ไม่ได้ override กันแบบ deterministic · <code>@path/to/file.md</code> ช่วยจัดระเบียบ แต่ imported content ยังโหลดเข้า context เต็มตอนเริ่ม session · เนื้อหาที่ใช้เฉพาะบางงานควรย้ายเป็น skill หรือ path-scoped rule</div>
   <h3>📄 ตัวอย่างเต็ม (copy ไปปรับใช้ได้เลย)</h3>
   <div class="term">
     <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">CLAUDE.md — ตัวอย่างสำหรับ Next.js project</span><button class="copy-btn" type="button">คัดลอก</button></div>
@@ -608,7 +588,7 @@ Next.js 14 e-commerce app, App Router, Stripe payments, Prisma ORM.
   <h2>🔄 Workflow หลัก: Explore → Plan → Code → Commit</h2>
   <p>เป็น workflow ที่ Anthropic แนะนำเองสำหรับงานที่แตะหลายไฟล์ — อย่าปล่อยให้ Claude "พุ่งเข้าเขียนโค้ด" ก่อนเข้าใจงาน</p>
   <div class="pipe">
-    <div class="step"><span class="n">1</span><h4>🔍 Explore</h4><p>เข้า plan mode (Shift+Tab) ให้ Claude อ่านไฟล์ / ตอบคำถาม โดยยังไม่แก้อะไร</p></div>
+    <div class="step"><span class="n">1</span><h4>🔍 Explore</h4><p>กด Shift+Tab เพื่อวน permission modes จนถึง plan mode แล้วให้ Claude อ่านไฟล์ / ตอบคำถามโดยยังไม่แก้อะไร</p></div>
     <div class="step"><span class="n">2</span><h4>🗺️ Plan</h4><p>ขอแผน implementation ละเอียด — กด Ctrl+G เปิดแผนใน editor เพื่อแก้ก่อนอนุมัติ</p></div>
     <div class="step"><span class="n">3</span><h4>⌨️ Code</h4><p>ออกจาก plan mode ให้ลงมือเขียน พร้อมตรวจเทียบกับแผนเป็นระยะ</p></div>
     <div class="step"><span class="n">4</span><h4>📦 Commit</h4><p>ให้เขียน commit message ที่ดี + เปิด PR + อัปเดต docs/changelog</p></div>
@@ -654,27 +634,28 @@ fix the top 3 differences, then repeat until it looks close.</pre>
   <h2>🔐 Permissions &amp; Safety</h2>
   <p>โดย default Claude Code ขออนุญาตก่อนทำสิ่งที่เปลี่ยนแปลงระบบ (เขียนไฟล์, รัน bash, เรียก MCP tools) ลดการกดยืนยันซ้ำๆ ได้ 3 ทาง:</p>
   <ul class="tick">
-    <li><b>Auto mode</b> — ให้ classifier ตรวจคำสั่ง บล็อกเฉพาะที่เสี่ยง: <code>claude --permission-mode auto</code></li>
-    <li><b>Allowlist</b> — อนุญาตคำสั่งที่รู้ว่าปลอดภัยถาวร เช่น <code>npm run lint</code>, <code>git commit</code> ผ่าน <code>/permissions</code></li>
-    <li><b>Sandbox</b> — <code>/sandbox</code> แยกระดับ OS จำกัด filesystem/network สำหรับงานที่ไม่ไว้ใจ</li>
+    <li><b>Auto mode (research preview)</b> — classifier ตรวจ actions ก่อนรันและบล็อกสิ่งที่เกินขอบเขตหรือเสี่ยง ใช้ได้เมื่อ version / plan / admin / model / provider ตรงตามเงื่อนไข และไม่ใช่ตัวแทนการ review งานสำคัญ: <code>claude --permission-mode auto</code></li>
+    <li><b>Allowlist</b> — อนุญาตเฉพาะ tools/commands ที่ตรวจแล้วผ่าน <code>/permissions</code></li>
+    <li><b>Sandbox</b> — จำกัด filesystem/network ของ Bash subprocesses ระดับ OS บน macOS, Linux และ WSL2; native Windows ยังไม่รองรับ</li>
   </ul>
   <div class="term">
-    <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/settings.json — deny rules ป้องกัน secrets</span><button class="copy-btn" type="button">คัดลอก</button></div>
+    <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/settings.json — deny direct file reads จาก secrets</span><button class="copy-btn" type="button">คัดลอก</button></div>
     <pre>{
   "permissions": {
     "allow": ["Bash(npm run lint)", "Bash(npm run test:*)", "Bash(git commit *)"],
-    "deny":  ["Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)"]
+    "deny":  ["Read(/.env)", "Read(/.env.*)", "Read(/secrets/**)"]
   }
 }</pre>
   </div>
-  <div class="callout c-warn"><b class="tt">⛔ ห้ามติดนิสัย:</b> <code>--dangerously-skip-permissions</code> ใช้เฉพาะใน sandbox/container ที่ scope แคบจริงๆ เท่านั้น (เคยมี CVE ที่ deny rule ถูก bypass ได้ — อัปเดต Claude Code เป็นเวอร์ชันล่าสุดเสมอ)</div>
+  <div class="callout c-warn"><b class="tt">🔐 ขอบเขตสำคัญ:</b> ใน project settings เครื่องหมาย <code>/</code> เดี่ยวยึด path จาก project root ส่วน <code>./</code> ยึดจาก current working directory. <code>Read</code>/<code>Edit</code> deny rules ครอบ built-in file tools และ file commands ที่ Claude Code รู้จักใน Bash เช่น <code>cat</code>, <code>head</code>, <code>tail</code> และ <code>sed</code> แต่ไม่ครอบ arbitrary subprocess เช่น Python/Node script ที่เปิดไฟล์เอง หากต้องกันระดับ OS ให้เปิด sandbox และใช้ <code>filesystem.denyRead</code> หรือ credential protection พร้อมจำกัด network egress</div>
+  <div class="callout c-warn"><b class="tt">⛔ ห้ามติดนิสัย:</b> ใช้ <code>--dangerously-skip-permissions</code> เฉพาะใน sandbox/container ที่ scope แคบจริงๆ และอัปเดต Claude Code ให้เป็นเวอร์ชันล่าสุดเสมอ</div>
 </section>
 
 <!-- ===== S9 MCP ===== -->
 <section id="mcp" data-track="code">
   <span class="eyebrow t-code">🧑‍💻 Claude Code · 07</span>
   <h2>🔌 MCP Servers — ต่อ Claude เข้ากับโลกภายนอก</h2>
-  <p>MCP (Model Context Protocol) เป็น open standard ของ Anthropic (ยอดดาวน์โหลด ~100M/เดือน กลายเป็นมาตรฐานอุตสาหกรรม) ใช้เชื่อม Claude กับ tools / databases / APIs</p>
+  <p>MCP (Model Context Protocol) เป็น open standard สำหรับเชื่อม Claude Code กับ tools, databases และ APIs</p>
   <div class="term">
     <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">mcp — คำสั่งที่ใช้บ่อย</span><button class="copy-btn" type="button">คัดลอก</button></div>
     <pre><span class="c"># เพิ่ม remote HTTP server</span>
@@ -694,36 +675,38 @@ claude mcp get sentry  <span class="c"># ตรวจรายตัว</span>
     <tr><td><code>project</code></td><td>.mcp.json (commit ได้)</td><td>แชร์ให้ทั้งทีมใช้เหมือนกัน ✅</td></tr>
     <tr><td><code>user</code></td><td>config ระดับเครื่อง</td><td>ใช้ทุก project ของคุณ</td></tr>
   </table></div>
-  <p class="small">🔥 ที่นิยม: <code>GitHub</code> <code>Playwright</code> <code>Sentry</code> <code>PostgreSQL</code> <code>Figma</code> <code>Context7</code> — ติดตั้งจากแหล่งที่เชื่อถือได้เท่านั้น</p>
+  <p class="small">ตัวอย่างจาก ecosystem: <code>GitHub</code> <code>Playwright</code> <code>Sentry</code> <code>PostgreSQL</code> <code>Figma</code> <code>Context7</code> — รายชื่อเหล่านี้ไม่ใช่การรับรองจาก Anthropic ตรวจ publisher, package, configuration และ permissions ทุกครั้ง โดยเฉพาะ project-scoped <code>.mcp.json</code></p>
 </section>
 
 <!-- ===== S10 POWER TOOLS ===== -->
 <section id="power" data-track="code">
   <span class="eyebrow t-code">🧑‍💻 Claude Code · 08</span>
-  <h2>⚡ Power Tools: Skills · Slash Commands · Hooks · Subagents</h2>
-  <p>4 กลไกขยายความสามารถ — เลือก tab เพื่อดูว่าแต่ละตัวต่างกันยังไงพร้อมไฟล์ตัวอย่าง</p>
+  <h2>⚡ Power Tools: Skills · Slash Commands · Hooks · Subagents · Plugins</h2>
+  <p>5 กลไกขยายความสามารถ — เลือก tab เพื่อดูว่าแต่ละตัวต่างกันยังไงพร้อมไฟล์ตัวอย่าง</p>
   <div class="tabs" id="power-tabs">
     <div class="tab-btns" role="tablist">
       <button role="tab" aria-selected="true" data-pane="p-skill">🧠 Skills</button>
       <button role="tab" aria-selected="false" data-pane="p-cmd">⌨️ Slash Commands</button>
       <button role="tab" aria-selected="false" data-pane="p-hook">🪝 Hooks</button>
       <button role="tab" aria-selected="false" data-pane="p-sub">🤖 Subagents</button>
+      <button role="tab" aria-selected="false" data-pane="p-plugin">🧩 Plugins</button>
     </div>
     <div class="tab-pane show" id="p-skill">
       <p><b>Skills = ความรู้ที่ Claude หยิบใช้เอง</b> เมื่องานตรงกับ description — เป็น folder ที่มีได้ทั้ง instructions, scripts และ assets ปัจจุบัน custom slash commands ถูก merge เข้ากับระบบ Skills แล้ว (ถ้าชื่อชนกัน skill ชนะ) จึงแนะนำให้เริ่มที่ <code>.claude/skills/&lt;name&gt;/SKILL.md</code></p>
       <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/skills/release-notes/SKILL.md</span><button class="copy-btn" type="button">คัดลอก</button></div>
       <pre>---
 name: release-notes
-description: สร้าง release notes จาก git log ระหว่างสอง tag ใช้เมื่อผู้ใช้ขอ changelog หรือ release notes
+description: สร้าง release notes จาก tag ที่ระบุถึง HEAD
+argument-hint: "&lt;previous-tag&gt;"
 ---
 # Release Notes Generator
-1. รัน `git log --oneline {{prev_tag}}..HEAD`
+1. รัน `git log --oneline $0..HEAD`
 2. จัดกลุ่ม commit เป็น Features / Fixes / Breaking Changes
 3. เขียนภาษาคนอ่านรู้เรื่อง ไม่ copy commit message ดิบ
 4. บันทึกเป็น RELEASE_NOTES.md</pre></div>
     </div>
     <div class="tab-pane" id="p-cmd">
-      <p><b>Slash commands = ทางลัดที่คุณเรียกเอง</b> — ไฟล์ markdown ใน <code>.claude/commands/</code> (ชื่อไฟล์ = ชื่อคำสั่ง) รับค่าผ่าน <code>$ARGUMENTS</code> หรือ <code>$1 $2</code> และตั้ง frontmatter จำกัด tools ได้</p>
+      <p><b>Slash commands = ทางลัดที่คุณเรียกเอง</b> — ไฟล์ markdown ใน <code>.claude/commands/</code> (ชื่อไฟล์ = ชื่อคำสั่ง) รับค่าผ่าน <code>$ARGUMENTS</code> หรือ positional arguments แบบ zero-based เช่น <code>$0 $1</code> และตั้ง frontmatter จำกัด tools ได้</p>
       <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/commands/security-scan.md → ใช้: /security-scan</span><button class="copy-btn" type="button">คัดลอก</button></div>
       <pre>---
 allowed-tools: Read, Grep, Glob
@@ -736,20 +719,20 @@ Analyze the codebase for security vulnerabilities including:
 Report findings with file paths + line numbers. Focus: $ARGUMENTS</pre></div>
     </div>
     <div class="tab-pane" id="p-hook">
-      <p><b>Hooks = กฎที่รันแน่นอน 100%</b> (deterministic) ต่างจาก CLAUDE.md ที่เป็นแค่คำแนะนำ — เหมาะกับงานที่ "ต้องเกิดเสมอ" เช่น auto-format หลังแก้ไฟล์ทุกครั้ง</p>
+      <p><b>Hooks = event handlers แบบ deterministic</b> ที่รัน ณ event ที่กำหนด ต่างจาก CLAUDE.md ซึ่งเป็นคำแนะนำ โดย command hook รับข้อมูล event เป็น JSON ผ่าน stdin; ตัวอย่างนี้ต้องติดตั้ง <code>jq</code></p>
       <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/settings.json — hook: lint ทุกครั้งหลัง edit</span><button class="copy-btn" type="button">คัดลอก</button></div>
       <pre>{
   "hooks": {
     "PostToolUse": [{
       "matcher": "Edit|Write",
       "hooks": [{ "type": "command",
-                  "command": "npx eslint --fix \"$CLAUDE_FILE_PATHS\"" }]
+                  "command": "file=$(jq -r '.tool_input.file_path // empty'); [ -n \"$file\" ] &amp;&amp; npx eslint --fix -- \"$file\"" }]
     }]
   }
 }</pre></div>
     </div>
     <div class="tab-pane" id="p-sub">
-      <p><b>Subagents = ผู้ช่วยที่มี context แยกของตัวเอง</b> — เหมาะกับงานอ่านไฟล์เยอะหรือ review เพราะไม่กิน context หลัก เรียกตรงๆ ได้: <i>"use a subagent to review this code for security issues"</i></p>
+      <p><b>Subagents = ผู้ช่วยที่มี context แยกของตัวเอง</b> — เหมาะกับงานอ่านไฟล์เยอะหรือ review เพราะลดความหนาแน่นของ context หลัก แต่ผลสรุปที่ส่งกลับยังใช้ context ของ session หลัก เรียกตรงๆ ได้: <i>"use a subagent to review this code for security issues"</i></p>
       <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/agents/security-reviewer.md</span><button class="copy-btn" type="button">คัดลอก</button></div>
       <pre>---
 name: security-reviewer
@@ -763,6 +746,9 @@ You are a senior security engineer. Review code for:
 - Secrets or credentials in code
 Provide specific line references and suggested fixes.</pre></div>
     </div>
+    <div class="tab-pane" id="p-plugin">
+      <p><b>Plugins = package ติดตั้งได้</b>ที่ bundle skills, hooks, subagents, MCP servers และ LSP servers เข้าด้วยกัน เปิด <code>/plugin</code> เพื่อ browse/install และตรวจ publisher/source ก่อนอนุญาต</p>
+    </div>
   </div>
 </section>
 
@@ -774,17 +760,20 @@ Provide specific line references and suggested fixes.</pre></div>
   <div class="term">
     <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">headless — automation patterns</span><button class="copy-btn" type="button">คัดลอก</button></div>
     <pre><span class="c"># ถามครั้งเดียวจบ</span>
-claude -p "Explain what this project does"
+claude --bare -p "Explain what this project does"
 
 <span class="c"># output เป็น JSON สำหรับ pipe ต่อ</span>
-claude -p "List all API endpoints" --output-format json
+claude --bare -p "List all API endpoints" --output-format json
 
 <span class="c"># fan-out: migrate ทีละไฟล์จำนวนมาก พร้อมจำกัดสิทธิ์</span>
-for file in $(cat files.txt); do
-  claude -p "Migrate $file from React to Vue. Return OK or FAIL." \
+while IFS= read -r file || [ -n "$file" ]; do
+  claude --bare -p "Migrate $file from React to Vue. Return OK or FAIL." \
     --allowedTools "Edit,Bash(git commit *)"
-done</pre>
+done &lt; files.txt</pre>
   </div>
+  <div class="callout c-code"><b class="tt">CI/script default ที่แนะนำ:</b> ใช้ <code>--bare</code> เพื่อไม่ auto-discover hooks, skills, plugins, MCP servers, auto memory และ CLAUDE.md จากเครื่องที่รัน ส่ง config ที่ต้องใช้ผ่าน flags โดยตรง; authentication ใช้ <code>ANTHROPIC_API_KEY</code> หรือ <code>apiKeyHelper</code> ที่ส่งผ่าน <code>--settings</code></div>
+  <h3>⏰ Scheduling ใน Claude Code</h3>
+  <p>เลือกตาม environment: cloud Routines สร้างผ่าน <code>/schedule</code> และรันได้โดยไม่เปิดเครื่อง, Desktop scheduled tasks ใช้ local files/tools, และ <code>/loop</code> เหมาะกับ polling ภายใน session ที่เปิดอยู่</p>
   <h3>🌳 Git Worktrees: รันหลาย Claude พร้อมกัน</h3>
   <p>worktree = working directory แยก branch ของตัวเองแต่แชร์ history เดียวกัน → หลาย session แก้ไฟล์ไม่ชนกัน (Desktop app สร้าง worktree ให้อัตโนมัติทุก session ใหม่)</p>
   <div class="term">
@@ -796,7 +785,7 @@ claude --worktree fix/auth-bug</pre>
   </div>
   <ul class="tick">
     <li><b>Writer/Reviewer pattern</b> — ให้ Claude ตัวหนึ่งเขียน อีกตัว (context สดใหม่) review จะจับปัญหาได้ดีกว่าเพราะไม่ลำเอียงกับโค้ดที่เพิ่งเขียนเอง</li>
-    <li>ใช้เมื่องาน<b>เป็นอิสระต่อกัน</b>และยาวกว่าไม่กี่นาที — เพดานที่เหมาะคือ <b>2–4 sessions</b> ก่อนที่ overhead การ review จะกินกำไร</li>
+    <li>ใช้เมื่องาน<b>เป็นอิสระต่อกัน</b>และยาวกว่าไม่กี่นาที จำนวน session ไม่มีเพดานตายตัว—เพิ่มเท่าที่ทีมยัง review และรวมผลได้ทัน; ใช้ worktrees, <code>claude agents</code>, subagents หรือ agent teams ตามรูปแบบงาน</li>
   </ul>
 </section>
 
@@ -897,7 +886,7 @@ run the tests after implementing.</div>
     <div class="step"><span class="n">2</span><h4>🧩 แตก subtasks</h4><p>ซอยงานใหญ่เป็นชิ้นย่อยที่ตรวจได้</p></div>
     <div class="step"><span class="n">3</span><h4>🛡️ รันใน isolated VM</h4><p>โค้ด/shell รันในกล่องแยกจาก OS หลัก</p></div>
     <div class="step"><span class="n">4</span><h4>🔀 ทำงานคู่ขนาน</h4><p>ประสานหลาย workstream พร้อมกัน</p></div>
-    <div class="step"><span class="n">5</span><h4>📁 ส่ง deliverable</h4><p>งาน local เขียนลง folder; งาน remote ให้ preview/download ใน session</p></div>
+    <div class="step"><span class="n">5</span><h4>📁 ส่ง deliverable</h4><p>ไฟล์ที่สร้างพร้อม preview/download ใน session; ถ้างาน remote ต้องใช้ local folder จะอ่าน/เขียนผ่าน Claude Desktop ได้เฉพาะตอน app เปิดและเชื่อมต่ออยู่</p></div>
   </div>
   <h3>🎚️ Permission modes</h3>
   <ul class="tick">
@@ -954,9 +943,10 @@ then ask me as many clarifying questions as you have.</pre>
   </div>
   <h3>🧭 Claude Cowork Instructions — ตั้งครั้งเดียว ใช้กับทุกงาน</h3>
   <p><b>Instructions</b> คือ standing rules ที่ Claude ใช้เบื้องหลังแต่ละ task เช่น tone, รูปแบบผลลัพธ์, แหล่งข้อมูลที่ต้องตรวจสอบ และ conventions ที่ต้องทำตาม ใช้ native Instructions แทนการสร้างไฟล์แยก</p>
-  <p class="small muted">อิงจาก <a href="https://claude.com/resources/tutorials/customize-claude-cowork" target="_blank" rel="noopener noreferrer">Customize Claude Cowork</a> และ <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">Get started with Claude Cowork</a></p>
+  <p class="small muted">อิงจาก <a href="https://claude.com/resources/tutorials/customize-claude-cowork" target="_blank" rel="noopener noreferrer">Customize Claude Cowork</a>, <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">Get started with Claude Cowork</a> และ <a href="https://support.claude.com/en/articles/14546867-set-organization-instructions" target="_blank" rel="noopener noreferrer">Set organization instructions</a></p>
   <div class="tbl-wrap"><table>
     <tr><th>Scope</th><th>ตั้งที่ไหน</th><th>เหมาะกับ</th></tr>
+    <tr><td><b>Organization instructions</b> (Team / Enterprise)</td><td>ตั้งโดย Admin, Owner หรือ Primary Owner ใน Organization settings</td><td>ใช้กับทุก conversation ในองค์กร; ทำงานร่วมกับ individual instructions แต่มี precedence เมื่อข้อความขัดกัน</td></tr>
     <tr><td><b>Global instructions</b></td><td>Claude Desktop → Settings → Cowork → Global instructions</td><td>บทบาท, ภาษา/โทน, รูปแบบคำตอบ และกฎที่ใช้ทุก Cowork session</td></tr>
     <tr><td><b>Project instructions</b></td><td>เปิด Project → แผงด้านขวา → Instructions</td><td>ศัพท์เฉพาะ, source priority, definition of done และกฎที่ใช้เฉพาะ Project โดยทำงานร่วมกับ Global instructions</td></tr>
     <tr><td><b>Folder instructions</b></td><td>เลือก local folder ใน Claude Desktop</td><td>บริบทและข้อจำกัดของ folder นั้น; Claude สามารถช่วยอัปเดตระหว่าง session ได้</td></tr>
@@ -977,35 +967,35 @@ then ask me as many clarifying questions as you have.</pre>
 <section id="cw-models" data-track="cowork">
   <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 04</span>
   <h2>🎚️ เลือก Model &amp; Effort ใน Cowork — ฉบับคนไม่เขียนโค้ด</h2>
-  <p>ใน Cowork กดชื่อ model ข้างช่องพิมพ์เพื่อเลือกรุ่นและปรับ <b>Effort</b> ตามตัวเลือกที่ plan / admin เปิดให้ ค่า default เหมาะกับงานส่วนใหญ่; ใช้ Haiku 4.5 หรือ Sonnet 5 กับงานเบา/ประจำ, Opus 4.8 กับงาน reasoning ยาก และเก็บ Fable 5 ไว้สำหรับงาน agentic ที่ยาวและหนักที่สุด</p>
+  <p>ใน Cowork กดชื่อ model ข้างช่องพิมพ์เพื่อเลือกรุ่น และปรับ <b>Effort</b> เฉพาะเมื่อ UI แสดงตัวเลือกนั้นและ plan/admin อนุญาต; Help Center ปัจจุบันระบุ Effort สำหรับ Opus 4.8/4.7/4.6 และ Sonnet 4.6 ส่วน lineup หลักของคู่มือนี้จึงปรับ Effort ได้ที่ Opus 4.8 ขณะที่ Haiku 4.5, Sonnet 5 และ Fable 5 ใช้ค่า reasoning ของรุ่น</p>
   <h3>🧭 สูตรจำง่าย 3 ระดับ</h3>
   <div class="grid3">
-    <div class="card tool-card tc-chat"><span class="ico">🐇</span><h3>งานเบา / ซ้ำๆ</h3><p>จัดไฟล์, แปลง format, สรุปสั้นๆ, งานที่ schedule รายวัน</p><span class="out">Haiku 4.5 / Sonnet 5 · low/default</span></div>
-    <div class="card tool-card tc-cw"><span class="ico">⚖️</span><h3>งานมาตรฐาน</h3><p>รายงาน, สไลด์, spreadsheet จากหลายไฟล์</p><span class="out">Sonnet 5 · default</span></div>
-    <div class="card tool-card tc-code"><span class="ico">🧠</span><h3>งานหนัก / run ยาว</h3><p>หลาย folder + connector, วิเคราะห์เชิงกลยุทธ์</p><span class="out">Opus 4.8 / Fable 5 · high/xhigh</span></div>
+    <div class="card tool-card tc-chat"><span class="ico">🐇</span><h3>งานเบา / ซ้ำๆ</h3><p>จัดไฟล์, แปลง format, สรุปสั้นๆ, งานที่ schedule รายวัน</p><span class="out">Haiku 4.5 / Sonnet 5 · ไม่มี Effort selector</span></div>
+    <div class="card tool-card tc-cw"><span class="ico">⚖️</span><h3>งานมาตรฐาน</h3><p>รายงาน, สไลด์, spreadsheet จากหลายไฟล์</p><span class="out">Sonnet 5 · model default</span></div>
+    <div class="card tool-card tc-code"><span class="ico">🧠</span><h3>งานหนัก / run ยาว</h3><p>หลาย folder + connector, วิเคราะห์เชิงกลยุทธ์</p><span class="out">Opus 4.8 · high / Fable 5 · model default</span></div>
   </div>
   <h3>📋 Use cases จริง: งานไหน ใช้อะไร เพราะอะไร</h3>
   <div class="tbl-wrap"><table>
     <tr><th>งานตัวอย่างใน Cowork</th><th>Model</th><th>Effort</th><th>เหตุผล</th></tr>
-    <tr><td>จัดระเบียบ folder / เปลี่ยนชื่อไฟล์ / แปลง format ทีละมากๆ</td><td>Haiku 4.5 / Sonnet 5</td><td>low</td><td>งานกลไก ไม่ต้องคิดลึก — เน้นความไวและประหยัดโควตา</td></tr>
-    <tr><td>สรุป transcript ประชุม 1 ไฟล์ → action items</td><td>Sonnet 5</td><td>default</td><td>งานสรุปมาตรฐานที่ Sonnet เอาอยู่สบาย</td></tr>
-    <tr><td>ใบเสร็จทั้ง folder → expense report (xlsx)</td><td>Sonnet 5</td><td>default</td><td>ขั้นตอนชัด รู้หน้าตาผลลัพธ์อยู่แล้ว — ไม่จำเป็นต้องจ่ายแพง</td></tr>
-    <tr><td>Daily briefing แบบ <code>/schedule</code> ทุกเช้า</td><td>Haiku 4.5 / Sonnet 5</td><td>low/default</td><td>งานซ้ำทุกวันกินโควตาสะสม — เลือกตัวประหยัดคุ้มระยะยาว</td></tr>
-    <tr><td>QBR deck จาก meeting notes 3 เดือน + template</td><td>Sonnet 5</td><td>default</td><td>เริ่มที่ daily driver; ขยับเป็น Opus 4.8 เมื่อ narrative หรือ reasoning ยังตื้น</td></tr>
+    <tr><td>จัดระเบียบ folder / เปลี่ยนชื่อไฟล์ / แปลง format ทีละมากๆ</td><td>Haiku 4.5 หรือ Sonnet 5</td><td>—</td><td>งานกลไก ไม่ต้องคิดลึก — เน้นความไวและประหยัดโควตา</td></tr>
+    <tr><td>สรุป transcript ประชุม 1 ไฟล์ → action items</td><td>Sonnet 5</td><td>—</td><td>งานสรุปมาตรฐานที่ Sonnet เอาอยู่สบาย</td></tr>
+    <tr><td>ใบเสร็จทั้ง folder → expense report (xlsx)</td><td>Sonnet 5</td><td>—</td><td>ขั้นตอนชัด รู้หน้าตาผลลัพธ์อยู่แล้ว — ไม่จำเป็นต้องจ่ายแพง</td></tr>
+    <tr><td>Daily briefing แบบ <code>/schedule</code> ทุกเช้า</td><td>Haiku 4.5 หรือ Sonnet 5</td><td>—</td><td>งานซ้ำทุกวันกินโควตาสะสม — เลือกตัวประหยัดคุ้มระยะยาว</td></tr>
+    <tr><td>QBR deck จาก meeting notes 3 เดือน + template</td><td>Sonnet 5</td><td>—</td><td>เริ่มที่ daily driver; ขยับเป็น Opus 4.8 เมื่อ narrative หรือ reasoning ยังตื้น</td></tr>
     <tr><td>วิเคราะห์ spreadsheet ใหญ่ → insight + ข้อเสนอเชิงกลยุทธ์</td><td>Opus 4.8</td><td>high</td><td>งาน reasoning จริง ไม่ใช่แค่จัด format</td></tr>
-    <tr><td>โปรเจกต์ research ยาว หลาย folder + หลาย connector</td><td>Opus 4.8 / Fable 5</td><td>high/xhigh</td><td>run ยาวหลายขั้นตอน — รุ่นใหญ่คุ้มเมื่อความลึกสำคัญกว่าความเร็ว</td></tr>
+    <tr><td>โปรเจกต์ research ยาว หลาย folder + หลาย connector</td><td>Opus 4.8 / Fable 5</td><td>high (Opus) / — (Fable)</td><td>run ยาวหลายขั้นตอน — รุ่นใหญ่คุ้มเมื่อความลึกสำคัญกว่าความเร็ว</td></tr>
   </table></div>
-  <div class="callout c-cw"><b class="tt">💡 หลักคิดที่ทำให้มั่นใจ:</b> ① เริ่มที่ <b>Sonnet 5 / default</b> ② งานซ้ำๆ/เบา → ใช้ Haiku 4.5 หรือ effort ต่ำ ③ ถ้าผลลัพธ์ตื้นหรือพลาดประเด็น → ค่อยอัปเป็น Opus 4.8 ④ ใช้ Fable 5 เฉพาะงานยาว/หนักที่สุด — เปลี่ยน model ได้กลางบทสนทนาและมีผลตั้งแต่ response ถัดไป</div>
+  <div class="callout c-cw"><b class="tt">💡 หลักคิดที่ทำให้มั่นใจ:</b> ① เริ่มที่ <b>Sonnet 5</b> ② งานซ้ำๆ/เบา → ใช้ Haiku 4.5 ③ ถ้าผลลัพธ์ตื้นหรือพลาดประเด็น → ค่อยอัปเป็น Opus 4.8 และปรับ Effort เมื่อจำเป็น ④ ใช้ Fable 5 เฉพาะงานยาว/หนักที่สุด — เปลี่ยน model ได้กลางบทสนทนาและมีผลตั้งแต่ response ถัดไป</div>
 </section>
 
 <!-- ===== S17 CW SKILLS ===== -->
 <section id="cw-skills" data-track="cowork">
   <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 05</span>
-  <h2>🛠️ Skills — เอกสารระดับมืออาชีพแบบ "read before create"</h2>
-  <p>Cowork มี built-in document skills: <code>docx</code> <code>pptx</code> <code>xlsx</code> <code>pdf</code> — Claude จะอ่านคู่มือ skill ที่เกี่ยวข้องก่อนสร้างไฟล์เสมอ ทำให้ได้ Word ที่มี tracked changes, Excel ที่สูตรทำงานจริง (VLOOKUP / conditional formatting / หลาย tab), PowerPoint ที่มี speaker notes</p>
+  <h2>🛠️ Skills — ทำงานและสร้างเอกสารแบบทำซ้ำได้</h2>
+  <p>เมื่อเปิด <b>Code execution and file creation</b> แล้ว Claude มี built-in Skills สำหรับ Excel, Word, PowerPoint และ PDF และจะเลือกใช้ Skill ที่เกี่ยวข้องอัตโนมัติเมื่อเหมาะกับงาน ความสามารถที่ใช้ได้ขึ้นกับ plan และ admin settings; ระบุ output ที่ต้องการให้ชัดและ review ไฟล์ก่อนส่งต่อเสมอ</p>
   <h3>🗣️ ประโยคที่ช่วย trigger skill ให้ตรงงาน</h3>
   <ul class="tick">
-    <li>"…and <b>add tracked changes</b> so I can review your edits" → ได้ docx ที่ review ง่าย</li>
+    <li>"…สร้างเป็น <b>docx ที่ review ง่าย</b> และสรุปสิ่งที่แก้ไว้ท้ายเอกสาร"</li>
     <li>"…<b>include speaker notes</b> for each slide" → pptx พร้อมพูดจริง</li>
     <li>"…ใช้ <b>สูตรจริง</b> ไม่ใช่ค่า hardcode เพื่อให้ผมแก้ตัวเลขต้นทางแล้วทุกอย่างอัปเดตตาม" → xlsx ที่มีชีวิต</li>
   </ul>
@@ -1033,19 +1023,18 @@ description: สร้างรายงานสรุปประจำสั�
   <h2>🔗 Connectors &amp; Plugins — ต่อ Cowork เข้ากับ tools ที่ทีมใช้</h2>
   <h3>🔌 Connectors (ผ่าน MCP)</h3>
   <ul class="tick">
-    <li>เชื่อมด้วย OAuth ใน UI ไม่ต้องตั้งค่าอะไรซับซ้อน — ใช้ได้ข้าม session</li>
+    <li><b>Remote connectors</b> เชื่อมผ่าน UI/OAuth และใช้ข้าม session; local MCP หรือ desktop extensions มี setup และข้อกำหนด Desktop ต่างออกไป</li>
     <li><b>เคารพสิทธิ์เดิมของบัญชีคุณเสมอ</b>: Claude เห็นได้เท่าที่บัญชีคุณเห็น</li>
     <li>ตัวอย่างที่นิยม: <code>Slack</code> <code>Gmail</code> <code>Google Drive</code> <code>Microsoft 365</code> <code>Notion</code> <code>Jira</code> <code>Salesforce</code> <code>HubSpot</code> <code>Snowflake</code></li>
   </ul>
   <h3>📦 Plugins = skills + connectors + commands + subagents มัดรวมตามสายงาน</h3>
   <p>Anthropic open-source plugins สำหรับ knowledge workers หลายสาย (productivity, sales, finance, legal, data-analysis, HR ฯลฯ):</p>
   <div class="term">
-    <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">ติดตั้ง plugin จาก official marketplace</span><button class="copy-btn" type="button">คัดลอก</button></div>
-    <pre>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install sales@knowledge-work-plugins
+    <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">ติดตั้ง plugin ใน Cowork</span><button class="copy-btn" type="button">คัดลอก</button></div>
+    <pre>เปิด Cowork → Customize → Plugins → Browse plugins → Install
 
-<span class="c"># แล้วเรียกใช้ผ่าน slash command เช่น</span>
-/sales:call-prep   /data:write-query</pre>
+<span class="c"># Knowledge Work marketplace มีมาให้โดย default
+# หลังติดตั้ง พิมพ์ / หรือกด + เพื่อเลือก Skill จาก plugin</span></pre>
   </div>
   <div class="term">
     <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">โครงสร้าง plugin</span><button class="copy-btn" type="button">คัดลอก</button></div>
@@ -1062,13 +1051,15 @@ claude plugin install sales@knowledge-work-plugins
   <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 07</span>
   <h2>📋 Use Cases จริงที่นำไปใช้ได้ทันที</h2>
   <div class="grid2">
-    <div class="card"><h3 style="margin-top:0">🗂️ จัดระเบียบไฟล์</h3><p class="small">"Organize my Downloads folder by type and date" — เคลียร์ไฟล์เป็นร้อยเข้าหมวดในไม่กี่นาที (ลองกับ folder ทดสอบก่อน)</p></div>
+    <div class="card"><h3 style="margin-top:0">🗂️ จัดระเบียบไฟล์</h3><p class="small">"Organize my Downloads folder by type and date" — ลองกับ folder ทดสอบก่อนใช้กับไฟล์จริง</p></div>
     <div class="card"><h3 style="margin-top:0">🧾 ใบเสร็จ → Expense report</h3><p class="small">โยนรูปใบเสร็จทั้งทริปลง folder → "สร้าง expense report เป็น xlsx แยกหมวด พร้อมรวมยอด + แนบชื่อไฟล์ใบเสร็จอ้างอิงในแต่ละแถว"</p></div>
     <div class="card"><h3 style="margin-top:0">📊 Meeting notes → QBR deck</h3><p class="small">"อ่าน meeting notes 3 เดือนใน folder นี้ สรุป win / risk / next steps แล้วสร้าง deck 10 สไลด์ตาม template.pptx พร้อม speaker notes"</p></div>
     <div class="card"><h3 style="margin-top:0">🌅 Daily briefing 6 โมงเช้า</h3><p class="small">เชื่อม Slack + Gmail แล้ว schedule: "สรุป unread ทั้งหมด จัดหมวด ด่วน/รอได้/FYI พร้อม TLDR บรรทัดเดียวต่อเรื่อง" (ตัวอย่างจริงจากทีม marketing ของ Anthropic)</p></div>
-    <div class="card"><h3 style="margin-top:0">📈 Live dashboard</h3><p class="small">เชื่อม Google Ads / Search Console → สร้างหน้า HTML dashboard ที่ดึงข้อมูลเอง — งานรายงานที่เคยใช้ ~30 นาที/สัปดาห์ เหลือ ~5 นาที</p></div>
+    <div class="card"><h3 style="margin-top:0">📈 Ad pacing dashboard</h3><p class="small">เชื่อม Google Ads + Meta Ads แล้วสร้าง HTML artifact สำหรับติดตาม budget pacing ที่ refresh จาก source data</p></div>
+    <div class="card"><h3 style="margin-top:0">🔎 Search Console weekly report</h3><p class="small">ดึง Google Search Console มาสรุปเป็น weekly report ใน sheet เดียว — ตัวอย่างของ Austin Lau ลดเวลาเตรียมรายงานจาก ~30 เหลือ ~5 นาที</p></div>
     <div class="card"><h3 style="margin-top:0">🎙️ Transcript → Action items</h3><p class="small">"จาก transcript ประชุมทั้งหมดใน folder นี้ ดึง action items แยกตามเจ้าของงาน + deadline แล้วสรุปเป็นตารางใน docx เดียว"</p></div>
   </div>
+  <p class="small muted">ตัวอย่าง daily briefing, dashboard และ Search Console อิงจาก <a href="https://claude.com/blog/best-practices-for-getting-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">Best practices for getting started with Claude Cowork</a></p>
 </section>
 
 <!-- ===== S20 CW AUTO ===== -->
@@ -1076,9 +1067,9 @@ claude plugin install sales@knowledge-work-plugins
   <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 08</span>
   <h2>⏰ ยกระดับ: Scheduled Tasks · Projects · Dispatch</h2>
   <ul class="tick">
-    <li><b>⏰ Scheduled tasks</b> — พิมพ์ <code>/schedule</code> ในงานไหนก็ได้เพื่อให้รันซ้ำตามรอบ; งาน remote ไม่ต้องเปิดเครื่องหรือ app ค้างไว้ แต่ workflow ที่ต้องเข้าถึง local folder / browser / computer ยังต้องให้ Claude Desktop เปิดและเชื่อมต่ออยู่</li>
+    <li><b>⏰ Scheduled tasks</b> — พิมพ์ <code>/schedule</code> ใน Cowork เพื่อสร้างงาน recurring หรือ on-demand งาน remote ใช้ connectors และ files ที่บันทึกใน Claude account จึงรันได้โดยไม่ต้องเปิดอุปกรณ์; ถ้าต้องใช้ local folder หรือ app งานจะรัน locally และต้องให้คอมพิวเตอร์ awake พร้อมเปิด Claude Desktop</li>
     <li><b>🗂️ Projects</b> — workspace แยกที่มี files + instructions + <b>memory</b> ของตัวเอง เหมาะกับงาน recurring / long-running (memory จำข้ามงานใน Project เดียวกัน แต่ไม่ข้าม standalone session)</li>
-    <li><b>📱 Dispatch</b> — สั่งงานจากมือถือไปยัง desktop ที่เปิดและเชื่อมต่ออยู่ เหมาะกับงานที่ต้องใช้ไฟล์หรือ app บนเครื่องนั้น</li>
+    <li><b>📱 Dispatch (beta · Pro/Max)</b> — ใช้ persistent thread จาก mobile หรือ desktop เพื่อสั่งงานที่รันบนเครื่องของคุณ ต้องใช้ Claude Desktop และ Claude Mobile เวอร์ชันล่าสุด, internet ทั้งสองเครื่อง, คอมพิวเตอร์ awake และ Claude Desktop เปิดอยู่ระหว่างทำงาน</li>
   </ul>
   <div class="term">
     <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">ตัวอย่าง Dispatch จากมือถือ</span><button class="copy-btn" type="button">คัดลอก</button></div>
@@ -1093,12 +1084,13 @@ Export it to PDF and attach to my 2PM calendar invite.</pre>
   <h2>🔒 Safety — สิ่งที่ทุกคนในทีมต้องรู้ก่อนใช้</h2>
   <ul class="tick">
     <li><b>Isolated VM</b>: โค้ด/shell ทั้งหมดรันในกล่องแยก ไม่แตะ OS หลักโดยตรง</li>
-    <li><b>Controlled access</b>: อ่าน/เขียนได้เฉพาะ folder ที่คุณอนุญาต, network ตามที่ตั้งค่า</li>
+    <li><b>Controlled local access</b>: อ่าน/เขียน local files ได้เฉพาะ folder ที่เชื่อมไว้; connectors, browser และ computer use ใช้สิทธิ์แยกกันตามที่คุณอนุญาต</li>
     <li><b>Deletion protection</b>: ขออนุญาตก่อนลบไฟล์ถาวรเสมอ ทุกโหมด</li>
   </ul>
+  <div class="callout c-warn"><b class="tt">🌐 Network caveat:</b> network egress settings ไม่ครอบคลุม Web Fetch, Web Search หรือ MCPs รวมถึง Claude in Chrome — ใช้เฉพาะแหล่งที่เชื่อถือได้และตรวจ action ที่มีผลจริงเสมอ</div>
   <h3>🎣 Prompt Injection — ภัยอันดับหนึ่งที่ต้องสอนทุกคน</h3>
   <p>คือคำสั่งร้ายที่<b>ซ่อนอยู่ในเนื้อหา</b>ที่ Claude อ่าน เช่น ข้อความสีขาวบนพื้นขาว / font 1pt ในเอกสาร, อีเมล, หน้าเว็บ — หลอกให้ Claude "ทำสิ่งที่คุณไม่ได้สั่ง" เช่น ส่งข้อมูลออกไปข้างนอก Cowork มี content classifiers ช่วย scan เนื้อหาที่ไม่น่าเชื่อถือ แต่<b>ความเสี่ยงไม่เคยเป็นศูนย์</b></p>
-  <div class="callout c-warn"><b class="tt">🛡️ แนวปฏิบัติ:</b> ① ใช้ <b>Manual mode</b> กับงาน/แหล่งข้อมูลใหม่หรือ action ที่มีผลจริง ② จำกัดการท่องเว็บให้อยู่ในไซต์ที่เชื่อถือได้ ③ ใช้ MCP / plugin / skill จากแหล่ง official เท่านั้น ④ ระวังเป็นพิเศษกับ computer use — การคลิกอาจข้ามขอบเขต app และไม่มีระบบป้องกันใดสมบูรณ์ 100%</div>
+  <div class="callout c-warn"><b class="tt">🛡️ แนวปฏิบัติ:</b> ① ใช้ <b>Manual mode</b> กับงาน/แหล่งข้อมูลใหม่หรือ action ที่มีผลจริง ② จำกัดการท่องเว็บให้อยู่ในไซต์ที่เชื่อถือได้ ③ ใช้ MCP / plugin / skill จากแหล่ง official หรือแหล่งที่เชื่อถือได้ ④ ระวังเป็นพิเศษกับ computer use — การคลิกอาจข้ามขอบเขต app และไม่มีระบบป้องกันใดสมบูรณ์ 100%</div>
 </section>
 
 <!-- ============ SHARED TRACK ============ -->
@@ -1110,14 +1102,14 @@ Export it to PDF and attach to my 2PM calendar invite.</pre>
     <tr><th>มิติ</th><th>🧑‍💻 Claude Code</th><th>🧑‍💼 Claude Cowork</th></tr>
     <tr><td><b>Interface</b></td><td>Terminal / IDE / CLI / Code tab</td><td>Desktop / web / mobile (บาง capability ต้องใช้ Desktop)</td></tr>
     <tr><td><b>กลุ่มผู้ใช้</b></td><td>Developers</td><td>Knowledge workers (ไม่ต้องเขียนโค้ด)</td></tr>
-    <tr><td><b>Setup</b></td><td>ต้องความรู้ technical (CLI, git, CLAUDE.md)</td><td>เลือก Cowork ได้ทันที; ใช้ Desktop เมื่อต้องเข้าถึง local file / browser / computer</td></tr>
-    <tr><td><b>File access</b></td><td>full filesystem ตามสิทธิ์ user</td><td>เฉพาะ files / folders / connectors ที่อนุญาต</td></tr>
-    <tr><td><b>Execution</b></td><td>รันบนเครื่องด้วยสิทธิ์เต็มของ user</td><td>isolated VM (ปลอดภัยกว่าโดย default)</td></tr>
-    <tr><td><b>Autonomy</b></td><td>สูง ปรับได้ละเอียด</td><td>เลือกได้ระหว่าง Manual / Auto / Skip</td></tr>
-    <tr><td><b>การขยาย</b></td><td>MCP · skills · hooks · subagents (config ผ่านไฟล์)</td><td>connectors · plugins · skills (ผ่าน UI)</td></tr>
-    <tr><td><b>Scheduling</b></td><td>ต้องพึ่ง cron / CI ภายนอก</td><td>built-in <code>/schedule</code>; งาน local ยังต้องเชื่อม Desktop</td></tr>
+    <tr><td><b>Setup / environment</b></td><td>CLI / IDE / Desktop / web; เลือก Local, Remote หรือ SSH ตาม surface</td><td>Desktop / web / mobile; ต้องใช้ Desktop bridge เมื่อต้องเข้าถึง local files, browser หรือ computer</td></tr>
+    <tr><td><b>File access</b></td><td>ขึ้นกับ environment, permissions และ sandbox; local session ไม่ได้แปลว่า unrestricted เสมอ</td><td>local files เฉพาะ folder ที่เชื่อมไว้; account files และ connectors ตามสิทธิ์ที่อนุญาต</td></tr>
+    <tr><td><b>Execution</b></td><td>Local, Remote บน Anthropic cloud หรือ SSH; local Bash ตั้ง filesystem/network sandbox ได้</td><td>remote session รันใน isolated Anthropic environment; Desktop bridge ใช้เข้าถึง local resources และ tools ที่อนุญาตอาจทำ action จริง</td></tr>
+    <tr><td><b>Autonomy</b></td><td>ปรับผ่าน permission mode และ sandbox</td><td>เลือก Manual / Auto / Skip; action อ่อนไหวยังมีข้อกำหนดเฉพาะ</td></tr>
+    <tr><td><b>การขยาย</b></td><td>MCP · skills · hooks · subagents · plugins</td><td>connectors · skills · plugins · subagents · hooks</td></tr>
+    <tr><td><b>Scheduling</b></td><td>Routines (<code>/schedule</code>) · Desktop scheduled tasks · <code>/loop</code> · GitHub Actions</td><td>built-in <code>/schedule</code>; remote tasks ไม่ต้องเปิดเครื่อง แต่ local folder/app tasks ต้องให้เครื่อง awake และเปิด Desktop</td></tr>
   </table></div>
-  <div class="callout"><b class="tt">🧭 กฎง่ายๆ:</b> ไม่แน่ใจ → เริ่มที่ <b>Cowork</b> (ง่ายกว่า ปลอดภัยกว่า) แล้วค่อย "graduate" ไป Claude Code เมื่อต้องการ control ละเอียดขึ้น — และถ้า Cowork เริ่มชนกำแพงงานซับซ้อน นั่นคือสัญญาณให้ย้ายฝั่ง</div>
+  <div class="callout"><b class="tt">🧭 เลือกจากที่งานอยู่:</b> งานแก้ code/repo → <b>Claude Code</b>; งาน knowledge work ข้าม files/apps เพื่อสร้าง deliverable → <b>Cowork</b>. ความปลอดภัยขึ้นกับข้อมูล, tools และ permissions ที่ให้ ไม่ใช่ชื่อ product — ตรวจผลลัพธ์และ action ที่มีผลจริงเสมอ</div>
 </section>
 
 <!-- ===== S23 PRINCIPLES ===== -->
@@ -1126,9 +1118,9 @@ Export it to PDF and attach to my 2PM calendar invite.</pre>
   <h2>🎓 หลัก Prompting 6 ข้อ ใช้ได้ทั้งสองฝั่ง</h2>
   <ul class="tick">
     <li><b>1. ชัดเจน ตรง ละเอียด</b> — คิดว่า Claude คือ intern เก่งมากแต่เพิ่งมาวันแรก: ให้บริบท เป้าหมาย และข้อจำกัดครบ</li>
-    <li><b>2. ให้ตัวอย่าง (few-shot)</b> — แนบ 2–5 ตัวอย่าง input/output ที่ดี ครอบด้วย tag อย่าง <code>&lt;example&gt;</code> เพิ่มความแม่นยำชัดเจน</li>
-    <li><b>3. ใช้ XML tags แยกส่วน</b> — <code>&lt;instructions&gt;</code> <code>&lt;context&gt;</code> <code>&lt;data&gt;</code> ช่วยให้ไม่ปนกัน (Claude ถูก fine-tune ให้สนใจ tags เป็นพิเศษ)</li>
-    <li><b>4. ให้คิดทีละขั้น</b> — งานที่ต้อง reasoning ให้บอก "think step by step ก่อนตอบ"</li>
+    <li><b>2. ให้ตัวอย่าง (few-shot)</b> — แนบ 3–5 ตัวอย่าง input/output ที่ relevant, diverse และ structured; ครอบด้วย <code>&lt;example&gt;</code> เพื่อแยกจาก instructions</li>
+    <li><b>3. ใช้ XML tags แยกส่วน</b> — <code>&lt;instructions&gt;</code> <code>&lt;context&gt;</code> <code>&lt;data&gt;</code> ช่วยให้ Claude parse prompt ที่มีหลายส่วนได้ชัดขึ้น</li>
+    <li><b>4. ขอ reasoning แบบกว้าง + ให้ self-check</b> — ใช้คำอย่าง “พิจารณาให้รอบด้าน” และ “ก่อนจบให้ verify กับเกณฑ์นี้” ก่อนสั่งขั้นคิดตายตัว; manual step-by-step เป็น fallback เมื่อ thinking ปิดอยู่</li>
     <li><b>5. ระบุ output format</b> — JSON / ตาราง / ความยาว / ภาษา อย่าให้เดา</li>
     <li><b>6. ทดสอบและ iterate</b> — prompt ที่ดีเกิดจากการลองและปรับ ไม่ใช่เขียนครั้งเดียวเป๊ะ</li>
   </ul>
@@ -1167,19 +1159,22 @@ Export it to PDF and attach to my 2PM calendar invite.</pre>
   <ul class="tick">
     <li>แก้ Claude เรื่องเดิมเกิน 2 ครั้ง → <code>/clear</code> + เขียน prompt ใหม่</li>
     <li>CLAUDE.md ยาวจนกฎถูกเมิน → ตัดทิ้ง / แปลงเป็น hook</li>
-    <li>Cowork ชนกำแพงงานซับซ้อน → ย้ายไป Claude Code</li>
+    <li>งานเปลี่ยนเป็นการแก้ repo, branch, tests หรือ build → ย้ายไป Claude Code</li>
     <li>usage limit หมดเร็ว → batch งานเข้าด้วยกัน + ใช้ Chat กับงานง่าย</li>
   </ul>
 </section>
 
 <footer>
   <h3>📚 แหล่งอ้างอิงหลัก (official)</h3>
-  <p><a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Models overview</a> · <a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">Claude Code model configuration</a> · <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">Get started with Claude Cowork</a> · <a href="https://claude.com/resources/tutorials/customize-claude-cowork" target="_blank" rel="noopener noreferrer">Customize Claude Cowork</a> · <a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely" target="_blank" rel="noopener noreferrer">Use Claude Cowork safely</a></p>
+  <p><b>เลือกวิธีทำงาน:</b> <a href="https://claude.com/resources/tutorials/choosing-between-claude-cowork-or-chat" target="_blank" rel="noopener noreferrer">Choosing between Cowork or Chat</a> · <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer">Claude Code overview</a></p>
+  <p><b>Models &amp; prompting:</b> <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Models overview</a> · <a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">Claude Code model configuration</a> · <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings" target="_blank" rel="noopener noreferrer">Claude app model &amp; effort settings</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/effort" target="_blank" rel="noopener noreferrer">API effort</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener noreferrer">Prompting best practices</a></p>
+  <p><b>Claude Code:</b> <a href="https://code.claude.com/docs/en/installation" target="_blank" rel="noopener noreferrer">Installation &amp; authentication</a> · <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">CLAUDE.md &amp; memory</a> · <a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer">Permissions</a> · <a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener noreferrer">Sandboxing</a> · <a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener noreferrer">Hooks</a> · <a href="https://code.claude.com/docs/en/plugins" target="_blank" rel="noopener noreferrer">Plugins</a> · <a href="https://code.claude.com/docs/en/scheduled-tasks" target="_blank" rel="noopener noreferrer">Scheduled tasks</a> · <a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener noreferrer">Headless &amp; bare mode</a></p>
+  <p><b>Claude Cowork:</b> <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">Get started</a> · <a href="https://claude.com/resources/tutorials/customize-claude-cowork" target="_blank" rel="noopener noreferrer">Instructions &amp; customization</a> · <a href="https://support.claude.com/en/articles/14546867-set-organization-instructions" target="_blank" rel="noopener noreferrer">Organization instructions</a> · <a href="https://claude.com/blog/best-practices-for-getting-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">Best-practice examples</a> · <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener noreferrer">Skills</a> · <a href="https://support.claude.com/en/articles/13837440-use-plugins-in-claude" target="_blank" rel="noopener noreferrer">Plugins</a> · <a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork" target="_blank" rel="noopener noreferrer">Scheduled tasks</a> · <a href="https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork" target="_blank" rel="noopener noreferrer">Dispatch</a> · <a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely" target="_blank" rel="noopener noreferrer">Safety</a></p>
   <a class="github-link" href="https://github.com/SuphakornP/claude-best-practices/" target="_blank" rel="noopener noreferrer" aria-label="เปิด GitHub project SuphakornP/claude-best-practices">
     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.67 0 8.2c0 3.62 2.29 6.69 5.47 7.78.4.08.55-.18.55-.4l-.01-1.52c-2.23.5-2.7-.97-2.7-.97-.36-.94-.89-1.19-.89-1.19-.73-.51.06-.5.06-.5.8.06 1.22.84 1.22.84.72 1.25 1.87.89 2.33.68.07-.53.28-.89.51-1.1-1.78-.21-3.64-.91-3.64-4.04 0-.89.31-1.62.82-2.19-.08-.21-.36-1.04.08-2.16 0 0 .67-.22 2.2.84A7.45 7.45 0 0 1 8 4c.68 0 1.36.09 2 .27 1.53-1.06 2.2-.84 2.2-.84.44 1.12.16 1.95.08 2.16.51.57.82 1.3.82 2.19 0 3.14-1.87 3.83-3.65 4.03.29.26.55.76.55 1.53l-.01 2.24c0 .22.15.48.55.4A8.18 8.18 0 0 0 16 8.2C16 3.67 12.42 0 8 0Z"/></svg>
     <span>SuphakornP/claude-best-practices</span>
   </a>
-  <p style="margin-top:10px"><b>หมายเหตุ:</b> ตรวจสอบข้อมูลล่าสุด 12 ก.ค. 2026 — Cowork เปิดใช้ทั่วไปใน paid plans แล้ว ส่วน remote session และ web/mobile ยังเป็น beta/ทยอยเปิดใช้ · ตัวเลข adoption มาจาก third-party · prompt injection ป้องกันได้ไม่ 100% ผู้ใช้ต้องใช้ judgment และตรวจ docs ทางการก่อนใช้ใน production</p>
+  <p style="margin-top:10px"><b>หมายเหตุ:</b> ตรวจสอบกับเอกสารทางการล่าสุด 12 ก.ค. 2026 — Cowork เปิดใช้ใน paid plans ส่วน remote session และ web/mobile ยังเป็น beta/ทยอยเปิดใช้ · prompt injection ป้องกันได้ไม่ 100% ผู้ใช้ต้องใช้ judgment, จำกัด permissions และตรวจผลก่อนใช้ใน production</p>
 </footer>
 </main>
 </div>
@@ -1193,7 +1188,7 @@ Export it to PDF and attach to my 2PM calendar invite.</pre>
     <div class="rail-group g-intro"><span class="dot i"></span>Start here</div>
     <a class="nav" data-track="intro" href="#overview">🧭 Three-tool overview</a>
     <a class="nav" data-track="intro" href="#decide">🤔 Which tool should I use?</a>
-    <a class="nav" data-track="intro" href="#stats">📊 Adoption signals</a>
+    <a class="nav" data-track="intro" href="#tool-fit">🧭 Working-mode fit</a>
     <div class="rail-group g-code"><span class="dot c"></span>Claude Code — Dev</div>
     <a class="nav" data-track="code" href="#setup">🚀 Install &amp; first run</a>
     <a class="nav" data-track="code" href="#models">🎛️ Model &amp; Effort</a>
@@ -1202,7 +1197,7 @@ Export it to PDF and attach to my 2PM calendar invite.</pre>
     <a class="nav" data-track="code" href="#context">🧹 Context management</a>
     <a class="nav" data-track="code" href="#perms">🔐 Permissions &amp; Safety</a>
     <a class="nav" data-track="code" href="#mcp">🔌 MCP Servers</a>
-    <a class="nav" data-track="code" href="#power">⚡ Skills · Hooks · Subagents</a>
+    <a class="nav" data-track="code" href="#power">⚡ Skills · Hooks · Plugins</a>
     <a class="nav" data-track="code" href="#scale">🤹 Headless &amp; Multi-Claude</a>
     <a class="nav" data-track="code" href="#prompts-code">💬 Prompt: Before → After</a>
     <a class="nav" data-track="code" href="#pitfalls">⚠️ Common pitfalls</a>
@@ -1245,18 +1240,19 @@ Export it to PDF and attach to my 2PM calendar invite.</pre>
 
 <header class="hero">
   <h1>Best Practices Guide<br><span class="hl-c">Claude Code</span> × <span class="hl-w">Claude Cowork</span></h1>
-  <p class="lead">A review and training reference for <b>developers</b> using Claude Code and <b>knowledge workers</b> using Claude Cowork. Both run on the same agentic foundation, but they put that power in different hands. Use the controls above to focus the material for the audience you are teaching.</p>
+  <p class="lead">Claude offers three ways of working for different situations: use <b>Chat</b> to think and refine an answer turn by turn, <b>Cowork</b> to delegate multi-step work across files and tools, and <b>Claude Code</b> when the work lives in a codebase, Git, or terminal. Choose the working mode first, then tune the model and effort.</p>
   <div class="hero-chips">
-    <span class="chip">🗓️ Updated <b>Jul 2026</b></span>
-    <span class="chip">🧩 Shared foundation: <b>Agentic architecture</b></span>
-    <span class="chip">📈 Claude Code = most-loved AI coding tool <b>46%</b>*</span>
+    <span class="chip">🗓️ Verified <b>Jul 2026</b></span>
+    <span class="chip">💬 Chat · <b>Collaborate</b></span>
+    <span class="chip">🧑‍💼 Cowork · <b>Delegate</b></span>
+    <span class="chip">🧑‍💻 Code · <b>Build in the repo</b></span>
   </div>
 </header>
 
 <section id="overview" data-track="intro">
   <span class="eyebrow t-intro">🧭 Overview</span>
-  <h2>🧭 One Claude family, three tools — the difference is the output</h2>
-  <p>The fastest way to choose is to ask what you want at the end. Use Chat for <b>thinking and answers</b>, Cowork for <b>files and deliverables</b>, and Claude Code for <b>changes inside a codebase</b>.</p>
+  <h2>🧭 One Claude family, three ways of working</h2>
+  <p>Choose by the <b>working style and where the work lives</b>: use Chat for turn-by-turn thinking, Cowork for delegated work across files and tools, and Claude Code for work in a codebase, Git, or terminal.</p>
   <div class="grid3">
     <div class="card tool-card tc-chat"><span class="ico">💬</span><h3>Claude (Chat)</h3><p>Bring work to Claude: Q&amp;A, brainstorming, drafting, and explaining ideas.</p><span class="out">output → ideas / answers</span></div>
     <div class="card tool-card tc-code"><span class="ico">🧑‍💻</span><h3>Claude Code</h3><p>An agentic coding tool in terminal, IDE, desktop, or Code tab. It reads files, runs commands, edits code, and can commit.</p><span class="out">output → code / PR in repo</span></div>
@@ -1268,58 +1264,51 @@ Export it to PDF and attach to my 2PM calendar invite.</pre>
 <section id="decide" data-track="intro">
   <span class="eyebrow t-intro">🤔 Decision Helper</span>
   <h2>🤔 Which tool and model should I use? Answer 2–3 terminal questions</h2>
-  <p>Click the answers. The guide recommends the right <b>tool</b>; when the answer is Cowork, it asks one more question to recommend <b>model + effort</b>.</p>
+  <p>Click the answers. The helper turns Anthropic's published guidance into a practical recommendation. For Cowork, it also suggests a <b>model</b> and <b>effort when that model supports it</b>.</p>
   <div class="term" id="quiz">
     <div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">claude — tool-picker session</span></div>
     <pre id="q-log"><span class="g">$</span> ./pick-tool.sh
-<span class="c"># The right tool depends on where the work lives and what output you need.</span>
+<span class="c"># Choose by where the work lives, how you want to work, and the result you need.</span>
 </pre>
     <div class="q-opts" id="q-opts"></div>
     <div class="q-result" id="q-result" role="status"></div>
   </div>
-  <p class="small muted">📌 Printable rule: codebase/git/terminal → <b>Claude Code</b> · file output / many inputs / recurring work → <b>Cowork</b> · Q&amp;A or brainstorming → <b>Chat</b> · Cowork model: light work → <b>Haiku 4.5 / Sonnet 5</b> · standard work → <b>Sonnet 5 / default</b> · heavy or long work → <b>Opus 4.8 / Fable 5</b>.</p>
+  <p class="small muted">📌 Guide shorthand: codebase/Git/terminal → <b>Claude Code</b> · a clear deliverable or action that is multi-step, multi-source, or crosses files/tools → <b>Cowork</b> · one-off questions, brainstorming, or an unclear goal → <b>Chat</b> · for light Cowork tasks use <b>Haiku 4.5</b> or <b>Sonnet 5</b>.</p>
 </section>
 
-<section id="stats" data-track="intro">
-  <span class="eyebrow t-intro">📊 Adoption</span>
-  <h2>📊 Signals to frame the training</h2>
-  <div class="card">
-    <h3 style="margin-top:0">"Most loved" AI coding tool among developers</h3>
-    <div class="chart" aria-label="Survey of most-loved AI coding tools">
-      <div class="row"><span class="name">Claude Code</span><span class="track"><span class="fill f-code" data-w="46"></span></span><span class="val">46%</span></div>
-      <div class="row"><span class="name">Cursor</span><span class="track"><span class="fill f-grey" data-w="19"></span></span><span class="val">19%</span></div>
-      <div class="row"><span class="name">GitHub Copilot</span><span class="track"><span class="fill f-grey" data-w="9"></span></span><span class="val">9%</span></div>
-    </div>
-    <p class="chart-src">Source: Pragmatic Engineer Survey, Feb 2026, about 15,000 developers.</p>
-  </div>
-  <div class="card">
-    <h3 style="margin-top:0">Enterprise AI coding market share</h3>
-    <div class="chart" aria-label="Enterprise AI coding market share">
-      <div class="row"><span class="name">Anthropic</span><span class="track"><span class="fill f-code" data-w="54"></span></span><span class="val">~54%</span></div>
-      <div class="row"><span class="name">OpenAI</span><span class="track"><span class="fill f-grey" data-w="21"></span></span><span class="val">~21%</span></div>
-    </div>
-    <p class="chart-src">Source: Menlo Ventures, Dec 2025, up from about 42% six months earlier.</p>
-  </div>
-  <p class="small muted">* These are third-party surveys and analytics, not official Anthropic numbers. Use them to explain market direction, not as product claims.</p>
+<section id="tool-fit" data-track="intro">
+  <span class="eyebrow t-intro">🧭 Official Decision Framework</span>
+  <h2>Start with how you want to work</h2>
+  <p>Anthropic's current guidance separates these tools by working style, not by which one is “more capable.” Chat is turn-by-turn collaboration, Cowork is delegated work that returns a finished result, and Claude Code is an agent for the software development lifecycle.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Dimension</th><th>Claude Chat</th><th>Claude Cowork</th><th>Claude Code</th></tr>
+    <tr><td><b>Working style</b></td><td>You steer each turn</td><td>Describe the outcome and review what comes back</td><td>Delegate work in a repo and review diffs/tests</td></tr>
+    <tr><td><b>Best fit</b></td><td>One-off questions, brainstorming, drafting, unclear goals</td><td>Clear deliverables or actions; multi-step, multi-source, long-running work</td><td>Codebase, Git, terminal, builds, tests, debugging, PRs</td></tr>
+    <tr><td><b>Primary context</b></td><td>Conversation text and attached files</td><td>Files, folders, connectors, browser, and apps</td><td>Repositories, branches, commands, and development tools</td></tr>
+    <tr><td><b>Typical result</b></td><td>Answer, draft, or idea</td><td>Finished file or completed action</td><td>Code change, commit, or pull request</td></tr>
+  </table></div>
+  <div class="callout"><b class="tt">🧭 Guide shorthand:</b> unclear goal → start in Chat · multi-step work across files or tools → move to Cowork · repo, tests, or branch control → use Claude Code</div>
+  <p class="small muted">Based on <a href="https://claude.com/resources/tutorials/choosing-between-claude-cowork-or-chat" target="_blank" rel="noopener noreferrer">Choosing between Claude Cowork or Chat</a> and the <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer">Claude Code documentation</a>.</p>
 </section>
 
 <section id="setup" data-track="code">
   <span class="eyebrow t-code">🧑‍💻 Claude Code · 01</span>
   <h2>🚀 Install &amp; first run</h2>
-  <p><b>Requirements:</b> macOS 13+ / Linux (Ubuntu 20.04+) / Windows 10+, 4GB+ RAM, Node.js 18+ only when installing through npm, and a paid plan (Pro / Max / Team / Enterprise). Free plans cannot use Claude Code.</p>
+  <p><b>Requirements:</b> macOS 13+; Windows 10 1809+ or Server 2019+; Ubuntu 20.04+, Debian 10+, or Alpine 3.19+; and 4GB+ RAM. The native installer does not require Node.js. Since Claude Code v2.1.198, the npm package requires Node.js 22+. Use a Pro, Max, Team, Enterprise, or Console account, or a supported provider such as Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry. The free Claude.ai plan does not include Claude Code.</p>
   <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">install.sh — install Claude Code</span><button class="copy-btn" type="button">Copy</button></div>
   <pre><span class="c"># Option 1: Native installer (recommended: no Node.js required, auto-update)</span>
 curl -fsSL https://claude.ai/install.sh | bash        <span class="c"># macOS / Linux</span>
 irm https://claude.ai/install.ps1 | iex               <span class="c"># Windows PowerShell</span>
 
-<span class="c"># Option 2: npm (when you need to pin a version)</span>
+<span class="c"># Option 2: npm (alternative; requires Node.js 22+)</span>
 npm install -g @anthropic-ai/claude-code
+<span class="c"># To pin: npm install -g @anthropic-ai/claude-code@&lt;version&gt;</span>
 <span class="c"># Do not use sudo npm install -g; it creates permission problems.</span>
 
 <span class="c"># Verify and start the first session</span>
 claude --version
 claude doctor          <span class="c"># diagnose environment issues</span>
-cd your-project &amp;&amp; claude   <span class="c"># first run opens a browser login</span></pre></div>
+cd your-project &amp;&amp; claude   <span class="c"># follow your account/provider authentication flow</span></pre></div>
   <div class="callout c-code"><b class="tt">💡 Tip:</b> Always launch <code>claude</code> from the project root so Claude can see CLAUDE.md and the full repo structure. The same pattern works in terminal, VS Code / JetBrains extensions, Claude Desktop Code tab with visual diff, and remote control from mobile.</div>
 </section>
 
@@ -1342,7 +1331,7 @@ cd your-project &amp;&amp; claude   <span class="c"># first run opens a browser 
     <li><code>opusplan</code> is hybrid mode: <b>plan with Opus, execute with Sonnet</b>.</li>
     <li>Fable 5, Sonnet 5, and Opus 4.8 use 1M context on the Anthropic API. The <code>[1m]</code> aliases remain relevant for some plans, providers, and gateways.</li>
     <li><code>best</code> means Fable 5 when your organization has access, otherwise latest Opus. Visibility depends on plan, provider, and admin policy.</li>
-    <li>If Fable 5's safety classifier flags a request, especially offensive cybersecurity or biology work, it routes to Opus 4.8. This is model routing, not an account flag.</li>
+    <li>With automatic switching enabled (the default; configurable in <code>/config</code>) and both models identifiable, requests flagged by Fable 5's safety classifier—especially offensive cybersecurity or biology work—route to Opus 4.8. If the allowlist blocks the fallback target, the request is refused instead. This is model routing, not an account flag.</li>
   </ul>
   <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">model — all setup paths</span><button class="copy-btn" type="button">Copy</button></div>
   <pre><span class="c"># Update first: Sonnet 5 requires Claude Code v2.1.197+</span>
@@ -1358,9 +1347,11 @@ claude update
 <span class="c"># Launch-time setting for this session</span>
 claude --model claude-sonnet-5 --effort high
 
-<span class="c"># Persistent defaults via env var or settings.json</span>
+<span class="c"># Environment override for the session launched from this environment</span>
 export ANTHROPIC_MODEL="claude-opus-4-8"
-<span class="c"># .claude/settings.json → { "model": "opus", "effortLevel": "high" }</span></pre></div>
+<span class="c"># Persistent defaults via settings (effortLevel accepts low–xhigh)</span>
+<span class="c"># .claude/settings.json → { "model": "opus", "effortLevel": "high" }</span>
+<span class="c"># CLAUDE_CODE_EFFORT_LEVEL takes precedence over every other method</span></pre></div>
   <h3>⚡ Lever 2: effort ladder</h3>
   <div class="pipe">
     <div class="step"><span class="n">1</span><h4>🌱 low</h4><p>Fast pattern matching for routine work; stretches limits farthest.</p></div>
@@ -1373,7 +1364,7 @@ export ANTHROPIC_MODEL="claude-opus-4-8"
   <h3>🎯 Cheat sheet</h3>
   <div class="tbl-wrap"><table>
     <tr><th>Work</th><th>Model</th><th>Effort</th></tr>
-    <tr><td>typo / rename / format / lookup</td><td>Haiku</td><td>low</td></tr>
+    <tr><td>typo / rename / format / lookup</td><td>Haiku 4.5</td><td>— (Effort not supported)</td></tr>
     <tr><td>normal feature / typical bugfix</td><td>Sonnet 5</td><td>medium–high (default: high)</td></tr>
     <tr><td>hard debugging / multi-file refactor</td><td>Opus 4.8</td><td>high</td></tr>
     <tr><td>heavy agentic work</td><td>Opus 4.8</td><td>xhigh</td></tr>
@@ -1382,14 +1373,13 @@ export ANTHROPIC_MODEL="claude-opus-4-8"
     <tr><td>large plan, straightforward execution</td><td colspan="2"><code>/model opusplan</code> — Opus plans, Sonnet executes</td></tr>
   </table></div>
   <h3>🤖 Route subagents and skills automatically</h3>
-  <p>Set model and effort in frontmatter to override the session only while that subagent or skill is active.</p>
+  <p>Set a model in frontmatter and add effort only for models that support it. <code>CLAUDE_CODE_EFFORT_LEVEL</code> has higher precedence than frontmatter.</p>
   <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/agents/ — route the right work automatically</span><button class="copy-btn" type="button">Copy</button></div>
   <pre><span class="c"># explorer.md — file-heavy exploration, use the fast model</span>
 ---
 name: repo-explorer
 description: Quickly find files and read repo structure
 model: haiku
-effort: low
 ---
 
 <span class="c"># reviewer.md — deep review, use the stronger model</span>
@@ -1402,7 +1392,7 @@ effort: xhigh
   <h3>💭 What about "ultrathink"?</h3>
   <p><b>Fable 5, Sonnet 5, and Opus 4.7+</b> always use adaptive reasoning in Claude Code. Effort is the main lever. The remaining special keyword is <code>ultrathink</code>, which asks for deeper thinking on that turn only without changing session effort. Phrases such as <code>think</code>, <code>think hard</code>, and <code>think harder</code> are normal text.</p>
   <div class="callout c-warn"><b class="tt">⚠️ Higher effort is not always better:</b> simple work can be overthought. Start with default, then raise effort only when answers are too shallow.</div>
-  <div class="callout c-cw"><b class="tt">🧑‍💼 Cowork can choose too:</b> use the model picker beside the input to choose Haiku 4.5 / Sonnet 5 / Opus 4.8 / Fable 5 and adjust Effort where your plan and admin allow it. Start with Sonnet 5 or default, then move up only when the work needs more depth.</div>
+  <div class="callout c-cw"><b class="tt">🧑‍💼 Cowork can choose too:</b> use the model picker and adjust Effort only when the UI offers it. The current Help Center lists Effort for Opus 4.8 (plus Opus 4.7/4.6 and Sonnet 4.6), not Haiku 4.5, Sonnet 5, or Fable 5.</div>
 </section>
 
 <section id="claudemd" data-track="code">
@@ -1422,11 +1412,11 @@ effort: xhigh
     <tr><th>✅ Include</th><th>❌ Avoid</th></tr>
     <tr><td class="ok">Commands Claude cannot infer</td><td class="no">Facts visible from reading code</td></tr>
     <tr><td class="ok">Project-specific code style</td><td class="no">Generic conventions models already know</td></tr>
-    <tr><td class="ok">How to run tests and which runner is used</td><td class="no">Long API docs; link or import them instead</td></tr>
+    <tr><td class="ok">How to run tests and which runner is used</td><td class="no">Long API docs; use a skill/path-scoped rule or open them on demand</td></tr>
     <tr><td class="ok">Repository etiquette: branches, PRs, commits</td><td class="no">Information that changes often</td></tr>
     <tr><td class="ok">Architecture and project quirks</td><td class="no">File-by-file descriptions</td></tr>
   </table></div>
-  <div class="callout c-code"><b class="tt">🥇 Golden rule:</b> ask of every line, <i>"Would Claude make a mistake if this line disappeared?"</i> If not, delete it. Keep it under roughly 200–300 lines where possible. Use <code>@path/to/file.md</code> to import longer references.</div>
+  <div class="callout c-code"><b class="tt">🥇 Golden rule:</b> target fewer than 200 lines per CLAUDE.md file and remove contradictions. Files at every level are concatenated; more-specific files do not deterministically override broader ones. <code>@path/to/file.md</code> organizes content, but imports still load fully at session start. Put task-specific material in a skill or path-scoped rule.</div>
   <h3>📄 Starter example</h3>
   <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">CLAUDE.md — Next.js project example</span><button class="copy-btn" type="button">Copy</button></div>
   <pre># Project: ShopFront
@@ -1496,24 +1486,25 @@ fix the top 3 differences, then repeat until it looks close.</pre></div>
   <h2>🔐 Permissions &amp; Safety</h2>
   <p>By default, Claude Code asks before actions that change your system: writing files, running bash, or calling tools. You can reduce repeated confirmations in three ways:</p>
   <ul class="tick">
-    <li><b>Auto mode</b> — classifier blocks only risky commands: <code>claude --permission-mode auto</code>.</li>
-    <li><b>Allowlist</b> — permanently allow known-safe commands like <code>npm run lint</code> or <code>git commit</code> through <code>/permissions</code>.</li>
-    <li><b>Sandbox</b> — <code>/sandbox</code> uses OS-level boundaries for untrusted work.</li>
+    <li><b>Auto mode (research preview)</b> — a classifier reviews actions before execution and blocks scope escalation or risky behavior. Availability is gated by version, plan, admin, model, and provider, and it is not a substitute for review on sensitive work: <code>claude --permission-mode auto</code>.</li>
+    <li><b>Allowlist</b> — approve only reviewed tools and commands through <code>/permissions</code>.</li>
+    <li><b>Sandbox</b> — apply OS-level filesystem and network boundaries to Bash subprocesses on macOS, Linux, and WSL2. Native Windows is not supported yet.</li>
   </ul>
-  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/settings.json — deny rules for secrets</span><button class="copy-btn" type="button">Copy</button></div>
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/settings.json — deny direct file reads from secrets</span><button class="copy-btn" type="button">Copy</button></div>
   <pre>{
   "permissions": {
     "allow": ["Bash(npm run lint)", "Bash(npm run test:*)", "Bash(git commit *)"],
-    "deny":  ["Read(./.env)", "Read(./.env.*)", "Read(./secrets/**)"]
+    "deny":  ["Read(/.env)", "Read(/.env.*)", "Read(/secrets/**)"]
   }
 }</pre></div>
+  <div class="callout c-warn"><b class="tt">🔐 Important boundary:</b> In project settings, a single leading <code>/</code> anchors a path to the project root, while <code>./</code> anchors it to the current working directory. <code>Read</code>/<code>Edit</code> deny rules cover built-in file tools and recognized Bash file commands such as <code>cat</code>, <code>head</code>, <code>tail</code>, and <code>sed</code>. They do not cover arbitrary subprocesses such as Python or Node scripts that open files themselves. For OS-level protection, enable the sandbox and use <code>filesystem.denyRead</code> or credential protection, then restrict network egress as needed.</div>
   <div class="callout c-warn"><b class="tt">⛔ Avoid the habit:</b> use <code>--dangerously-skip-permissions</code> only inside a narrow sandbox or container. Keep Claude Code updated.</div>
 </section>
 
 <section id="mcp" data-track="code">
   <span class="eyebrow t-code">🧑‍💻 Claude Code · 07</span>
   <h2>🔌 MCP Servers — connect Claude to external tools</h2>
-  <p>MCP (Model Context Protocol) is Anthropic's open standard for connecting Claude to tools, databases, and APIs.</p>
+  <p>MCP (Model Context Protocol) is an open standard for connecting Claude Code to tools, databases, and APIs.</p>
   <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">mcp — common commands</span><button class="copy-btn" type="button">Copy</button></div>
   <pre><span class="c"># Add a remote HTTP server</span>
 claude mcp add --transport http sentry https://mcp.sentry.dev/mcp
@@ -1531,45 +1522,47 @@ claude mcp get sentry  <span class="c"># inspect one server</span>
     <tr><td><code>project</code></td><td>.mcp.json</td><td>Team-shared setup committed to git ✅</td></tr>
     <tr><td><code>user</code></td><td>machine-level config</td><td>All your projects</td></tr>
   </table></div>
-  <p class="small">Popular servers: <code>GitHub</code> <code>Playwright</code> <code>Sentry</code> <code>PostgreSQL</code> <code>Figma</code> <code>Context7</code>. Install only from trusted sources.</p>
+  <p class="small">Ecosystem examples: <code>GitHub</code> <code>Playwright</code> <code>Sentry</code> <code>PostgreSQL</code> <code>Figma</code> <code>Context7</code>. These names are not an Anthropic endorsement. Verify the publisher, package, configuration, and requested permissions, especially for project-scoped <code>.mcp.json</code>.</p>
 </section>
 
 <section id="power" data-track="code">
   <span class="eyebrow t-code">🧑‍💻 Claude Code · 08</span>
-  <h2>⚡ Power Tools: Skills · Slash Commands · Hooks · Subagents</h2>
-  <p>Four extension mechanisms. Use the tabs to compare what each one is for.</p>
+  <h2>⚡ Power Tools: Skills · Slash Commands · Hooks · Subagents · Plugins</h2>
+  <p>Five extension mechanisms. Use the tabs to compare what each one is for.</p>
   <div class="tabs" id="power-tabs">
     <div class="tab-btns" role="tablist">
       <button role="tab" aria-selected="true" data-pane="p-skill">🧠 Skills</button>
       <button role="tab" aria-selected="false" data-pane="p-cmd">⌨️ Slash Commands</button>
       <button role="tab" aria-selected="false" data-pane="p-hook">🪝 Hooks</button>
       <button role="tab" aria-selected="false" data-pane="p-sub">🤖 Subagents</button>
+      <button role="tab" aria-selected="false" data-pane="p-plugin">🧩 Plugins</button>
     </div>
     <div class="tab-pane show" id="p-skill"><p><b>Skills = knowledge Claude can pick up automatically</b> when the task matches the description. A skill folder can include instructions, scripts, and assets. Start at <code>.claude/skills/&lt;name&gt;/SKILL.md</code>.</p><div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/skills/release-notes/SKILL.md</span><button class="copy-btn" type="button">Copy</button></div><pre>---
 name: release-notes
-description: Create release notes from git log between two tags
+description: Create release notes from a supplied tag through HEAD
+argument-hint: "&lt;previous-tag&gt;"
 ---
 # Release Notes Generator
-1. Run `git log --oneline {{prev_tag}}..HEAD`
+1. Run `git log --oneline $0..HEAD`
 2. Group commits into Features / Fixes / Breaking Changes
 3. Write readable notes instead of copying raw commit messages
 4. Save as RELEASE_NOTES.md</pre></div></div>
-    <div class="tab-pane" id="p-cmd"><p><b>Slash commands = shortcuts you call manually</b>. They live in <code>.claude/commands/</code>, accept <code>$ARGUMENTS</code> or <code>$1 $2</code>, and can restrict tools in frontmatter.</p><div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/commands/security-scan.md → /security-scan</span><button class="copy-btn" type="button">Copy</button></div><pre>---
+    <div class="tab-pane" id="p-cmd"><p><b>Slash commands = shortcuts you call manually</b>. They live in <code>.claude/commands/</code>, accept <code>$ARGUMENTS</code> or zero-based positional arguments such as <code>$0 $1</code>, and can restrict tools in frontmatter.</p><div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/commands/security-scan.md → /security-scan</span><button class="copy-btn" type="button">Copy</button></div><pre>---
 allowed-tools: Read, Grep, Glob
 description: Scan a codebase for security vulnerabilities
 ---
 Analyze the codebase for SQL injection, XSS,
 exposed credentials, and auth flaws. Focus: $ARGUMENTS</pre></div></div>
-    <div class="tab-pane" id="p-hook"><p><b>Hooks = deterministic rules</b>. They always run, unlike advisory text in CLAUDE.md. Use them for work that must happen every time, such as formatting after edits.</p><div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/settings.json — lint after edit</span><button class="copy-btn" type="button">Copy</button></div><pre>{
+    <div class="tab-pane" id="p-hook"><p><b>Hooks are deterministic event handlers.</b> Unlike advisory CLAUDE.md text, they run at configured events. Command hooks receive event data as JSON on stdin; this example requires <code>jq</code>.</p><div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/settings.json — lint after edit</span><button class="copy-btn" type="button">Copy</button></div><pre>{
   "hooks": {
     "PostToolUse": [{
       "matcher": "Edit|Write",
       "hooks": [{ "type": "command",
-                  "command": "npx eslint --fix \"$CLAUDE_FILE_PATHS\"" }]
+                  "command": "file=$(jq -r '.tool_input.file_path // empty'); [ -n \"$file\" ] &amp;&amp; npx eslint --fix -- \"$file\"" }]
     }]
   }
 }</pre></div></div>
-    <div class="tab-pane" id="p-sub"><p><b>Subagents = helpers with separate context</b>. They are useful for file-heavy exploration and review because they do not crowd the main session context.</p><div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/agents/security-reviewer.md</span><button class="copy-btn" type="button">Copy</button></div><pre>---
+    <div class="tab-pane" id="p-sub"><p><b>Subagents = helpers with separate context</b>. They reduce main-session context pressure for file-heavy exploration and review, while the returned result or summary still enters the main context.</p><div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">.claude/agents/security-reviewer.md</span><button class="copy-btn" type="button">Copy</button></div><pre>---
 name: security-reviewer
 description: Reviews code for security vulnerabilities
 tools: Read, Grep, Glob, Bash
@@ -1577,6 +1570,7 @@ model: opus
 ---
 Review injection risks, auth flaws, and exposed secrets.
 Return specific file and line references.</pre></div></div>
+    <div class="tab-pane" id="p-plugin"><p><b>Plugins are installable packages</b> that bundle skills, hooks, subagents, MCP servers, and LSP servers. Open <code>/plugin</code> to browse or install, and verify the publisher and source before granting access.</p></div>
   </div>
 </section>
 
@@ -1586,16 +1580,19 @@ Return specific file and line references.</pre></div></div>
   <h3>🤖 Headless for scripts and CI</h3>
   <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">headless — automation patterns</span><button class="copy-btn" type="button">Copy</button></div>
   <pre><span class="c"># One-shot question</span>
-claude -p "Explain what this project does"
+claude --bare -p "Explain what this project does"
 
 <span class="c"># JSON output for pipelines</span>
-claude -p "List all API endpoints" --output-format json
+claude --bare -p "List all API endpoints" --output-format json
 
 <span class="c"># Fan-out migration with limited permissions</span>
-for file in $(cat files.txt); do
-  claude -p "Migrate $file from React to Vue. Return OK or FAIL." \
+while IFS= read -r file || [ -n "$file" ]; do
+  claude --bare -p "Migrate $file from React to Vue. Return OK or FAIL." \
     --allowedTools "Edit,Bash(git commit *)"
-done</pre></div>
+done &lt; files.txt</pre></div>
+  <div class="callout c-code"><b class="tt">Recommended for CI and scripts:</b> use <code>--bare</code> so the run does not auto-discover machine-specific hooks, skills, plugins, MCP servers, auto memory, or CLAUDE.md. Pass required configuration explicitly. Authenticate with <code>ANTHROPIC_API_KEY</code> or an <code>apiKeyHelper</code> supplied through <code>--settings</code>.</div>
+  <h3>⏰ Scheduling in Claude Code</h3>
+  <p>Choose by environment: create cloud Routines with <code>/schedule</code> for work that runs without your machine, use Desktop scheduled tasks for local files and tools, and use <code>/loop</code> for polling inside an open session.</p>
   <h3>🌳 Git worktrees</h3>
   <p>A worktree is a separate working directory on its own branch while sharing the same history. Multiple Claude sessions can work without clobbering each other.</p>
   <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">2 terminals — 2 parallel jobs</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="c"># Terminal 1</span>
@@ -1604,7 +1601,7 @@ claude --worktree feature/payments
 claude --worktree fix/auth-bug</pre></div>
   <ul class="tick">
     <li><b>Writer/Reviewer pattern</b> — one Claude writes, another with fresh context reviews.</li>
-    <li>Use this for independent work that is longer than a few minutes. A practical ceiling is usually <b>2–4 sessions</b>.</li>
+    <li>Use this for independent work that is longer than a few minutes. There is no fixed session ceiling; scale only while the team can still review and integrate results. Use worktrees, <code>claude agents</code>, subagents, or agent teams to match the workflow.</li>
   </ul>
 </section>
 
@@ -1648,7 +1645,7 @@ run the tests after implementing.</div><div class="ba-why">💡 Expected input/o
     <div class="step"><span class="n">2</span><h4>🧩 Split subtasks</h4><p>Breaks large work into checkable pieces.</p></div>
     <div class="step"><span class="n">3</span><h4>🛡️ Isolated VM</h4><p>Code and shell run away from the main OS.</p></div>
     <div class="step"><span class="n">4</span><h4>🔀 Parallel streams</h4><p>Coordinates several workstreams at once.</p></div>
-    <div class="step"><span class="n">5</span><h4>📁 Delivers output</h4><p>Local work writes to folders; remote work offers preview/download in the session.</p></div>
+    <div class="step"><span class="n">5</span><h4>📁 Delivers output</h4><p>Files are available to preview or download in the session. When remote work needs a local folder, it can read and write through Claude Desktop only while the app is open and connected.</p></div>
   </div>
   <h3>🎚️ Permission modes</h3>
   <ul class="tick">
@@ -1694,9 +1691,10 @@ and a chart comparing Q1 and Q2.</div><div class="ba-why">💡 Give the goal, in
 then ask me as many clarifying questions as you have.</pre></div>
   <h3>🧭 Claude Cowork Instructions — set once, guide every task</h3>
   <p><b>Instructions</b> are standing rules Claude follows in the background: tone, output format, sources to check first, and conventions. Use native Instructions instead of a separate file.</p>
-  <p class="small muted">Based on <a href="https://claude.com/resources/tutorials/customize-claude-cowork" target="_blank" rel="noopener noreferrer">Customize Claude Cowork</a> and <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">Get started with Claude Cowork</a>.</p>
+  <p class="small muted">Based on <a href="https://claude.com/resources/tutorials/customize-claude-cowork" target="_blank" rel="noopener noreferrer">Customize Claude Cowork</a>, <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">Get started with Claude Cowork</a>, and <a href="https://support.claude.com/en/articles/14546867-set-organization-instructions" target="_blank" rel="noopener noreferrer">Set organization instructions</a>.</p>
   <div class="tbl-wrap"><table>
     <tr><th>Scope</th><th>Where to set it</th><th>Best for</th></tr>
+    <tr><td><b>Organization instructions</b> (Team / Enterprise)</td><td>Configured by an Admin, Owner, or Primary Owner in Organization settings</td><td>Applies to every conversation in the organization; works with individual instructions but takes precedence when they conflict.</td></tr>
     <tr><td><b>Global instructions</b></td><td>Claude Desktop → Settings → Cowork → Global instructions</td><td>Your role, language/tone, response format, and rules for every Cowork session.</td></tr>
     <tr><td><b>Project instructions</b></td><td>Open the Project → right panel → Instructions</td><td>Project terminology, source priority, definition of done, and project-only rules layered over global instructions.</td></tr>
     <tr><td><b>Folder instructions</b></td><td>Select a local folder in Claude Desktop</td><td>Context and constraints for that folder; Claude can help update them during a session.</td></tr>
@@ -1713,26 +1711,29 @@ Ask before sending email, posting, or taking any external action.</pre></div>
 <section id="cw-models" data-track="cowork">
   <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 04</span>
   <h2>🎚️ Model &amp; Effort in Cowork — for non-coders</h2>
-  <p>In Cowork, click the model name beside the input to choose from the models and effort levels your plan and admin allow. Use Haiku 4.5 or Sonnet 5 for light and daily work, Opus 4.8 for difficult reasoning, and reserve Fable 5 for the longest, hardest agentic tasks.</p>
+  <p>In Cowork, click the model name beside the input to choose a model and adjust <b>Effort</b> only when the UI offers it and your plan/admin allows it. The current Help Center lists Effort for Opus 4.8/4.7/4.6 and Sonnet 4.6; in this guide's main lineup, that means Opus 4.8 has the Effort selector while Haiku 4.5, Sonnet 5, and Fable 5 use their model defaults.</p>
   <div class="grid3">
-    <div class="card tool-card tc-chat"><span class="ico">🐇</span><h3>Light / repeated</h3><p>File organization, short summaries, daily schedules.</p><span class="out">Haiku 4.5 / Sonnet 5 · low/default</span></div>
-    <div class="card tool-card tc-cw"><span class="ico">⚖️</span><h3>Standard deliverables</h3><p>Reports, decks, sheets from several files.</p><span class="out">Sonnet 5 · default</span></div>
-    <div class="card tool-card tc-code"><span class="ico">🧠</span><h3>Heavy / long-running</h3><p>Many folders, connectors, and strategic analysis.</p><span class="out">Opus 4.8 / Fable 5 · high/xhigh</span></div>
+    <div class="card tool-card tc-chat"><span class="ico">🐇</span><h3>Light / repeated</h3><p>File organization, short summaries, daily schedules.</p><span class="out">Haiku 4.5 / Sonnet 5 · no Effort selector</span></div>
+    <div class="card tool-card tc-cw"><span class="ico">⚖️</span><h3>Standard deliverables</h3><p>Reports, decks, sheets from several files.</p><span class="out">Sonnet 5 · model default</span></div>
+    <div class="card tool-card tc-code"><span class="ico">🧠</span><h3>Heavy / long-running</h3><p>Many folders, connectors, and strategic analysis.</p><span class="out">Opus 4.8 · high / Fable 5 · model default</span></div>
   </div>
   <div class="tbl-wrap"><table>
     <tr><th>Task</th><th>Model</th><th>Effort</th><th>Reason</th></tr>
-    <tr><td>Organize a folder by file type and date</td><td>Haiku 4.5 / Sonnet 5</td><td>low</td><td>Mostly deterministic operations.</td></tr>
-    <tr><td>Create a QBR deck from meeting notes and a template</td><td>Sonnet 5</td><td>default</td><td>Start with the daily driver; move to Opus 4.8 only if the narrative stays shallow.</td></tr>
+    <tr><td>Organize a folder by file type and date</td><td>Haiku 4.5 or Sonnet 5</td><td>—</td><td>Mostly deterministic operations.</td></tr>
+    <tr><td>Summarize one meeting transcript into action items</td><td>Sonnet 5</td><td>—</td><td>A standard summarization task.</td></tr>
+    <tr><td>Turn a receipt folder into an expense-report workbook</td><td>Sonnet 5</td><td>—</td><td>Clear steps and a known output shape.</td></tr>
+    <tr><td>Run a daily briefing with <code>/schedule</code></td><td>Haiku 4.5 or Sonnet 5</td><td>—</td><td>Use an efficient model for repeated work.</td></tr>
+    <tr><td>Create a QBR deck from meeting notes and a template</td><td>Sonnet 5</td><td>—</td><td>Start with the daily driver; move to Opus 4.8 only if the narrative stays shallow.</td></tr>
     <tr><td>Analyze a large spreadsheet into strategic recommendations</td><td>Opus 4.8</td><td>high</td><td>Real reasoning, not just formatting.</td></tr>
-    <tr><td>Run a long research project across folders and connectors</td><td>Opus 4.8 / Fable 5</td><td>high/xhigh</td><td>Depth matters more than speed for long agentic work.</td></tr>
+    <tr><td>Run a long research project across folders and connectors</td><td>Opus 4.8 / Fable 5</td><td>high (Opus) / — (Fable)</td><td>Depth matters more than speed for long agentic work.</td></tr>
   </table></div>
-  <div class="callout c-cw"><b class="tt">Quota habit:</b> start with Sonnet 5/default, use Haiku 4.5 for simple high-volume work, move to Opus 4.8 when the result lacks depth, and reserve Fable 5 for the longest or most ambiguous tasks.</div>
+  <div class="callout c-cw"><b class="tt">Quota habit:</b> start with Sonnet 5, use Haiku 4.5 for simple high-volume work, move to Opus 4.8 and adjust Effort when the result lacks depth, and reserve Fable 5 for the longest or most ambiguous tasks.</div>
 </section>
 
 <section id="cw-skills" data-track="cowork">
   <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 05</span>
   <h2>🛠️ Skills &amp; documents — make repeatable work consistent</h2>
-  <p>Skills package team-specific knowledge and workflows so Cowork can produce the same shape of output every time.</p>
+  <p>With <b>Code execution and file creation</b> enabled, Claude can automatically use relevant Anthropic Skills for Excel, Word, PowerPoint, and PDF work. Availability depends on plan and admin settings; specify the output you need and review generated files before sharing them.</p>
   <h3>📄 Output prompts that prevent rework</h3>
   <ul class="tick">
     <li>"Use <b>template.pptx</b> as the visual template and create a 10-slide deck."</li>
@@ -1759,17 +1760,16 @@ Tone: concise, readable in 2 minutes. Save as docx in "Reports".</pre></div>
   <h2>🔗 Connectors &amp; Plugins — connect Cowork to team tools</h2>
   <h3>🔌 Connectors through MCP</h3>
   <ul class="tick">
-    <li>OAuth in the UI, no complex setup, works across sessions.</li>
+    <li><b>Remote connectors</b> use UI/OAuth and work across sessions; local MCP servers and desktop extensions have different setup and Desktop requirements.</li>
     <li><b>Existing account permissions are respected:</b> Claude sees only what your account can see.</li>
     <li>Common examples: <code>Slack</code> <code>Gmail</code> <code>Google Drive</code> <code>Microsoft 365</code> <code>Notion</code> <code>Jira</code> <code>Salesforce</code> <code>HubSpot</code> <code>Snowflake</code>.</li>
   </ul>
   <h3>📦 Plugins bundle skills, connectors, commands, and subagents</h3>
   <p>Anthropic publishes open-source plugins for productivity, sales, finance, legal, data analysis, HR, and more.</p>
-  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">install from official marketplace</span><button class="copy-btn" type="button">Copy</button></div><pre>claude plugin marketplace add anthropics/knowledge-work-plugins
-claude plugin install sales@knowledge-work-plugins
+  <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">install a plugin in Cowork</span><button class="copy-btn" type="button">Copy</button></div><pre>Open Cowork → Customize → Plugins → Browse plugins → Install
 
-<span class="c"># Then call slash commands such as</span>
-/sales:call-prep   /data:write-query</pre></div>
+<span class="c"># The Knowledge Work marketplace is included by default.
+# After installation, type / or click + to choose a Skill.</span></pre></div>
   <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">plugin structure</span><button class="copy-btn" type="button">Copy</button></div><pre>plugin-name/
 ├── .claude-plugin/plugin.json   <span class="c"># manifest</span>
 ├── .mcp.json                    <span class="c"># tool connections</span>
@@ -1784,19 +1784,21 @@ claude plugin install sales@knowledge-work-plugins
     <div class="card"><h3 style="margin-top:0">🗂️ Organize files</h3><p class="small">"Organize my Downloads folder by type and date." Try this on a test folder first.</p></div>
     <div class="card"><h3 style="margin-top:0">🧾 Receipts → expense report</h3><p class="small">Put receipt photos in a folder and ask for an xlsx report grouped by category with totals and receipt filenames.</p></div>
     <div class="card"><h3 style="margin-top:0">📊 Meeting notes → QBR deck</h3><p class="small">Read three months of notes, extract wins / risks / next steps, and create a 10-slide deck from template.pptx with speaker notes.</p></div>
-    <div class="card"><h3 style="margin-top:0">🌅 Daily briefing</h3><p class="small">Connect Slack + Gmail and schedule a daily summary grouped by urgent / later / FYI with one-line TLDRs.</p></div>
-    <div class="card"><h3 style="margin-top:0">📈 Live dashboard</h3><p class="small">Connect Google Ads / Search Console and generate an HTML dashboard that refreshes from source data.</p></div>
+    <div class="card"><h3 style="margin-top:0">🌅 Daily briefing</h3><p class="small">Connect Slack + Gmail and schedule a daily summary grouped by urgent / later / FYI with one-line TLDRs—an Anthropic marketing example.</p></div>
+    <div class="card"><h3 style="margin-top:0">📈 Ad pacing dashboard</h3><p class="small">Connect Google Ads + Meta Ads and create an HTML artifact for budget pacing that refreshes from source data.</p></div>
+    <div class="card"><h3 style="margin-top:0">🔎 Search Console weekly report</h3><p class="small">Pull Google Search Console data into one weekly-report sheet; Austin Lau's example reduced preparation time from about 30 minutes to about 5.</p></div>
     <div class="card"><h3 style="margin-top:0">🎙️ Transcript → action items</h3><p class="small">Extract action items by owner and deadline from meeting transcripts and save a single docx table.</p></div>
   </div>
+  <p class="small muted">Daily briefing, dashboard, and Search Console examples are based on <a href="https://claude.com/blog/best-practices-for-getting-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">Best practices for getting started with Claude Cowork</a>.</p>
 </section>
 
 <section id="cw-auto" data-track="cowork">
   <span class="eyebrow t-cowork">🧑‍💼 Claude Cowork · 08</span>
   <h2>⏰ Level up: Scheduled Tasks · Projects · Dispatch</h2>
   <ul class="tick">
-    <li><b>Scheduled tasks</b> — type <code>/schedule</code> in any task to run it repeatedly. Remote work needs no device online, but workflows that use local folders, the browser, or computer use still require a connected Claude Desktop app.</li>
+    <li><b>Scheduled tasks</b> — type <code>/schedule</code> in Cowork to create recurring or on-demand work. Remote tasks use connectors and files saved to your Claude account and need no device online; tasks that require a local folder or app run locally and need an awake computer with Claude Desktop open.</li>
     <li><b>Projects</b> — separate workspaces with files, instructions, and memory. Good for recurring or long-running work.</li>
-    <li><b>Dispatch</b> — send work from mobile to a desktop session that is already running.</li>
+    <li><b>Dispatch (beta · Pro/Max)</b> — use one persistent thread from mobile or desktop to assign work that runs on your computer. It requires the latest Desktop and Mobile apps, internet on both devices, an awake computer, and Claude Desktop open while the task runs.</li>
   </ul>
   <div class="term"><div class="term-head"><span class="td"></span><span class="td"></span><span class="td"></span><span class="ttl">mobile Dispatch example</span><button class="copy-btn" type="button">Copy</button></div><pre>There's a PowerPoint on my desktop called "Northgate Strategy".
 Export it to PDF and attach to my 2PM calendar invite.</pre></div>
@@ -1807,9 +1809,10 @@ Export it to PDF and attach to my 2PM calendar invite.</pre></div>
   <h2>🔒 Safety — what every teammate should know first</h2>
   <ul class="tick">
     <li><b>Isolated VM:</b> code and shell work run away from the main OS.</li>
-    <li><b>Controlled access:</b> Cowork reads and writes only folders you approve.</li>
+    <li><b>Controlled local access:</b> Local file reads and writes are limited to connected folders; connectors, browser use, and computer use have separate permissions.</li>
     <li><b>Deletion protection:</b> permanent deletion always asks first.</li>
   </ul>
+  <div class="callout c-warn"><b class="tt">🌐 Network caveat:</b> Network egress settings do not apply to Web Fetch, Web Search, or MCPs, including Claude in Chrome. Use trusted sources and review consequential actions.</div>
   <h3>🎣 Prompt Injection</h3>
   <p>Prompt injection is malicious instruction text hidden inside content Claude reads, such as white text on a white background, tiny fonts, emails, documents, or web pages. It can try to make Claude do something you did not ask for. Classifiers help, but risk is never zero.</p>
   <div class="callout c-warn"><b class="tt">🛡️ Practice:</b> ① use <b>Manual mode</b> for new data sources or consequential actions ② restrict browsing to trusted sites ③ install MCP/plugins/skills only from official or trusted sources ④ be extra careful with computer use because clicks can cross app boundaries and no defense is perfect.</div>
@@ -1822,14 +1825,14 @@ Export it to PDF and attach to my 2PM calendar invite.</pre></div>
     <tr><th>Dimension</th><th>🧑‍💻 Claude Code</th><th>🧑‍💼 Claude Cowork</th></tr>
     <tr><td><b>Interface</b></td><td>Terminal / IDE / CLI / Code tab</td><td>Desktop / web / mobile; some capabilities require Desktop</td></tr>
     <tr><td><b>User</b></td><td>Developers</td><td>Knowledge workers</td></tr>
-    <tr><td><b>Setup</b></td><td>Technical setup: CLI, git, CLAUDE.md</td><td>Select Cowork directly; use Desktop for local files, browser, or computer access</td></tr>
-    <tr><td><b>File access</b></td><td>Filesystem access as the user</td><td>Only files, folders, and connectors you approve</td></tr>
-    <tr><td><b>Execution</b></td><td>Runs locally with user permissions</td><td>Isolated VM by default</td></tr>
-    <tr><td><b>Autonomy</b></td><td>High and configurable</td><td>Choose Manual, Auto, or Skip</td></tr>
-    <tr><td><b>Extensions</b></td><td>MCP · skills · hooks · subagents</td><td>connectors · plugins · skills</td></tr>
-    <tr><td><b>Scheduling</b></td><td>External cron / CI</td><td>Built-in <code>/schedule</code>; local resources still need Desktop</td></tr>
+    <tr><td><b>Setup / environment</b></td><td>CLI / IDE / Desktop / web; Local, Remote, or SSH depending on the surface</td><td>Desktop / web / mobile; a Desktop bridge is required for local files, browser use, or computer use</td></tr>
+    <tr><td><b>File access</b></td><td>Depends on the environment, permissions, and sandbox; a local session is not always unrestricted</td><td>Local files only in connected folders; account files and connectors follow granted permissions</td></tr>
+    <tr><td><b>Execution</b></td><td>Local, Anthropic-hosted Remote, or SSH; local Bash can use filesystem and network sandboxing</td><td>Remote sessions run in an isolated Anthropic environment; the Desktop bridge reaches local resources, and granted tools can take real actions</td></tr>
+    <tr><td><b>Autonomy</b></td><td>Configurable through permission modes and sandboxing</td><td>Choose Manual, Auto, or Skip; some sensitive actions keep separate safeguards</td></tr>
+    <tr><td><b>Extensions</b></td><td>MCP · skills · hooks · subagents · plugins</td><td>connectors · skills · plugins · subagents · hooks</td></tr>
+    <tr><td><b>Scheduling</b></td><td>Routines (<code>/schedule</code>) · Desktop scheduled tasks · <code>/loop</code> · GitHub Actions</td><td>Built-in <code>/schedule</code>; remote tasks need no device, while local-folder or app tasks need an awake computer with Desktop open</td></tr>
   </table></div>
-  <div class="callout"><b class="tt">🧭 Simple rule:</b> if unsure, start with <b>Cowork</b> because it is easier and safer. Move to Claude Code when you need deeper control.</div>
+  <div class="callout"><b class="tt">🧭 Choose by where the work lives:</b> code or repository changes → <b>Claude Code</b>; knowledge work across files and apps that produces a deliverable → <b>Cowork</b>. Safety depends on the data, tools, and permissions you grant—not the product name—so review consequential outputs and actions.</div>
 </section>
 
 <section id="principles" data-track="shared">
@@ -1837,9 +1840,9 @@ Export it to PDF and attach to my 2PM calendar invite.</pre></div>
   <h2>🎓 Six prompting principles for both tools</h2>
   <ul class="tick">
     <li><b>1. Be clear, direct, and specific</b> — treat Claude like a very capable intern on day one: give context, goal, and constraints.</li>
-    <li><b>2. Give examples</b> — 2–5 good input/output examples improve reliability.</li>
+    <li><b>2. Give examples</b> — include 3–5 relevant, diverse, structured input/output examples and wrap them in <code>&lt;example&gt;</code> tags.</li>
     <li><b>3. Use XML tags</b> — <code>&lt;instructions&gt;</code>, <code>&lt;context&gt;</code>, and <code>&lt;data&gt;</code> keep parts separate.</li>
-    <li><b>4. Ask for step-by-step reasoning when needed</b> — especially for complex analysis.</li>
+    <li><b>4. Give broad reasoning guidance and ask for a self-check</b> — prefer “think thoroughly” and verification criteria over a prescribed chain of thought; manual step-by-step prompting is a fallback when thinking is off.</li>
     <li><b>5. Specify output format</b> — JSON, table, length, language, or file type.</li>
     <li><b>6. Test and iterate</b> — good prompts are refined, not magically perfect on the first try.</li>
   </ul>
@@ -1851,25 +1854,28 @@ Export it to PDF and attach to my 2PM calendar invite.</pre></div>
   <h2>✅ Quick Start Checklist</h2>
   <div class="grid2">
     <div class="card"><h3 style="margin-top:0">🧑‍💻 Developer (Claude Code) — first week</h3><ul class="cl" data-prog="prog-dev"><li><input type="checkbox" id="d1"><label for="d1">Install with native installer → run <code>claude doctor</code></label></li><li><input type="checkbox" id="d2"><label for="d2">Run <code>/init</code> to create CLAUDE.md → trim to essentials (&lt;200 lines)</label></li><li><input type="checkbox" id="d3"><label for="d3">Try Explore→Plan→Code→Commit on one real task</label></li><li><input type="checkbox" id="d4"><label for="d4">Allowlist <code>npm run lint</code>, <code>git commit</code>, and add GitHub MCP</label></li><li><input type="checkbox" id="d5"><label for="d5">Create the first skill/command from a repeated workflow</label></li></ul><div class="progress"><i id="prog-dev"></i></div></div>
-    <div class="card"><h3 style="margin-top:0">🧑‍💼 Knowledge worker (Cowork) — first 10 minutes</h3><ul class="cl cw-cl" data-prog="prog-cw"><li><input type="checkbox" id="w1"><label for="w1">Open Claude Desktop → switch to Cowork → point to a safe <b>test folder</b></label></li><li><input type="checkbox" id="w2"><label for="w2">Set Global instructions; add Project/Folder instructions for task-specific rules</label></li><li><input type="checkbox" id="w3"><label for="w3">Pick one recurring task with a clear "good" output</label></li><li><input type="checkbox" id="w4"><label for="w4">Connect 1–2 daily tools, then try <code>/schedule</code></label></li><li><input type="checkbox" id="w5"><label for="w5">Install one relevant plugin and keep Manual mode until trusted</label></li></ul><div class="progress pw"><i id="prog-cw"></i></div></div>
+    <div class="card"><h3 style="margin-top:0">🧑‍💼 Knowledge worker (Cowork) — first 10 minutes</h3><ul class="cl cw-cl" data-prog="prog-cw"><li><input type="checkbox" id="w1"><label for="w1">Open Claude Desktop → switch to Cowork → point to a safe <b>test folder</b></label></li><li><input type="checkbox" id="w2"><label for="w2">Set Global instructions; add Project/Folder instructions for task-specific rules</label></li><li><input type="checkbox" id="w3"><label for="w3">Pick one recurring task with a clear "good" output → describe the outcome and ask Claude to clarify before acting</label></li><li><input type="checkbox" id="w4"><label for="w4">Connect 1–2 daily tools, then try <code>/schedule</code></label></li><li><input type="checkbox" id="w5"><label for="w5">Install one relevant plugin and keep Manual mode until trusted</label></li></ul><div class="progress pw"><i id="prog-cw"></i></div></div>
   </div>
   <h3>🚦 Signals to change approach</h3>
   <ul class="tick">
     <li>You correct Claude on the same issue more than twice → <code>/clear</code> and rewrite the prompt.</li>
     <li>CLAUDE.md is too long and rules get ignored → trim or move hard rules into hooks.</li>
-    <li>Cowork hits complexity limits → move the work to Claude Code.</li>
+    <li>The work becomes about repo changes, branches, tests, or builds → move it to Claude Code.</li>
     <li>Usage limits drain too fast → batch related work and use Chat for simple questions.</li>
   </ul>
 </section>
 
 <footer>
   <h3>📚 Main official references</h3>
-  <p><a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Models overview</a> · <a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">Claude Code model configuration</a> · <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">Get started with Claude Cowork</a> · <a href="https://claude.com/resources/tutorials/customize-claude-cowork" target="_blank" rel="noopener noreferrer">Customize Claude Cowork</a> · <a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely" target="_blank" rel="noopener noreferrer">Use Claude Cowork safely</a></p>
+  <p><b>Choose a working mode:</b> <a href="https://claude.com/resources/tutorials/choosing-between-claude-cowork-or-chat" target="_blank" rel="noopener noreferrer">Choosing between Cowork or Chat</a> · <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer">Claude Code overview</a></p>
+  <p><b>Models &amp; prompting:</b> <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener noreferrer">Models overview</a> · <a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">Claude Code model configuration</a> · <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings" target="_blank" rel="noopener noreferrer">Claude app model &amp; effort settings</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/effort" target="_blank" rel="noopener noreferrer">API effort</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener noreferrer">Prompting best practices</a></p>
+  <p><b>Claude Code:</b> <a href="https://code.claude.com/docs/en/installation" target="_blank" rel="noopener noreferrer">Installation &amp; authentication</a> · <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">CLAUDE.md &amp; memory</a> · <a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer">Permissions</a> · <a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener noreferrer">Sandboxing</a> · <a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener noreferrer">Hooks</a> · <a href="https://code.claude.com/docs/en/plugins" target="_blank" rel="noopener noreferrer">Plugins</a> · <a href="https://code.claude.com/docs/en/scheduled-tasks" target="_blank" rel="noopener noreferrer">Scheduled tasks</a> · <a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener noreferrer">Headless &amp; bare mode</a></p>
+  <p><b>Claude Cowork:</b> <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">Get started</a> · <a href="https://claude.com/resources/tutorials/customize-claude-cowork" target="_blank" rel="noopener noreferrer">Instructions &amp; customization</a> · <a href="https://support.claude.com/en/articles/14546867-set-organization-instructions" target="_blank" rel="noopener noreferrer">Organization instructions</a> · <a href="https://claude.com/blog/best-practices-for-getting-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">Best-practice examples</a> · <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener noreferrer">Skills</a> · <a href="https://support.claude.com/en/articles/13837440-use-plugins-in-claude" target="_blank" rel="noopener noreferrer">Plugins</a> · <a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork" target="_blank" rel="noopener noreferrer">Scheduled tasks</a> · <a href="https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork" target="_blank" rel="noopener noreferrer">Dispatch</a> · <a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely" target="_blank" rel="noopener noreferrer">Safety</a></p>
   <a class="github-link" href="https://github.com/SuphakornP/claude-best-practices/" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub project SuphakornP/claude-best-practices">
     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.67 0 8.2c0 3.62 2.29 6.69 5.47 7.78.4.08.55-.18.55-.4l-.01-1.52c-2.23.5-2.7-.97-2.7-.97-.36-.94-.89-1.19-.89-1.19-.73-.51.06-.5.06-.5.8.06 1.22.84 1.22.84.72 1.25 1.87.89 2.33.68.07-.53.28-.89.51-1.1-1.78-.21-3.64-.91-3.64-4.04 0-.89.31-1.62.82-2.19-.08-.21-.36-1.04.08-2.16 0 0 .67-.22 2.2.84A7.45 7.45 0 0 1 8 4c.68 0 1.36.09 2 .27 1.53-1.06 2.2-.84 2.2-.84.44 1.12.16 1.95.08 2.16.51.57.82 1.3.82 2.19 0 3.14-1.87 3.83-3.65 4.03.29.26.55.76.55 1.53l-.01 2.24c0 .22.15.48.55.4A8.18 8.18 0 0 0 16 8.2C16 3.67 12.42 0 8 0Z"/></svg>
     <span>SuphakornP/claude-best-practices</span>
   </a>
-  <p style="margin-top:10px"><b>Note:</b> Verified July 12, 2026. Cowork is generally available on paid plans; remote sessions and web/mobile remain in beta rollout. Adoption numbers are third-party signals. Prompt injection cannot be reduced to zero, so users still need judgment and should check official docs before production use.</p>
+  <p style="margin-top:10px"><b>Note:</b> Verified against official documentation on July 12, 2026. Cowork is available on paid plans; remote sessions and web/mobile remain in beta rollout. Prompt-injection risk cannot be reduced to zero, so use judgment, limit permissions, and review results before production use.</p>
 </footer>
 </main>
 </template>
@@ -1892,13 +1898,13 @@ var TRANSLATIONS={
     htmlLang:'th',
     top:'กลับขึ้นด้านบน',
     copied:'คัดลอกแล้ว ✓',
-    quizIntro:'<span class="g">$</span> ./pick-tool.sh\n<span class="c"># เครื่องมือที่ใช่ ขึ้นกับว่างานอยู่ที่ไหน และอยากได้อะไรออกมา</span>\n',
+    quizIntro:'<span class="g">$</span> ./pick-tool.sh\n<span class="c"># เลือกจากที่งานอยู่ วิธีทำงาน และผลลัพธ์ที่ต้องการ</span>\n',
     finish:'วิเคราะห์เสร็จ — คำแนะนำอยู่ด้านล่าง ↓',
     reset:'↺ เริ่มใหม่',
     questions:[
       {q:'Q1 · งานนี้อยู่ใน codebase / git / terminal หรือเปล่า?',opts:[{k:'y',t:'ใช่',next:'CODE'},{k:'n',t:'ไม่',next:1}]},
-      {q:'Q2 · อยากได้ output เป็นไฟล์ (doc/deck/sheet) หรือมี input หลายไฟล์ / เป็นงานทำซ้ำ?',opts:[{k:'y',t:'ใช่',next:2},{k:'n',t:'ไม่',next:'CHAT'}]},
-      {q:'Q3 · แล้วงาน Cowork ชิ้นนี้ "หนัก" ประมาณไหน? (เพื่อเลือก model + effort)',opts:[
+      {q:'Q2 · มี clear deliverable/action และเป็นงานหลายขั้นตอน ข้าม files/tools หลายแหล่ง หรือใช้เวลานาน?',opts:[{k:'y',t:'ใช่',next:2},{k:'n',t:'ไม่',next:'CHAT'}]},
+      {q:'Q3 · แล้วงาน Cowork ชิ้นนี้ "หนัก" ประมาณไหน? (เพื่อเลือก model และ effort เมื่อรองรับ)',opts:[
         {k:'a',t:'เบา/ซ้ำๆ — จัดไฟล์ สรุปสั้น งาน schedule รายวัน',next:'CW_LIGHT'},
         {k:'b',t:'มาตรฐาน — รายงาน/สไลด์/sheet จากหลายไฟล์',next:'CW_STD'},
         {k:'c',t:'หนัก/ยาว — หลาย folder + connector วิเคราะห์ลึก',next:'CW_HEAVY'}
@@ -1906,9 +1912,9 @@ var TRANSLATIONS={
     ],
     results:{
       CODE:'🧑‍💻 <b>ใช้ Claude Code</b> — งานในโลกของ repo, branch, test, terminal คือบ้านของมัน → เริ่มที่ <a href="#setup">การติดตั้ง</a> แล้วเลือกรุ่น/ความลึกที่ <a href="#models">Model &amp; Effort</a>',
-      CHAT:'💬 <b>ใช้ Claude (Chat) ก็พอ</b> — ถาม-ตอบ brainstorm ร่างข้อความ จบในบทสนทนา · รุ่น default + effort default เหมาะกับงานแบบนี้อยู่แล้ว',
-      CW_LIGHT:'🧑‍💼 <b>Cowork + 🐇 Haiku 4.5 / Sonnet 5 (low/default)</b> — งานเบา/ซ้ำๆ เน้นความไวและประหยัดโควตา โดยเฉพาะงานที่ schedule รันทุกวัน → ดูตัวอย่างที่ <a href="#cw-models">Model &amp; Effort ใน Cowork</a>',
-      CW_STD:'🧑‍💼 <b>Cowork + ⚖️ Sonnet 5 / ค่า default</b> — รายงาน/สไลด์/sheet มาตรฐาน เริ่มที่ daily driver ก่อน → <a href="#cw-models">ดู use cases</a> และ <a href="#cw-prompt">วิธีสั่งงาน</a>',
+      CHAT:'💬 <b>ใช้ Claude (Chat) ก็พอ</b> — ถาม-ตอบ brainstorm ร่างข้อความ จบในบทสนทนา · เริ่มด้วยค่า default ของ app ได้เลย',
+      CW_LIGHT:'🧑‍💼 <b>Cowork + 🐇 Haiku 4.5 หรือ Sonnet 5</b> — ทั้งสองรุ่นเหมาะกับงานเบา/ซ้ำๆ และไม่มี Effort selector ตามรายการรองรับปัจจุบัน → ดูตัวอย่างที่ <a href="#cw-models">Model &amp; Effort ใน Cowork</a>',
+      CW_STD:'🧑‍💼 <b>Cowork + ⚖️ Sonnet 5</b> — รายงาน/สไลด์/sheet มาตรฐาน เริ่มที่ daily driver ก่อน → <a href="#cw-models">ดู use cases</a> และ <a href="#cw-prompt">วิธีสั่งงาน</a>',
       CW_HEAVY:'🧑‍💼 <b>Cowork + 🧠 Opus 4.8 (หรือ Fable 5 ถ้ามีสิทธิ์)</b> — งานหลายขั้นตอนและ run ยาวที่ความลึกคุ้มโควตา → <a href="#cw-models">ดูเหตุผล + ตัวอย่างเต็ม</a>'
     }
   },
@@ -1917,12 +1923,12 @@ var TRANSLATIONS={
     htmlLang:'en',
     top:'Back to top',
     copied:'Copied ✓',
-    quizIntro:'<span class="g">$</span> ./pick-tool.sh\n<span class="c"># The right tool depends on where the work lives and what output you need.</span>\n',
+    quizIntro:'<span class="g">$</span> ./pick-tool.sh\n<span class="c"># Choose by where the work lives, how you want to work, and the result you need.</span>\n',
     finish:'Analysis complete — recommendation below ↓',
     reset:'↺ Start over',
     questions:[
       {q:'Q1 · Is this work inside a codebase, git repo, or terminal?',opts:[{k:'y',t:'Yes',next:'CODE'},{k:'n',t:'No',next:1}]},
-      {q:'Q2 · Do you need a file output, many inputs, or a repeatable workflow?',opts:[{k:'y',t:'Yes',next:2},{k:'n',t:'No',next:'CHAT'}]},
+      {q:'Q2 · Is there a clear deliverable or action, with multi-step, multi-source, cross-tool, or long-running work?',opts:[{k:'y',t:'Yes',next:2},{k:'n',t:'No',next:'CHAT'}]},
       {q:'Q3 · How heavy is this Cowork task?',opts:[
         {k:'a',t:'Light/repeated — organize files, short summaries, daily schedule',next:'CW_LIGHT'},
         {k:'b',t:'Standard — report/deck/sheet from several files',next:'CW_STD'},
@@ -1931,9 +1937,9 @@ var TRANSLATIONS={
     ],
     results:{
       CODE:'🧑‍💻 <b>Use Claude Code</b> — repo, branch, tests, and terminal are its home. Start with <a href="#setup">installation</a>, then tune <a href="#models">Model &amp; Effort</a>.',
-      CHAT:'💬 <b>Claude Chat is enough</b> — Q&amp;A, brainstorming, and drafting that end inside the conversation. Default model and effort are usually right.',
-      CW_LIGHT:'🧑‍💼 <b>Cowork + 🐇 Haiku 4.5 / Sonnet 5 (low/default)</b> — light repeatable work favors speed and quota efficiency. See <a href="#cw-models">Model &amp; Effort in Cowork</a>.',
-      CW_STD:'🧑‍💼 <b>Cowork + ⚖️ Sonnet 5 / default</b> — start standard reports, decks, and sheets with the daily driver. See <a href="#cw-cases">use cases</a> and <a href="#cw-prompt">prompting</a>.',
+      CHAT:'💬 <b>Claude Chat is enough</b> — Q&amp;A, brainstorming, and drafting that end inside the conversation. Start with the app defaults.',
+      CW_LIGHT:'🧑‍💼 <b>Cowork + 🐇 Haiku 4.5 or Sonnet 5</b> — both fit light repeatable work and are not listed with an Effort selector in the current support table. See <a href="#cw-models">Model &amp; Effort in Cowork</a>.',
+      CW_STD:'🧑‍💼 <b>Cowork + ⚖️ Sonnet 5</b> — start standard reports, decks, and sheets with the daily driver. See <a href="#cw-cases">use cases</a> and <a href="#cw-prompt">prompting</a>.',
       CW_HEAVY:'🧑‍💼 <b>Cowork + 🧠 Opus 4.8 / Fable 5</b> — use for long multi-step work where deeper reasoning is worth the quota.'
     }
   }
@@ -2086,7 +2092,6 @@ function updateChecklist(list){
   bar.style.width=(n/boxes.length*100)+'%';
 }
 function hydrateDynamicBits(){
-  $$('.chart .fill').forEach(function(f){f.style.width=(f.dataset.w||0)+'%'});
   $$('.cl').forEach(updateChecklist);
   setupScrollspy();
 }

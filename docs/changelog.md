@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.4.0] - 2026-07-12
+
+### Changed
+
+- แทนที่กราฟ AI adoption ด้านบนด้วย official decision framework สำหรับเลือก Chat, Cowork และ Claude Code ตามรูปแบบและที่อยู่ของงาน ทั้งภาษาไทยและอังกฤษ
+- อัปเดต Claude Code ให้ตรงเอกสารปัจจุบัน: Node.js 22+ สำหรับ npm, ช่องทาง authentication, model/effort compatibility, CLAUDE.md loading, Auto mode, sandbox, plugins, bare mode และ scheduling
+- อัปเดต Cowork เรื่อง Organization/Global/Project/Folder instructions, local/remote file bridge, built-in document skills, plugin installation ผ่าน UI, Scheduled tasks, Dispatch requirements และขอบเขต permissions/network
+- ปรับหลัก prompting เป็น 3–5 examples, ใช้ XML เพื่อจัดโครงสร้าง และใช้ general reasoning guidance พร้อม verification แทนการสั่ง step-by-step แบบครอบจักรวาล
+- ขยายแหล่งอ้างอิงทางการใน presentation และ README ให้ครอบคลุม decision guidance, models, setup, permissions, safety, automation, plugins, skills และ prompting
+
+### Fixed
+
+- แก้ตัวอย่าง Hook ให้รับ path จาก JSON บน stdin และแก้ Skill argument จาก placeholder ที่ไม่รองรับเป็น `$0`
+- แก้การจับคู่ Haiku 4.5 กับ Effort, คำอธิบาย filesystem access และข้อความที่ระบุว่า Claude Code ต้องพึ่ง cron/CI ภายนอก
+- ระบุ path anchoring และขอบเขต Read/Edit deny rules ให้ชัดว่าครอบ recognized Bash file commands แต่ไม่ครอบ arbitrary subprocesses และต้องใช้ sandbox สำหรับ OS-level enforcement
+- แก้ Organization instructions ให้ครอบคลุม Team และ Enterprise พร้อมระบุ precedence เหนือ individual instructions เมื่อข้อความขัดกัน
+
+### Removed
+
+- ลบ third-party adoption/market-share charts และข้อความสถิติที่ไม่จำเป็นจาก hero, presentation และ footer
+
 ## [1.3.0] - 2026-07-12
 
 ### Changed
