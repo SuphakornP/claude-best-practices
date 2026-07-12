@@ -16,9 +16,9 @@ graph LR
     A --> C[🧑‍💻 Claude Code]
     A --> D[🧑‍💼 Claude Cowork]
 
-    B --> B1[output: ความคิด / คำตอบ]
-    C --> C1[output: โค้ด / PR ใน repo]
-    D --> D1[output: docx · pptx · xlsx · pdf]
+    B --> B1[ร่วมคิดและปรับคำตอบทีละ turn]
+    C --> C1[ลงมือใน codebase · Git · terminal]
+    D --> D1[มอบหมายงานข้าม files · tools · apps]
 
     style A fill:#44508F,color:#fff
     style B fill:#5A655D,color:#fff
@@ -26,7 +26,7 @@ graph LR
     style D fill:#B4690E,color:#fff
 ```
 
-## 🔄 Workflow แนะนำ
+## 🔄 ตัวอย่าง Workflow ส่งต่องาน
 
 ```mermaid
 graph TD
@@ -52,13 +52,15 @@ graph TD
     S4 -->|feedback| S1
 ```
 
+แต่ละงานไม่จำเป็นต้องผ่านครบทุกขั้น ให้เริ่มจาก surface ที่ตรงกับที่งานอยู่และวิธีทำงานที่ต้องการ
+
 ## 📊 Decision Flow — เลือกเครื่องมือไหนดี?
 
 ```mermaid
 flowchart TD
-    Q1{งานอยู่ใน<br/>codebase/git?}
+    Q1{งานอยู่ใน<br/>codebase/Git/terminal?}
     Q1 -->|ใช่| R1[🧑‍💻 Claude Code]
-    Q1 -->|ไม่| Q2{ต้องได้ไฟล์<br/>เป็น deliverable?}
+    Q1 -->|ไม่| Q2{มี clear deliverable/action<br/>และเป็น multi-step, multi-source<br/>หรือข้าม files/tools?}
     Q2 -->|ใช่| R2[🧑‍💼 Claude Cowork]
     Q2 -->|ไม่| R3[💬 Claude Chat]
 
@@ -74,6 +76,7 @@ Everything about Claude/
 ├── README.md                                ← ไฟล์นี้
 ├── AGENTS.md                                # กฎกติกาสำหรับ AI Agent / ผู้ร่วมพัฒนา
 ├── index.html                               # Presentation หลัก (GitHub Pages)
+├── .gitignore                               # ไฟล์และโฟลเดอร์ที่ไม่ track
 ├── .github/
 │   └── workflows/
 │       └── deploy-pages.yml                 # CI/CD deploy to GitHub Pages
@@ -98,7 +101,7 @@ mindmap
     ภาพรวม
       เปรียบเทียบ 3 เครื่องมือ
       Decision Helper
-      สถิติ Adoption
+      Official Decision Framework
     Claude Code
       ติดตั้ง & เริ่มต้น
       Model & Effort<br/>Fable 5 · Opus 4.8 · Sonnet 5 · Haiku 4.5
@@ -107,13 +110,13 @@ mindmap
       Context Management
       Permissions & Safety
       MCP Servers
-      Hooks & Subagents
+      Skills · Hooks · Subagents · Plugins
       Multi-agent
     Claude Cowork
       รู้จัก Cowork
       งานที่เหมาะ
       สั่งงานให้เวิร์ก
-      Global · Project · Folder Instructions
+      Organization · Global · Project · Folder Instructions
       Model & Effort
       Skills & เอกสาร
       Connectors
@@ -128,10 +131,23 @@ mindmap
 
 ## 🛠️ เทคโนโลยีที่ใช้
 
-- HTML/CSS/JS (Single-file, ไม่มี dependency ภายนอก)
+- HTML/CSS/JS แบบ single-file โดยไม่ต้องมี build step หรือ package dependency
 - Bilingual UI/content toggle (ไทย/อังกฤษ) ภายในไฟล์เดียว
-- Google Fonts: Bai Jamjuree, IBM Plex Sans Thai, IBM Plex Mono
+- โหลด Google Fonts ภายนอก: Bai Jamjuree, IBM Plex Sans Thai, IBM Plex Mono
 - Responsive design รองรับทั้ง desktop และ mobile
+
+## 📚 แหล่งอ้างอิงหลัก
+
+- [Choosing between Claude Cowork or Chat](https://claude.com/resources/tutorials/choosing-between-claude-cowork-or-chat)
+- [Claude Code documentation](https://code.claude.com/docs/en/overview)
+- [Claude Code model configuration](https://code.claude.com/docs/en/model-config)
+- [Claude app model, effort, and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)
+- [Claude Code permissions](https://code.claude.com/docs/en/permissions) และ [sandboxing](https://code.claude.com/docs/en/sandboxing)
+- [Get started with Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)
+- [Set organization instructions](https://support.claude.com/en/articles/14546867-set-organization-instructions)
+- [Best practices for getting started with Claude Cowork](https://claude.com/blog/best-practices-for-getting-started-with-claude-cowork)
+- [Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely)
+- [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
 ## 📅 อัปเดตล่าสุด
 
